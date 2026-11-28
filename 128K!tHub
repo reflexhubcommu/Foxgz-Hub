@@ -5,7 +5,6 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
-local LogService = game:GetService("LogService")
 local TeleportService = game:GetService("TeleportService")
 local HttpService = game:GetService("HttpService")
 local VirtualUser = game:GetService("VirtualUser")
@@ -188,68 +187,23 @@ for _, n in ipairs({"128KitHub", "128KitLoader", "128KitReady", "Hub128KtFlow", 
 end
 
 -- ============================================================
--- STATE, ANTI-BAN, ANTI-WARP & DETECTION
+-- STATE & SMOOTH PHYSICS GUARD
 -- ============================================================
-local Paused = false
-local AntiBanWarp = true
+local GuardClampEnabled = true
 local aimEnabled = false
 local aimFov = 110
 local aimSmooth = 0.22
 local espEnabled = false
 local noclipEnabled = false
 local speedHackEnabled = false
-local walkSpeedVal = 45
+local walkSpeedVal = 40
 
+-- มหานครเรซซิ่ง: อัตราเร่งขึ้นไวขึ้น แต่คุมเพดานและลดอาการกระชาก
 local turboEnabled = false
 local turboMult = 5.0
 local noFlipCrash = true
 local carFloatEnabled = false
-local carFloatHeight = 4.5
-local anchorCFrame = nil
-local lastGoodCarCF = nil
-local lastClock = os.clock()
-
-local FlowGui = Instance.new("ScreenGui")
-FlowGui.Name = "Hub128KtFlow"
-FlowGui.ResetOnSpawn = false
-FlowGui.IgnoreGuiInset = true
-FlowGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-FlowGui.Parent = PG
-
-local AlertBanner = Instance.new("Frame")
-AlertBanner.Size = UDim2.new(0, 324, 0, 100)
-AlertBanner.Position = UDim2.new(0.5, -162, 0, 12)
-AlertBanner.BackgroundColor3 = C.bgDark
-AlertBanner.Visible = false
-AlertBanner.ZIndex = 120
-AlertBanner.Parent = FlowGui
-cr(AlertBanner, 12)
-sk(AlertBanner, C.red, 1.8, 0.05)
-gd(AlertBanner, Color3.fromRGB(50,12,24), C.bgDark, 120)
-
-local AlertTxt = Instance.new("TextLabel")
-AlertTxt.Size = UDim2.new(1, -14, 1, -30)
-AlertTxt.Position = UDim2.new(0, 7, 0, 4)
-AlertTxt.BackgroundTransparency = 1
-AlertTxt.Text = "🚨ตรวจพบความเสี่ยง/การทำงานผิดปกติ🚨\nสคริปต์หยุดรันชั่วคราวอัตโนมัติเพื่อกันแบน❗\nDeveloper by. 128K!t Hub | Office"
-AlertTxt.TextColor3 = C.white
-AlertTxt.Font = Enum.Font.GothamBold
-AlertTxt.TextSize = 9.5
-AlertTxt.ZIndex = 121
-AlertTxt.Parent = AlertBanner
-
-local ResumeBtn = Instance.new("TextButton")
-ResumeBtn.Size = UDim2.new(0, 114, 0, 21)
-ResumeBtn.Position = UDim2.new(0.5, -57, 1, -25)
-ResumeBtn.BackgroundColor3 = C.green
-ResumeBtn.Text = "กลับมาใช้งานต่อ"
-ResumeBtn.TextColor3 = C.white
-ResumeBtn.Font = Enum.Font.GothamBold
-ResumeBtn.TextSize = 9
-ResumeBtn.AutoButtonColor = false
-ResumeBtn.ZIndex = 122
-ResumeBtn.Parent = AlertBanner
-cr(ResumeBtn, 5)
+local carFloatHeight = 4.0
 
 local function refreshEspVisuals()
     safeCall(function()
@@ -257,7 +211,7 @@ local function refreshEspVisuals()
             if p ~= LP and p.Character then
                 local h = p.Character:FindFirstChild("Hub128KtEsp")
                 if h and h:IsA("Highlight") then
-                    h.Enabled = espEnabled and (not Paused)
+                    h.Enabled = espEnabled
                     h.FillColor = C.red
                     h.OutlineColor = C.white
                 end
@@ -266,93 +220,20 @@ local function refreshEspVisuals()
     end)
 end
 
-local function setPaused(state)
-    Paused = state
-    AlertBanner.Visible = state
-    refreshEspVisuals()
-    if state then
-        turboEnabled = false
-        carFloatEnabled = false
-        aimEnabled = false
-        noclipEnabled = false
-        speedHackEnabled = false
-        safeCall(function()
-            local char = LP.Character
-            local hum = char and char:FindFirstChildOfClass("Humanoid")
-            local hrp = char and char:FindFirstChild("HumanoidRootPart")
-            if hum and hum.WalkSpeed > 16 then hum.WalkSpeed = 16 end
-            if hrp then
-                hrp.AssemblyLinearVelocity = Vector3.zero
-                hrp.AssemblyAngularVelocity = Vector3.zero
-            end
-            local seat = hum and hum.SeatPart
-            if seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart then
-                seat.AssemblyRootPart.AssemblyLinearVelocity = Vector3.zero
-                seat.AssemblyRootPart.AssemblyAngularVelocity = Vector3.zero
-            end
-        end)
-    end
-end
-ResumeBtn.MouseButton1Click:Connect(function() setPaused(false) end)
-
-local detectKeywords = {
-    "anticheat","anti-cheat","anti cheat","exploit","detected","detection",
-    "injection","tamper","speedhack","speed hack","noclip","aimbot","flag","kick","ban","security","remote","suspicious"
-}
-local function scanDetectionText(msg)
-    local low = string.lower(tostring(msg or ""))
-    for _, k in ipairs(detectKeywords) do
-        if string.find(low, k, 1, true) then
-            setPaused(true)
-            return
-        end
-    end
-end
-
-LogService.MessageOut:Connect(function(msg, mType)
-    if mType == Enum.MessageType.MessageWarning or mType == Enum.MessageType.MessageError then
-        safeCall(scanDetectionText, msg)
-    end
-end)
-
+-- คุมค่าฟิสิกส์ให้ไม่หลุดกรอบสุดโต่งจนเด้งผิดปกติ
 task.spawn(function()
-    while FlowGui.Parent do
-        task.wait(0.05)
+    while true do
+        task.wait(0.12)
+        if not GuardClampEnabled then continue end
         safeCall(function()
-            local now = os.clock()
-            local dt = now - lastClock
-            lastClock = now
-            if dt <= 0 then
-                setPaused(true)
-                return
-            end
-
             local char = LP.Character
             local hum = char and char:FindFirstChildOfClass("Humanoid")
             local hrp = char and char:FindFirstChild("HumanoidRootPart")
-            local seat = hum and hum.SeatPart
-
-            if hum and hrp then
-                if hum.WalkSpeed > 180 or hum.JumpPower > 200 or hrp.AssemblyLinearVelocity.Magnitude > 480 then
-                    setPaused(true)
-                    return
-                end
-
-                if AntiBanWarp and not Paused then
-                    local activeRoot = (seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart) or hrp
-                    if anchorCFrame and not seat then
-                        local jumpDist = (hrp.Position - anchorCFrame.Position).Magnitude
-                        if jumpDist > (math.max(hum.WalkSpeed, 16) * dt * 5.5 + 50) and not hum.Sit then
-                            hrp.CFrame = anchorCFrame
-                            hrp.AssemblyLinearVelocity = Vector3.zero
-                        end
-                    end
-                    if not seat then
-                        anchorCFrame = hrp.CFrame
-                    elseif activeRoot then
-                        lastGoodCarCF = activeRoot.CFrame
-                    end
-                end
+            if hum and hum.WalkSpeed > 120 then
+                hum.WalkSpeed = walkSpeedVal
+            end
+            if hrp and hrp.AssemblyLinearVelocity.Magnitude > 340 then
+                hrp.AssemblyLinearVelocity = hrp.AssemblyLinearVelocity.Unit * 260
             end
         end)
     end
@@ -432,7 +313,6 @@ local function openAimbotPanel()
         cr(b, 7)
         sk(b, C.pAccent, 1, 0.4)
         b.MouseButton1Click:Connect(function()
-            if Paused then return end
             local nv = not getVal()
             setVal(nv)
             b.BackgroundColor3 = nv and C.green or C.card
@@ -456,7 +336,7 @@ local function openAimbotPanel()
     mkRowBtn("Noclip", function() return noclipEnabled end, function(v) noclipEnabled = v end)
     mkRowBtn("WalkSpeed (" .. tostring(walkSpeedVal) .. ")", function() return speedHackEnabled end, function(v) speedHackEnabled = v end, function(v)
         local hum = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
-        if hum then hum.WalkSpeed = (v and not Paused) and walkSpeedVal or 16 end
+        if hum then hum.WalkSpeed = v and walkSpeedVal or 16 end
     end)
 
     local stepRow = Instance.new("Frame")
@@ -508,7 +388,7 @@ local function openAimbotPanel()
 end
 
 -- ============================================================
--- SUB-PANEL 2: มหานครเรซซิ่ง
+-- SUB-PANEL 2: มหานครเรซซิ่ง (เร่งไวขึ้น + ฟิสิกส์คุมสมดุล)
 -- ============================================================
 local function openMahanakornPanel()
     local old = PG:FindFirstChild("Hub128KtMahaUI")
@@ -521,8 +401,8 @@ local function openMahanakornPanel()
     sg.Parent = PG
 
     local mf = Instance.new("Frame")
-    mf.Size = UDim2.new(0, 256, 0, 248)
-    mf.Position = UDim2.new(0.5, 35, 0.5, -124)
+    mf.Size = UDim2.new(0, 256, 0, 198)
+    mf.Position = UDim2.new(0.5, 35, 0.5, -99)
     mf.BackgroundColor3 = C.bg
     mf.ClipsDescendants = true
     mf.Parent = sg
@@ -589,7 +469,6 @@ local function openMahanakornPanel()
     cr(togB, 7)
 
     togB.MouseButton1Click:Connect(function()
-        if Paused then return end
         turboEnabled = not turboEnabled
         togB.BackgroundColor3 = turboEnabled and C.green or C.red
         togB.Text = turboEnabled and "TURBO: ON" or "TURBO: OFF"
@@ -610,7 +489,7 @@ local function openMahanakornPanel()
     rateDisp.Size = UDim2.new(1, -84, 0, 24)
     rateDisp.Position = UDim2.new(0, 42, 0, 37)
     rateDisp.BackgroundColor3 = C.bgDark
-    rateDisp.Text = string.format("อัตราเร่ง %.1fx (สูงสุด 50x)", turboMult)
+    rateDisp.Text = string.format("อัตราเร่ง %.1fx (สูงสุด 15.0x)", turboMult)
     rateDisp.TextColor3 = C.gold
     rateDisp.Font = Enum.Font.GothamBold
     rateDisp.TextSize = 9.5
@@ -629,15 +508,15 @@ local function openMahanakornPanel()
     cr(addB, 6)
 
     local function syncRate(nv)
-        turboMult = math.clamp(math.floor(nv * 10 + 0.5) / 10, 1.0, 50.0)
-        rateDisp.Text = string.format("อัตราเร่ง %.1fx (สูงสุด 50x)", turboMult)
+        turboMult = math.clamp(math.floor(nv * 10 + 0.5) / 10, 1.0, 15.0)
+        rateDisp.Text = string.format("อัตราเร่ง %.1fx (สูงสุด 15.0x)", turboMult)
     end
     subB.MouseButton1Click:Connect(function()
-        local step = (turboMult > 10) and 2.5 or 0.5
+        local step = (turboMult > 5) and 1.0 or 0.5
         syncRate(turboMult - step)
     end)
     addB.MouseButton1Click:Connect(function()
-        local step = (turboMult >= 10) and 2.5 or 0.5
+        local step = (turboMult >= 5) and 1.0 or 0.5
         syncRate(turboMult + step)
     end)
 
@@ -652,7 +531,6 @@ local function openMahanakornPanel()
     cr(crashBtn, 8)
     sk(crashBtn, C.pAccent, 1, 0.35)
     crashBtn.MouseButton1Click:Connect(function()
-        if Paused then return end
         noFlipCrash = not noFlipCrash
         crashBtn.BackgroundColor3 = noFlipCrash and C.green or C.card
         crashBtn.Text = "ชนแล้วไม่ล้ม / กันคว่ำ: " .. (noFlipCrash and "ON" or "OFF")
@@ -676,7 +554,6 @@ local function openMahanakornPanel()
     floatTog.Parent = floatBox
     cr(floatTog, 6)
     floatTog.MouseButton1Click:Connect(function()
-        if Paused then return end
         carFloatEnabled = not carFloatEnabled
         floatTog.BackgroundColor3 = carFloatEnabled and C.green or C.cardHi
         floatTog.Text = "ระบบรถลอย: " .. (carFloatEnabled and "ON" or "OFF")
@@ -715,86 +592,16 @@ local function openMahanakornPanel()
     cr(hUp, 5)
 
     hDown.MouseButton1Click:Connect(function()
-        carFloatHeight = math.clamp(carFloatHeight - 0.5, 1.0, 20.0)
+        carFloatHeight = math.clamp(carFloatHeight - 0.5, 1.0, 12.0)
         hLbl.Text = string.format("ระดับรถลอย: %.1f", carFloatHeight)
     end)
     hUp.MouseButton1Click:Connect(function()
-        carFloatHeight = math.clamp(carFloatHeight + 0.5, 1.0, 20.0)
+        carFloatHeight = math.clamp(carFloatHeight + 0.5, 1.0, 12.0)
         hLbl.Text = string.format("ระดับรถลอย: %.1f", carFloatHeight)
-    end)
-
-    local cashBox = Instance.new("Frame")
-    cashBox.Size = UDim2.new(1, -6, 0, 64)
-    cashBox.BackgroundColor3 = C.card
-    cashBox.Parent = sf
-    cr(cashBox, 10)
-    sk(cashBox, C.pAccent, 1, 0.35)
-
-    local cashInput = Instance.new("TextBox")
-    cashInput.Size = UDim2.new(0.54, -8, 0, 24)
-    cashInput.Position = UDim2.new(0, 6, 0, 6)
-    cashInput.BackgroundColor3 = C.bgDark
-    cashInput.Text = "999999"
-    cashInput.PlaceholderText = "จำนวนเงิน"
-    cashInput.TextColor3 = C.gold
-    cashInput.Font = Enum.Font.GothamBold
-    cashInput.TextSize = 10
-    cashInput.ClearTextOnFocus = false
-    cashInput.Parent = cashBox
-    cr(cashInput, 6)
-
-    local cashApply = Instance.new("TextButton")
-    cashApply.Size = UDim2.new(0.44, -6, 0, 24)
-    cashApply.Position = UDim2.new(0.56, 0, 0, 6)
-    cashApply.BackgroundColor3 = C.pMid
-    cashApply.Text = "ปรับค่าเงิน"
-    cashApply.TextColor3 = C.white
-    cashApply.Font = Enum.Font.GothamBold
-    cashApply.TextSize = 10
-    cashApply.Parent = cashBox
-    cr(cashApply, 6)
-
-    local cashNote = Instance.new("TextLabel")
-    cashNote.Size = UDim2.new(1, -12, 0, 24)
-    cashNote.Position = UDim2.new(0, 6, 0, 34)
-    cashNote.BackgroundTransparency = 1
-    cashNote.Text = "ปรับค่าเงินฝั่ง Client (ขึ้นกับระบบเช็กของแมพ)"
-    cashNote.TextColor3 = C.dim
-    cashNote.Font = Enum.Font.Gotham
-    cashNote.TextSize = 8.5
-    cashNote.TextWrapped = true
-    cashNote.Parent = cashBox
-
-    cashApply.MouseButton1Click:Connect(function()
-        if Paused then return end
-        local amt = tonumber(cashInput.Text)
-        if not amt then return end
-        safeCall(function()
-            local ls = LP:FindFirstChild("leaderstats")
-            if ls then
-                for _, stat in ipairs(ls:GetChildren()) do
-                    if stat:IsA("IntValue") or stat:IsA("NumberValue") then
-                        local n = string.lower(stat.Name)
-                        if string.find(n, "cash") or string.find(n, "money") or string.find(n, "เงิน") or string.find(n, "coin") then
-                            stat.Value = amt
-                        end
-                    end
-                end
-            end
-            for _, gui in ipairs(PG:GetDescendants()) do
-                if gui:IsA("TextLabel") or gui:IsA("TextButton") then
-                    local t = gui.Text or ""
-                    if string.find(t, "$") or string.find(t, "฿") or string.find(string.lower(t), "cash") or string.find(string.lower(t), "money") then
-                        gui.Text = tostring(amt)
-                    end
-                end
-            end
-        end)
     end)
 end
 
 RunService.Heartbeat:Connect(function(dt)
-    if Paused then return end
     safeCall(function()
         local char = LP.Character
         local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -805,12 +612,12 @@ RunService.Heartbeat:Connect(function(dt)
             local model = seat:FindFirstAncestorOfClass("Model")
 
             if noFlipCrash then
-                seat.MaxSpeed = math.max(500, turboMult * 40)
+                seat.MaxSpeed = math.max(240, turboMult * 36)
                 local _, yaw, _ = rp.CFrame:ToEulerAnglesYXZ()
                 local uprightCF = CFrame.new(rp.Position) * CFrame.Angles(0, yaw, 0)
-                if math.abs(rp.CFrame.LookVector.Y) > 0.65 or rp.AssemblyAngularVelocity.Magnitude > 14 then
-                    rp.CFrame = rp.CFrame:Lerp(uprightCF, 0.35)
-                    rp.AssemblyAngularVelocity = Vector3.zero
+                if math.abs(rp.CFrame.LookVector.Y) > 0.68 or rp.AssemblyAngularVelocity.Magnitude > 12 then
+                    rp.CFrame = rp.CFrame:Lerp(uprightCF, 0.28)
+                    rp.AssemblyAngularVelocity = rp.AssemblyAngularVelocity * 0.5
                 end
             end
 
@@ -818,13 +625,13 @@ RunService.Heartbeat:Connect(function(dt)
                 local rayParams = RaycastParams.new()
                 rayParams.FilterType = Enum.RaycastFilterType.Exclude
                 rayParams.FilterDescendantsInstances = model and {model, char} or {char}
-                local hit = workspace:Raycast(rp.Position, Vector3.new(0, -(carFloatHeight + 12), 0), rayParams)
+                local hit = workspace:Raycast(rp.Position, Vector3.new(0, -(carFloatHeight + 10), 0), rayParams)
                 if hit then
                     local targetY = hit.Position.Y + carFloatHeight
                     local diffY = targetY - rp.Position.Y
                     rp.AssemblyLinearVelocity = Vector3.new(
                         rp.AssemblyLinearVelocity.X,
-                        math.clamp(diffY * 12, -35, 35),
+                        math.clamp(diffY * 10, -24, 24),
                         rp.AssemblyLinearVelocity.Z
                     )
                 end
@@ -833,23 +640,20 @@ RunService.Heartbeat:Connect(function(dt)
             if turboEnabled then
                 local th = seat.ThrottleFloat
                 if math.abs(th) > 0.05 then
-                    local accel = rp.CFrame.LookVector * (turboMult - 1) * 38 * th * dt * 10
-                    local nextVel = rp.AssemblyLinearVelocity + accel
-                    if nextVel.Magnitude <= 420 then
-                        rp.AssemblyLinearVelocity = nextVel
-                    end
+                    local targetSpeed = math.min(turboMult * 22, 260)
+                    local desiredVel = rp.CFrame.LookVector * (th * targetSpeed)
+                    local blended = rp.AssemblyLinearVelocity:Lerp(
+                        Vector3.new(desiredVel.X, rp.AssemblyLinearVelocity.Y, desiredVel.Z),
+                        math.clamp(dt * (2.5 + turboMult * 0.6), 0.05, 0.45)
+                    )
+                    rp.AssemblyLinearVelocity = blended
                 end
-            end
-
-            if AntiBanWarp then
-                lastGoodCarCF = rp.CFrame
             end
         end
     end)
 end)
 
 RunService.RenderStepped:Connect(function()
-    if Paused then return end
     safeCall(function()
         local activeCam = workspace.CurrentCamera
         if noclipEnabled and LP.Character then
@@ -860,7 +664,7 @@ RunService.RenderStepped:Connect(function()
         if speedHackEnabled and LP.Character then
             local hum = LP.Character:FindFirstChildOfClass("Humanoid")
             if hum and hum.WalkSpeed ~= walkSpeedVal then
-                hum.WalkSpeed = math.min(walkSpeedVal, 120)
+                hum.WalkSpeed = math.min(walkSpeedVal, 100)
             end
         end
         if aimEnabled and activeCam then
@@ -879,7 +683,7 @@ RunService.RenderStepped:Connect(function()
                 end
             end
             if best then
-                activeCam.CFrame = activeCam.CFrame:Lerp(CFrame.new(activeCam.CFrame.Position, best.Position), math.clamp(aimSmooth, 0.05, 0.45))
+                activeCam.CFrame = activeCam.CFrame:Lerp(CFrame.new(activeCam.CFrame.Position, best.Position), math.clamp(aimSmooth, 0.05, 0.4))
             end
         end
     end)
@@ -1198,7 +1002,6 @@ local function buildMainHub(selectedMap, launchFn)
 
     local tState, tUI = {}, {}
     local function applyMainToggle(key, s)
-        if Paused and s then return end
         if key == "fps" then
             pcall(function() settings().Rendering.QualityLevel = s and Enum.QualityLevel.Level01 or Enum.QualityLevel.Automatic end)
         elseif key == "deep_fps" then
@@ -1300,7 +1103,7 @@ local function buildMainHub(selectedMap, launchFn)
     mkToggle("แสงเงาสวย", "เปิดเงาลงพื้น", "light")
 
     LP.Idled:Connect(function()
-        if tState["antiafk"] and not Paused then
+        if tState["antiafk"] then
             safeCall(function()
                 VirtualUser:CaptureController()
                 VirtualUser:ClickButton2(Vector2.new())
@@ -1389,11 +1192,11 @@ local function buildMainHub(selectedMap, launchFn)
         end)
     end
 
-    local GuardRow = mkSection("กันแบน & กันวาร์ป")
+    local GuardRow = mkSection("กันค่าหลุดกรอบ (Clamp)")
     local GuardBtn = Instance.new("TextButton")
     GuardBtn.Size = UDim2.new(0.96, 0, 0, 26)
-    GuardBtn.BackgroundColor3 = AntiBanWarp and C.green or C.red
-    GuardBtn.Text = "กันแบน & กันวาร์ป: " .. (AntiBanWarp and "ON" or "OFF")
+    GuardBtn.BackgroundColor3 = GuardClampEnabled and C.green or C.red
+    GuardBtn.Text = "กันค่าหลุดกรอบ: " .. (GuardClampEnabled and "ON" or "OFF")
     GuardBtn.TextColor3 = C.white
     GuardBtn.Font = Enum.Font.GothamBold
     GuardBtn.TextSize = 10
@@ -1401,9 +1204,9 @@ local function buildMainHub(selectedMap, launchFn)
     GuardBtn.Parent = GuardRow
     cr(GuardBtn, 5)
     GuardBtn.MouseButton1Click:Connect(function()
-        AntiBanWarp = not AntiBanWarp
-        GuardBtn.BackgroundColor3 = AntiBanWarp and C.green or C.red
-        GuardBtn.Text = "กันแบน & กันวาร์ป: " .. (AntiBanWarp and "ON" or "OFF")
+        GuardClampEnabled = not GuardClampEnabled
+        GuardBtn.BackgroundColor3 = GuardClampEnabled and C.green or C.red
+        GuardBtn.Text = "กันค่าหลุดกรอบ: " .. (GuardClampEnabled and "ON" or "OFF")
     end)
 
     local SrvRow = mkSection("เซิร์ฟเวอร์")
@@ -1701,3 +1504,4 @@ local function showInitialLoader()
 end
 
 safeCall(showInitialLoader)
+)
