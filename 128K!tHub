@@ -1,35 +1,5 @@
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
--- ไม่มีซอส
+if not game:IsLoaded() then game.Loaded:Wait() end
 
-
-if
- not game:IsLoaded() then game.Loaded:Wait() end
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
@@ -82,7 +52,7 @@ local function tw(o, p, t, s, d)
     safeCall(function()
         TweenService:Create(
             o,
-            TweenInfo.new(t or 0.2, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out),
+            TweenInfo.new(t or 0.22, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out),
             p
         ):Play()
     end)
@@ -140,19 +110,30 @@ local function scroll(sf)
     sf.ClipsDescendants = true
 end
 
-local function applyAvatarImage(imgLabel, userId, sizeStr)
-    safeCall(function()
-        imgLabel.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(userId) .. "&w=" .. (sizeStr or "150") .. "&h=" .. (sizeStr or "150")
-    end)
+local function bindReliableAssetImage(imgObj, primaryId, fallbackType, fallbackUserId, pxSize)
+    if not imgObj then return end
+    imgObj.Image = primaryId
+    if fallbackType == "AvatarHeadShot" and fallbackUserId then
+        imgObj.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(fallbackUserId) .. "&w=" .. tostring(pxSize or 150) .. "&h=" .. tostring(pxSize or 150)
+    end
     task.spawn(function()
-        safeCall(function()
-            local thumbType = (Enum.ThumbnailType and Enum.ThumbnailType.HeadShot) or "HeadShot"
-            local thumbSize = (Enum.ThumbnailSize and Enum.ThumbnailSize.Size150x150) or "Size150x150"
-            local url = Players:GetUserThumbnailAsync(userId, thumbType, thumbSize)
-            if url and imgLabel and imgLabel.Parent then
-                imgLabel.Image = url
+        for _ = 1, 5 do
+            if not imgObj or not imgObj.Parent then return end
+            if fallbackType == "AvatarHeadShot" and fallbackUserId then
+                pcall(function()
+                    local thumbType = (Enum.ThumbnailType and Enum.ThumbnailType.HeadShot) or "HeadShot"
+                    local thumbSize = (Enum.ThumbnailSize and Enum.ThumbnailSize.Size150x150) or "Size150x150"
+                    local url = Players:GetUserThumbnailAsync(fallbackUserId, thumbType, thumbSize)
+                    if url and url ~= "" and imgObj.Parent then
+                        imgObj.Image = url
+                    end
+                end)
+            else
+                imgObj.Image = primaryId
             end
-        end)
+            if imgObj.IsLoaded then break end
+            task.wait(0.45)
+        end
     end)
 end
 
@@ -213,13 +194,12 @@ local Paused = false
 local AntiBanWarp = true
 local aimEnabled = false
 local aimFov = 110
-local aimSmooth = 0.25
+local aimSmooth = 0.22
 local espEnabled = false
 local noclipEnabled = false
 local speedHackEnabled = false
-local walkSpeedVal = 50
+local walkSpeedVal = 45
 
--- มหานครเรซซิ่ง states
 local turboEnabled = false
 local turboMult = 5.0
 local noFlipCrash = true
@@ -237,8 +217,8 @@ FlowGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 FlowGui.Parent = PG
 
 local AlertBanner = Instance.new("Frame")
-AlertBanner.Size = UDim2.new(0, 320, 0, 96)
-AlertBanner.Position = UDim2.new(0.5, -160, 0, 12)
+AlertBanner.Size = UDim2.new(0, 324, 0, 100)
+AlertBanner.Position = UDim2.new(0.5, -162, 0, 12)
 AlertBanner.BackgroundColor3 = C.bgDark
 AlertBanner.Visible = false
 AlertBanner.ZIndex = 120
@@ -248,10 +228,10 @@ sk(AlertBanner, C.red, 1.8, 0.05)
 gd(AlertBanner, Color3.fromRGB(50,12,24), C.bgDark, 120)
 
 local AlertTxt = Instance.new("TextLabel")
-AlertTxt.Size = UDim2.new(1, -14, 1, -28)
+AlertTxt.Size = UDim2.new(1, -14, 1, -30)
 AlertTxt.Position = UDim2.new(0, 7, 0, 4)
 AlertTxt.BackgroundTransparency = 1
-AlertTxt.Text = "🚨เกมตรวจพบการทำงานผิดปกติ🚨\nสคริปหยุดรันชั่วคราวเพื่อกันแบน❗\nDeveloper by. 128K!t Hub | Office"
+AlertTxt.Text = "🚨ตรวจพบความเสี่ยง/การทำงานผิดปกติ🚨\nสคริปต์หยุดรันชั่วคราวอัตโนมัติเพื่อกันแบน❗\nDeveloper by. 128K!t Hub | Office"
 AlertTxt.TextColor3 = C.white
 AlertTxt.Font = Enum.Font.GothamBold
 AlertTxt.TextSize = 9.5
@@ -259,8 +239,8 @@ AlertTxt.ZIndex = 121
 AlertTxt.Parent = AlertBanner
 
 local ResumeBtn = Instance.new("TextButton")
-ResumeBtn.Size = UDim2.new(0, 110, 0, 20)
-ResumeBtn.Position = UDim2.new(0.5, -55, 1, -24)
+ResumeBtn.Size = UDim2.new(0, 114, 0, 21)
+ResumeBtn.Position = UDim2.new(0.5, -57, 1, -25)
 ResumeBtn.BackgroundColor3 = C.green
 ResumeBtn.Text = "กลับมาใช้งานต่อ"
 ResumeBtn.TextColor3 = C.white
@@ -293,9 +273,23 @@ local function setPaused(state)
     if state then
         turboEnabled = false
         carFloatEnabled = false
+        aimEnabled = false
+        noclipEnabled = false
+        speedHackEnabled = false
         safeCall(function()
-            local hum = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
+            local char = LP.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local hrp = char and char:FindFirstChild("HumanoidRootPart")
             if hum and hum.WalkSpeed > 16 then hum.WalkSpeed = 16 end
+            if hrp then
+                hrp.AssemblyLinearVelocity = Vector3.zero
+                hrp.AssemblyAngularVelocity = Vector3.zero
+            end
+            local seat = hum and hum.SeatPart
+            if seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart then
+                seat.AssemblyRootPart.AssemblyLinearVelocity = Vector3.zero
+                seat.AssemblyRootPart.AssemblyAngularVelocity = Vector3.zero
+            end
         end)
     end
 end
@@ -303,7 +297,7 @@ ResumeBtn.MouseButton1Click:Connect(function() setPaused(false) end)
 
 local detectKeywords = {
     "anticheat","anti-cheat","anti cheat","exploit","detected","detection",
-    "injection","tamper","speedhack","speed hack","noclip","aimbot","flag","kick","ban","security"
+    "injection","tamper","speedhack","speed hack","noclip","aimbot","flag","kick","ban","security","remote","suspicious"
 }
 local function scanDetectionText(msg)
     local low = string.lower(tostring(msg or ""))
@@ -323,12 +317,15 @@ end)
 
 task.spawn(function()
     while FlowGui.Parent do
-        task.wait(0.08)
+        task.wait(0.05)
         safeCall(function()
             local now = os.clock()
             local dt = now - lastClock
             lastClock = now
-            if dt <= 0 then setPaused(true) end
+            if dt <= 0 then
+                setPaused(true)
+                return
+            end
 
             local char = LP.Character
             local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -336,16 +333,16 @@ task.spawn(function()
             local seat = hum and hum.SeatPart
 
             if hum and hrp then
-                if hum.WalkSpeed > 220 or hum.JumpPower > 220 then
+                if hum.WalkSpeed > 180 or hum.JumpPower > 200 or hrp.AssemblyLinearVelocity.Magnitude > 480 then
                     setPaused(true)
+                    return
                 end
 
-                -- กันวาร์ปเมื่อเปิด AntiBanWarp
                 if AntiBanWarp and not Paused then
                     local activeRoot = (seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart) or hrp
                     if anchorCFrame and not seat then
                         local jumpDist = (hrp.Position - anchorCFrame.Position).Magnitude
-                        if jumpDist > (math.max(hum.WalkSpeed, 16) * dt * 6 + 65) and not hum.Sit then
+                        if jumpDist > (math.max(hum.WalkSpeed, 16) * dt * 5.5 + 50) and not hum.Sit then
                             hrp.CFrame = anchorCFrame
                             hrp.AssemblyLinearVelocity = Vector3.zero
                         end
@@ -435,6 +432,7 @@ local function openAimbotPanel()
         cr(b, 7)
         sk(b, C.pAccent, 1, 0.4)
         b.MouseButton1Click:Connect(function()
+            if Paused then return end
             local nv = not getVal()
             setVal(nv)
             b.BackgroundColor3 = nv and C.green or C.card
@@ -510,7 +508,7 @@ local function openAimbotPanel()
 end
 
 -- ============================================================
--- SUB-PANEL 2: มหานครเรซซิ่ง (เนียน มุมโค้งสวย อัตราเร่งถึง 50 + ชนไม่ล้ม + แยกรถลอย + ปรับค่าเงินฝั่ง Client)
+-- SUB-PANEL 2: มหานครเรซซิ่ง
 -- ============================================================
 local function openMahanakornPanel()
     local old = PG:FindFirstChild("Hub128KtMahaUI")
@@ -572,7 +570,6 @@ local function openMahanakornPanel()
     lay.Padding = UDim.new(0, 6)
     lay.Parent = sf
 
-    -- 1. แผงปรับอัตราเร่งถึง 50.0x แบบเรียบเนียน
     local rateBox = Instance.new("Frame")
     rateBox.Size = UDim2.new(1, -6, 0, 68)
     rateBox.BackgroundColor3 = C.card
@@ -644,7 +641,6 @@ local function openMahanakornPanel()
         syncRate(turboMult + step)
     end)
 
-    -- 2. ระบบชนแล้วไม่ล้ม (Anti-Flip / No Crash Knockdown)
     local crashBtn = Instance.new("TextButton")
     crashBtn.Size = UDim2.new(1, -6, 0, 28)
     crashBtn.BackgroundColor3 = noFlipCrash and C.green or C.card
@@ -656,12 +652,12 @@ local function openMahanakornPanel()
     cr(crashBtn, 8)
     sk(crashBtn, C.pAccent, 1, 0.35)
     crashBtn.MouseButton1Click:Connect(function()
+        if Paused then return end
         noFlipCrash = not noFlipCrash
         crashBtn.BackgroundColor3 = noFlipCrash and C.green or C.card
         crashBtn.Text = "ชนแล้วไม่ล้ม / กันคว่ำ: " .. (noFlipCrash and "ON" or "OFF")
     end)
 
-    -- 3. ระบบแยกรถลอย (Car Float System)
     local floatBox = Instance.new("Frame")
     floatBox.Size = UDim2.new(1, -6, 0, 58)
     floatBox.BackgroundColor3 = C.card
@@ -727,7 +723,6 @@ local function openMahanakornPanel()
         hLbl.Text = string.format("ระดับรถลอย: %.1f", carFloatHeight)
     end)
 
-    -- 4. แผงปรับค่าเงินฝั่ง Client (หมายเหตุ: หาก Server ตรวจสอบค่าเงินจะใช้ได้เฉพาะในเกมที่ไม่อัปเดตทับฝั่ง Server)
     local cashBox = Instance.new("Frame")
     cashBox.Size = UDim2.new(1, -6, 0, 64)
     cashBox.BackgroundColor3 = C.card
@@ -798,7 +793,6 @@ local function openMahanakornPanel()
     end)
 end
 
--- ลูปฟิสิกส์รถ: ชนแล้วไม่ล้ม + อัตราเร่งถึง 50x + แยกรถลอย + กันวาร์ป
 RunService.Heartbeat:Connect(function(dt)
     if Paused then return end
     safeCall(function()
@@ -810,9 +804,8 @@ RunService.Heartbeat:Connect(function(dt)
             local rp = seat.AssemblyRootPart
             local model = seat:FindFirstAncestorOfClass("Model")
 
-            -- กันรถคว่ำ/กระเด็นเวลาชน
             if noFlipCrash then
-                seat.MaxSpeed = math.max(500, turboMult * 45)
+                seat.MaxSpeed = math.max(500, turboMult * 40)
                 local _, yaw, _ = rp.CFrame:ToEulerAnglesYXZ()
                 local uprightCF = CFrame.new(rp.Position) * CFrame.Angles(0, yaw, 0)
                 if math.abs(rp.CFrame.LookVector.Y) > 0.65 or rp.AssemblyAngularVelocity.Magnitude > 14 then
@@ -821,7 +814,6 @@ RunService.Heartbeat:Connect(function(dt)
                 end
             end
 
-            -- ระบบแยกรถลอย
             if carFloatEnabled then
                 local rayParams = RaycastParams.new()
                 rayParams.FilterType = Enum.RaycastFilterType.Exclude
@@ -838,12 +830,14 @@ RunService.Heartbeat:Connect(function(dt)
                 end
             end
 
-            -- อัตราเร่งถึง 50.0x
             if turboEnabled then
                 local th = seat.ThrottleFloat
                 if math.abs(th) > 0.05 then
-                    local accel = rp.CFrame.LookVector * (turboMult - 1) * 42 * th * dt * 10
-                    rp.AssemblyLinearVelocity = rp.AssemblyLinearVelocity + accel
+                    local accel = rp.CFrame.LookVector * (turboMult - 1) * 38 * th * dt * 10
+                    local nextVel = rp.AssemblyLinearVelocity + accel
+                    if nextVel.Magnitude <= 420 then
+                        rp.AssemblyLinearVelocity = nextVel
+                    end
                 end
             end
 
@@ -866,7 +860,7 @@ RunService.RenderStepped:Connect(function()
         if speedHackEnabled and LP.Character then
             local hum = LP.Character:FindFirstChildOfClass("Humanoid")
             if hum and hum.WalkSpeed ~= walkSpeedVal then
-                hum.WalkSpeed = walkSpeedVal
+                hum.WalkSpeed = math.min(walkSpeedVal, 120)
             end
         end
         if aimEnabled and activeCam then
@@ -885,7 +879,7 @@ RunService.RenderStepped:Connect(function()
                 end
             end
             if best then
-                activeCam.CFrame = activeCam.CFrame:Lerp(CFrame.new(activeCam.CFrame.Position, best.Position), math.clamp(aimSmooth, 0.05, 0.5))
+                activeCam.CFrame = activeCam.CFrame:Lerp(CFrame.new(activeCam.CFrame.Position, best.Position), math.clamp(aimSmooth, 0.05, 0.45))
             end
         end
     end)
@@ -905,18 +899,19 @@ local function buildMainHub(selectedMap, launchFn)
     SG.IgnoreGuiInset = true
     SG.Parent = PG
 
-    -- ปุ่มเปิด/ปิดรูปวงกลม (ไม่ติดมุมขวาบน รูปขึ้นแน่นอน)
     local ToggleImgBtn = Instance.new("ImageButton")
     ToggleImgBtn.Size = UDim2.new(0, 46, 0, 46)
     ToggleImgBtn.Position = UDim2.new(0, 18, 0.5, -23)
     ToggleImgBtn.BackgroundColor3 = C.pDark
-    ToggleImgBtn.Image = ICON_ID
+    ToggleImgBtn.ImageColor3 = C.white
+    ToggleImgBtn.ImageTransparency = 0
     ToggleImgBtn.ScaleType = Enum.ScaleType.Crop
     ToggleImgBtn.AutoButtonColor = false
     ToggleImgBtn.ZIndex = 70
     ToggleImgBtn.Parent = SG
     cr(ToggleImgBtn, 999)
     sk(ToggleImgBtn, C.pAccent, 1.8, 0.1)
+    bindReliableAssetImage(ToggleImgBtn, ICON_ID)
 
     local BW, BH = 376, 248
     local HH, TH = 42, 30
@@ -933,7 +928,6 @@ local function buildMainHub(selectedMap, launchFn)
     sk(Main, C.pAccent, 1.5, 0.15)
     gd3(Main, C.bgDark, C.bg, Color3.fromRGB(18,8,28), 135)
 
-    -- ไฟสีขาวระยิบระยับลอยขึ้นจากด้านล่างในหน้าเมนู
     local EmberLayer = Instance.new("Frame")
     EmberLayer.Size = UDim2.new(1, 0, 1, 0)
     EmberLayer.BackgroundTransparency = 1
@@ -1120,10 +1114,11 @@ local function buildMainHub(selectedMap, launchFn)
     AvImg.Size = UDim2.new(1, -6, 1, -6)
     AvImg.Position = UDim2.new(0, 3, 0, 3)
     AvImg.BackgroundTransparency = 1
+    AvImg.ImageColor3 = C.white
     AvImg.ZIndex = 18
     AvImg.Parent = AvFrame
     cr(AvImg, 999)
-    applyAvatarImage(AvImg, LP.UserId, "150")
+    bindReliableAssetImage(AvImg, ICON_ID, "AvatarHeadShot", LP.UserId, 150)
 
     local DispL = Instance.new("TextLabel")
     DispL.Text = LP.DisplayName
@@ -1492,7 +1487,7 @@ local function buildMainHub(selectedMap, launchFn)
 end
 
 -- ============================================================
--- STEP 3: หน้าโหลดแมพที่เลือก (ขนาดกะทัดรัด ไม่บังจอ)
+-- STEP 3: หน้าโหลดแมพที่เลือก
 -- ============================================================
 local function showMapLoader(mapName, launchFn)
     local lg = Instance.new("ScreenGui")
@@ -1525,9 +1520,10 @@ local function showMapLoader(mapName, launchFn)
     av.Size = UDim2.new(1, -6, 1, -6)
     av.Position = UDim2.new(0, 3, 0, 3)
     av.BackgroundTransparency = 1
+    av.ImageColor3 = C.white
     av.Parent = ring
     cr(av, 999)
-    applyAvatarImage(av, LP.UserId, "150")
+    bindReliableAssetImage(av, ICON_ID, "AvatarHeadShot", LP.UserId, 150)
 
     local hubTitle = Instance.new("TextLabel")
     hubTitle.Size = UDim2.new(1, -16, 0, 20)
@@ -1574,8 +1570,8 @@ local function showMapLoader(mapName, launchFn)
 
     task.spawn(function()
         for i = 1, 4 do
-            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.22)
-            task.wait(0.22)
+            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.42)
+            task.wait(0.45)
         end
         if lg and lg.Parent then lg:Destroy() end
         buildMainHub(mapName, launchFn)
@@ -1583,7 +1579,7 @@ local function showMapLoader(mapName, launchFn)
 end
 
 -- ============================================================
--- STEP 2: หน้าเลือกสคริปต์ก่อนเข้าแมพ (ขนาดกะทัดรัด ไม่บังจอ)
+-- STEP 2: หน้าเลือกสคริปต์ก่อนเข้าแมพ
 -- ============================================================
 local function showScriptSelector()
     local sg = Instance.new("ScreenGui")
@@ -1643,7 +1639,7 @@ local function showScriptSelector()
 end
 
 -- ============================================================
--- STEP 1: หน้าโหลดแรก (รูปวงกลม 119855890789304 ขนาดกะทัดรัด)
+-- STEP 1: หน้าโหลดแรก
 -- ============================================================
 local function showInitialLoader()
     local lg = Instance.new("ScreenGui")
@@ -1664,11 +1660,12 @@ local function showInitialLoader()
     circleImg.Size = UDim2.new(0, 62, 0, 62)
     circleImg.Position = UDim2.new(0.5, -31, 0, 12)
     circleImg.BackgroundColor3 = C.pDark
-    circleImg.Image = ICON_ID
+    circleImg.ImageColor3 = C.white
     circleImg.ScaleType = Enum.ScaleType.Crop
     circleImg.Parent = box
     cr(circleImg, 999)
     sk(circleImg, C.pAccent, 1.8, 0.1)
+    bindReliableAssetImage(circleImg, ICON_ID)
 
     local lbl = Instance.new("TextLabel")
     lbl.Size = UDim2.new(1, -16, 0, 20)
@@ -1695,8 +1692,8 @@ local function showInitialLoader()
 
     task.spawn(function()
         for i = 1, 4 do
-            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.2)
-            task.wait(0.2)
+            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.45)
+            task.wait(0.5)
         end
         if lg and lg.Parent then lg:Destroy() end
         showScriptSelector()
