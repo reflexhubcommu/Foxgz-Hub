@@ -1,0 +1,1276 @@
+if not rAUIAWvLO:FZOUIAct() then
+	rAUIAWvLO.JTmUrRAMl:yUkDsHd()
+end
+
+local KmNlYp          = rAUIAWvLO:SHuYmfQS(string.char(75,109,78,108,89,112))
+local yjKFuy       = rAUIAWvLO:SHuYmfQS(string.char(121,106,75,70,117,121))
+local SZSbrwRJd            = rAUIAWvLO:SHuYmfQS(string.char(83,90,83,98,114,119,82,74,100))
+local yEpwkoI     = rAUIAWvLO:SHuYmfQS(string.char(121,69,112,119,107,111,73))
+local YNbxLbHF = rAUIAWvLO:SHuYmfQS(string.char(89,78,98,120,76,98,72,70))
+local kINfjRR         = rAUIAWvLO:SHuYmfQS(string.char(107,73,78,102,106,82,82))
+local EzCIursC  = rAUIAWvLO:SHuYmfQS(string.char(69,122,67,73,117,114,115,67))
+local MfIPIWd      = rAUIAWvLO:SHuYmfQS(string.char(77,102,73,80,73,87,100))
+local qoXCCX      = rAUIAWvLO:SHuYmfQS(string.char(113,111,88,67,67,88))
+
+local ZrqEhNan = nil
+GRjWQB(function()
+	ZrqEhNan = FrqKKa():SHuYmfQS(string.char(105,113,115,87,67,90,86,103))
+end)
+
+local YbcMDFDW      = KmNlYp.XEOpGee or KmNlYp.iyZXdD:yUkDsHd()
+local macLmnvWC    = YbcMDFDW:mFhBEmYpO(string.char(100,71,97,114,66,87,83,77,110))
+local hyGhBqES   = string.char(113,90,112,98,83,87,79,90,110)
+local GwVCCzKH = (YbcMDFDW.MljasCSvR == hyGhBqES)
+
+
+local NsDobLuvn = string.char(89,117,104,106,81,107,103)
+local bLBiFlKvp = {
+	YuhjQkg = {
+		EIaXnME        = string.char(3626,3619,3657,3634,3591,3650,3604,3618,3588,3656,3634,3618,32,112,80,71,104,70,103,74,101,32,85,106,112,101,111,83,114,118,32,32,32,32,32,32,32,32,32,32),
+		YTsKoXTA         = string.char(110,111,111,118,97,100,71),
+		rBMGiYQyU          = string.char(102,114,73,105,119,73,99,79),
+		pLcZdhZx       = string.char(79,74,109,111,76,105,121),
+		uSyUWD     = string.char(3648,3614,3636,3656,3617,32,89,122,81,115,110,90,100,79),
+		eOuFgNx   = string.char(3621,3604,3616,3634,3619,3632,3585,3634,3619,3611,3619,3632,3617,3623,3621,3612,3621,3585,3619,3634,3615,3636,3585),
+		xWgUtR      = string.char(3650,3627,3617,3604,3621,3639,3656,3609,3586,3633,3657,3609,3626,3640,3604),
+		NjhjZsd    = string.char(3611,3619,3633,3610,3614,3639,3657,3609,3612,3636,3623,3648,3619,3637,3618,3610,3649,3621,3632,3611,3636,3604,3648,3591,3634),
+		ZMvmTHU           = string.char(3621,3604,3588,3623,3634,3617,3649,3621,3588),
+		JRfjoPs         = string.char(3621,3604,3648,3629,3615,3648,3615,3585,3605,3660,3607,3637,3656,3652,3617,3656,3592,3635,3648,3611,3655,3609),
+		HNRrfX         = string.char(3621,3610,3626,3636,3656,3591,3586,3629,3591,3652,3617,3656,3592,3635,3648,3611,3655,3609),
+		oYICWSPLz       = string.char(3621,3604,3619,3634,3618,3621,3632,3648,3629,3637,3618,3604,3585,3634,3619,3649,3626,3604,3591,3612,3621),
+		eRproyw      = string.char(3595,3656,3629,3609,3586,3629,3591,3649,3605,3656,3591,3605,3633,3623,3588,3609,3629,3639,3656,3609),
+		kUJrxtJ    = string.char(3621,3604,3649,3621,3588,3648,3623,3621,3634,3588,3609,3619,3623,3617,3605,3633,3623,3648,3618,3629,3632),
+		epApgwF         = string.char(3621,3610,3627,3617,3629,3585,3651,3609,3649,3617,3614),
+		gCSjqJaHp       = string.char(3617,3629,3591,3648,3627,3655,3609,3652,3585,3621,3594,3633,3604,3649,3621,3632,3621,3639,3656,3609,3586,3638,3657,3609),
+		kAYyhj    = string.char(3617,3629,3591,3648,3627,3655,3609,3651,3609,3607,3637,3656,3617,3639,3604),
+		LZbnqRp  = string.char(3648,3614,3636,3656,3617,3588,3623,3634,3617,3626,3623,3656,3634,3591,3651,3609,3607,3637,3656,3617,3639,3604),
+		zaHFzXvIt       = string.char(3585,3633,3609,3627,3621,3640,3604,32,85,98,121,87,109,116,79,77),
+		izCsMw     = string.char(3611,3657,3629,3591,3585,3633,3609,3650,3604,3609,3648,3605,3632,3648,3617,3639,3656,3629,3618,3639,3609,3609,3636,3656,3591),
+		IbVHKG           = string.char(3648,3614,3636,3656,3617,3616,3634,3614,3626,3623,3618),
+		nYnQGNnLX         = string.char(3611,3619,3633,3610,3616,3634,3614,3651,3627,3657,3626,3623,3618,3586,3638,3657,3609),
+		YrejyChT         = string.char(3648,3614,3636,3656,3617,3649,3626,3591,3649,3621,3632,3648,3591,3634),
+		TOgLwY       = string.char(3611,3619,3633,3610,3649,3626,3591,3651,3627,3657,3604,3641,3626,3623,3618,3591,3634,3617),
+		HfgOJJD     = string.char(3617,3640,3617,3617,3629,3591,3585,3621,3657,3629,3591,32,40,113,65,90,101,107,74,73,67,103,41),
+		zzzhKO     = string.char(3588,3639,3609,3588,3656,3634,3607,3633,3657,3591,3627,3617,3604),
+		aOVauLm       = string.char(3586,3609,3634,3604,32,89,122,120,98,84,115,103),
+		KJgzFBm      = string.char(3648,3621,3655,3585),
+		awQlyKEi        = string.char(3585,3621,3634,3591),
+		sneSmfk      = string.char(3651,3627,3597,3656),
+		xPIEHHOE       = string.char(3588,3623,3634,3617,3592,3634,3591,32,89,122,120,98,84,115,103),
+		VriVZf          = string.char(3648,3586,3657,3617),
+		HAXkRr         = string.char(3592,3634,3591),
+		xuvwkr        = string.char(3592,3634,3591,3617,3634,3585),
+		GCtZIVnUu          = string.char(3616,3634,3625,3634),
+		FvnbHBO  = string.char(3592,3633,3604,3585,3634,3619,3648,3595,3636,3619,3660,3615,3648,3623,3629,3619,3660),
+		FriGuRd        = string.char(3648,3586,3657,3634,3648,3595,3636,3619,3660,3615,3648,3604,3636,3617),
+		lhkjCKuR           = string.char(3618,3657,3634,3618,3648,3595,3636,3619,3660,3615,3588,3609,3609,3657,3629,3618),
+		nznSMvmZ        = string.char(104,109,104,69,73,88,72),
+		uiorIDVex         = string.char(104,121,71,104,66,113,69,83),
+		ETlfox    = string.char(3626,3606,3634,3609,3632,3610,3633,3597,3594,3637),
+	},
+	NaysZLUuD = {
+		EIaXnME        = string.char(90,109,99,86,90,84,70,32,120,117,66,83,120,113,32,112,80,71,104,70,103,74,101,32,85,106,112,101,111,83,114,118,32,32,32,32,32,32,32,32,32,32),
+		YTsKoXTA         = string.char(110,111,111,118,97,100,71),
+		rBMGiYQyU          = string.char(102,114,73,105,119,73,99,79),
+		pLcZdhZx       = string.char(79,74,109,111,76,105,121),
+		uSyUWD     = string.char(115,88,122,69,98,98,66,87,32,89,122,81,115,110,90,100,79),
+		eOuFgNx   = string.char(73,84,75,111,81,119,111,73,68,32,88,76,119,89,68,113,82,32,79,98,87,122,110,69,102,87),
+		xWgUtR      = string.char(104,79,100,112,84,99,32,97,65,81,112,111,72,84,73,73),
+		NjhjZsd    = string.char(97,65,81,112,111,72,84,73,73,32,67,66,71,98,115,109,32,38,32,98,73,122,80,98,108,32,85,66,116,101,72,84,89,74,108),
+		ZMvmTHU           = string.char(73,84,75,111,81,119,111,73,68,32,69,103,75,103,104,113,107,65,68),
+		JRfjoPs         = string.char(67,68,120,106,66,98,70,88,68,32,81,82,113,82,99,80,32,79,72,66,88,75,115,121,66),
+		HNRrfX         = string.char(78,97,81,102,104,86,114,32,87,109,82,89,98,86,74,77),
+		oYICWSPLz       = string.char(73,84,75,111,81,119,111,73,68,32,105,83,112,67,117,82,73,32,100,74,100,66,121,99,117),
+		eRproyw      = string.char(77,114,101,79,121,115,78,100,68,32,81,89,104,87,89,112,90,115),
+		kUJrxtJ    = string.char(77,114,101,79,121,115,78,100,68,32,112,108,88,122,109,97,32,117,79,113,81,66,65,39,32,121,87,120,68,71,74,117,117,105),
+		epApgwF         = string.char(67,68,120,106,66,98,70,88,68,32,115,89,106,81,84,89),
+		gCSjqJaHp       = string.char(103,67,76,82,101,109,66,90,65,32,74,104,66,82,73,109,108,97,104,32,38,32,74,114,89,108,119,109,32,89,122,81,115,110,90,100,79),
+		kAYyhj    = string.char(114,72,88,88,69,115,84,103,80),
+		LZbnqRp  = string.char(107,77,66,122,87,75,88,70,32,102,120,83,115,100,118,122,107,100,32,105,110,32,86,114,105,86,90,102,32,80,116,70,120,109,67),
+		zaHFzXvIt       = string.char(116,73,66,87,77,79,114,45,85,98,121,87,109,116,79,77),
+		izCsMw     = string.char(69,98,111,108,65,71,105,111,81,32,121,71,110,73,86,117,73,120,32,72,99,113,69,107,121),
+		IbVHKG           = string.char(122,105,68,109,65,82,70,32,88,74,89,89,71,102),
+		nYnQGNnLX         = string.char(102,84,121,102,114,102,72,71,109,32,106,85,80,100,117,112,68,76,32,101,65,90,86,121,99,118,104,99),
+		YrejyChT         = string.char(107,73,78,102,106,82,82,32,38,32,87,108,86,86,106,122,116,97,88),
+		TOgLwY       = string.char(122,105,68,109,65,82,70,32,76,121,76,65,86,104,122,32,79,72,66,88,75,115,121,66),
+		HfgOJJD     = string.char(103,118,107,78,81,122,109,32,113,65,90,101,107,74,73,67,103),
+		zzzhKO     = string.char(104,86,83,115,109,84,75,115,116,32,97,103,89,70,114,83,104,88,113),
+		aOVauLm       = string.char(89,122,120,98,84,115,103,32,116,85,103,90,98,109,71),
+		KJgzFBm      = string.char(121,121,78,89,107,65,73),
+		awQlyKEi        = string.char(71,112,97,79,100,108),
+		sneSmfk      = string.char(89,66,121,117,115,78),
+		xPIEHHOE       = string.char(89,122,120,98,84,115,103,32,110,117,114,116,106,107,107,101),
+		VriVZf          = string.char(76,84,77,90,116,83,80,90),
+		HAXkRr         = string.char(79,86,102,66,109,80,115,112),
+		xuvwkr        = string.char(116,113,115,101,90,80,115,85,108,32,108,122,74,117,83,120,122,118,78),
+		GCtZIVnUu          = string.char(109,67,121,80,89,98,101,81,78),
+		FvnbHBO  = string.char(81,87,103,118,80,116,90,102,32,99,71,117,119,77,81,66),
+		FriGuRd        = string.char(109,88,108,81,121,98,74,122,116,32,81,87,103,118,80,116,90,102),
+		lhkjCKuR           = string.char(69,117,84,76,77,104,70,32,113,67,70,65,113,118,73,71,90,32,116,88,86,120,75,74,100,111),
+		nznSMvmZ        = string.char(104,109,104,69,73,88,72),
+		uiorIDVex         = string.char(104,121,71,104,66,113,69,83),
+		ETlfox    = string.char(66,84,102,98,74,71,119,118,32,85,75,118,105,65,98,88,73),
+	}
+}
+
+
+local dQpBaac = {
+	vbxKijX      = oHHoUaXk.EVLkSJF(14, 8, 28),
+	JAudplV  = oHHoUaXk.EVLkSJF(10, 5, 20),
+	OfrNYHJE    = oHHoUaXk.EVLkSJF(28, 12, 52),
+	YUfbHLL  = oHHoUaXk.EVLkSJF(38, 18, 70),
+	hwdSPrMM   = oHHoUaXk.EVLkSJF(48, 18, 82),
+	qdCcnaT    = oHHoUaXk.EVLkSJF(90, 44, 148),
+	TxFaeeudH  = oHHoUaXk.EVLkSJF(148, 92, 220),
+	SHUlMr = oHHoUaXk.EVLkSJF(180, 110, 255),
+	aakhShZ   = oHHoUaXk.EVLkSJF(255, 255, 255),
+	RuwCAgsmz     = oHHoUaXk.EVLkSJF(170, 148, 204),
+	GDbHIUGrv   = oHHoUaXk.EVLkSJF(46, 192, 100),
+	ayXogj     = oHHoUaXk.EVLkSJF(214, 54, 54),
+	UGfNvk  = oHHoUaXk.EVLkSJF(255, 148, 50),
+	JlcbGK  = oHHoUaXk.EVLkSJF(220, 180, 50),
+}
+
+
+local function ljRpwhCd(YalVYWhl, lRDRgB, fPqKpH, oxnPIZu, aAwCTqJxG)
+	return yEpwkoI:VOnHPEw(
+		YalVYWhl,
+		unHetafhL.JPifnER(fPqKpH or 0.22, oxnPIZu or KnbOfjSB.hjZoaVh.bpwFIh, aAwCTqJxG or KnbOfjSB.buvAYAijg.xacDzSuD),
+		lRDRgB
+	)
+end
+
+local function oUeVIDLf(cFDjRSsq, ueFdwPTXR)
+	local mSlwaxF = SBJXUtEU.JPifnER(string.char(81,77,104,106,112,85))
+	mSlwaxF.PnvQyWrGW = hOqHzqi.JPifnER(0, ueFdwPTXR or 6)
+	mSlwaxF.jBgcimh = cFDjRSsq
+	return mSlwaxF
+end
+
+local function veIFTMcy(cFDjRSsq, ZtRTEjN, youfof, HAXkRr)
+	local oBTMbr = SBJXUtEU.JPifnER(string.char(78,81,103,99,76,81,116,118,97))
+	oBTMbr.CrmaNCly = ZtRTEjN or dQpBaac.SHUlMr
+	oBTMbr.bcyOGd = youfof or 1
+	oBTMbr.LburzFOj = HAXkRr or 0.35
+	oBTMbr.bhGJCgIi = KnbOfjSB.bhGJCgIi.quJfxfJX
+	oBTMbr.jBgcimh = cFDjRSsq
+	return oBTMbr
+end
+
+local function RuDHVixMI(cFDjRSsq, nAODGkTrm, ukbxRwSGM, NnGDlbnT)
+	local wKXsXfWG = SBJXUtEU.JPifnER(string.char(97,110,72,105,67,73,107,111))
+	wKXsXfWG.CrmaNCly = WgQktkCj.JPifnER{
+		DnUUIVFxy.JPifnER(0, nAODGkTrm),
+		DnUUIVFxy.JPifnER(1, ukbxRwSGM),
+	}
+	wKXsXfWG.xVfOsXqhZ = NnGDlbnT or 90
+	wKXsXfWG.jBgcimh = cFDjRSsq
+	return wKXsXfWG
+end
+
+local function TwcNrr(MMtXLM)
+	MMtXLM.lOmdwOYMF = true
+	MMtXLM.EtoRUKylS = true
+	MMtXLM.xOSezaJaN = KnbOfjSB.xOSezaJaN.wNrXVWZ
+	MMtXLM.oBGbch = KnbOfjSB.oBGbch.PktSSPeat
+	MMtXLM.dAMgpnZYD = 3
+	MMtXLM.nLRtXsIQ = dQpBaac.SHUlMr
+	MMtXLM.osofxNa = KnbOfjSB.WiCJXSxNy.wNrXVWZ
+	MMtXLM.slrTiRxz = vWiZPudU.JPifnER(0, 0, 0, 0)
+end
+
+local function POGnaGYl(mztqpUk, NrzOHHvg)
+	NrzOHHvg = NrzOHHvg or mztqpUk
+	NrzOHHvg.lOmdwOYMF = true
+	local cPBmtHv = false
+	local tAgFnBgMs = nil
+	local vBtPSEs = eTKCZmKp.FYrINOPf
+	local vljxhd = mztqpUk.bdfZXDBAj
+
+	NrzOHHvg.JaPoTfkb:GuHIawG(function(mXTKrzk)
+		if mXTKrzk.aWYKiIHc == KnbOfjSB.aWYKiIHc.AJrWipH
+			or mXTKrzk.aWYKiIHc == KnbOfjSB.aWYKiIHc.OXLHEyXx then
+			cPBmtHv = true
+			vBtPSEs = mXTKrzk.bdfZXDBAj
+			vljxhd = mztqpUk.bdfZXDBAj
+
+			local uyTQKtni
+			uyTQKtni = mXTKrzk.yksBbGgZO:GuHIawG(function()
+				if mXTKrzk.dyBOtU == KnbOfjSB.dyBOtU.oumpqOciO then
+					cPBmtHv = false
+					if uyTQKtni then uyTQKtni:gDLfWY() end
+				end
+			end)
+		end
+	end)
+
+	NrzOHHvg.nOYELs:GuHIawG(function(mXTKrzk)
+		if mXTKrzk.aWYKiIHc == KnbOfjSB.aWYKiIHc.GMXbHkN
+			or mXTKrzk.aWYKiIHc == KnbOfjSB.aWYKiIHc.OXLHEyXx then
+			tAgFnBgMs = mXTKrzk
+		end
+	end)
+
+	YNbxLbHF.nOYELs:GuHIawG(function(mXTKrzk)
+		if mXTKrzk == tAgFnBgMs and cPBmtHv then
+			local lJVgtrqy = mXTKrzk.bdfZXDBAj - vBtPSEs
+			mztqpUk.bdfZXDBAj = vWiZPudU.JPifnER(
+				vljxhd.yRXgRS.iWmfgNQD, vljxhd.yRXgRS.IvuPaFVFW + lJVgtrqy.yRXgRS,
+				vljxhd.wNrXVWZ.iWmfgNQD, vljxhd.wNrXVWZ.IvuPaFVFW + lJVgtrqy.wNrXVWZ
+			)
+		end
+	end)
+end
+
+local function mfRJBse(swUUwY)
+	if not ZrqEhNan then return end
+	GRjWQB(function()
+		ZrqEhNan.OqPKolA = swUUwY
+	end)
+end
+
+
+local GIMuFO = macLmnvWC:cJRxJJw(string.char(105,100,76,108,75,89))
+if GIMuFO then
+	GIMuFO:ZhZzbKEm()
+end
+
+
+local LMIMIs = SBJXUtEU.JPifnER(string.char(113,77,86,82,121,97,85,67))
+LMIMIs.MljasCSvR = string.char(105,100,76,108,75,89)
+LMIMIs.kKjyfDjAM = false
+LMIMIs.ohrHOkCw = KnbOfjSB.ohrHOkCw.CJwVOT
+LMIMIs.NGPrMi = true
+LMIMIs.jBgcimh = macLmnvWC
+
+
+local ykwKXh = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+ykwKXh.MljasCSvR = string.char(113,90,118,102,117,79,81,117)
+ykwKXh.tUgZbmG = vWiZPudU.JPifnER(0, 82, 0, 26)
+ykwKXh.bdfZXDBAj = vWiZPudU.JPifnER(0, 14, 0, 22)
+ykwKXh.QfxoRSU = dQpBaac.hwdSPrMM
+ykwKXh.ZZNggvW = string.char(112,80,71,104,70,103,74,101,32,85,106,112,101,111,83,114,118)
+ykwKXh.glPcKl = dQpBaac.aakhShZ
+ykwKXh.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+ykwKXh.dInSWRw = 10
+ykwKXh.jBgcimh = LMIMIs
+oUeVIDLf(ykwKXh, 6)
+veIFTMcy(ykwKXh, dQpBaac.SHUlMr, 1.2, 0.2)
+RuDHVixMI(ykwKXh, dQpBaac.hwdSPrMM, dQpBaac.qdCcnaT, 90)
+POGnaGYl(ykwKXh)
+
+
+local MBLUmX, zckktvTp = 360, 240
+local ZpyfWjHn = 38
+local DhQvZV = 28
+
+local POoJLtXq = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+POoJLtXq.MljasCSvR = string.char(80,79,111,74,76,116,88,113)
+POoJLtXq.tUgZbmG = vWiZPudU.JPifnER(0, MBLUmX, 0, zckktvTp)
+POoJLtXq.bdfZXDBAj = vWiZPudU.JPifnER(0, 14, 0, 56)
+POoJLtXq.QfxoRSU = dQpBaac.vbxKijX
+POoJLtXq.HzyRZRjQJ = true
+POoJLtXq.lOmdwOYMF = true
+POoJLtXq.jBgcimh = LMIMIs
+oUeVIDLf(POoJLtXq, 6)
+veIFTMcy(POoJLtXq, dQpBaac.SHUlMr, 1.2, 0.25)
+RuDHVixMI(POoJLtXq, dQpBaac.JAudplV, dQpBaac.vbxKijX, 135)
+
+local URDVvMTw = SBJXUtEU.JPifnER(string.char(85,82,68,86,118,77,84,119))
+URDVvMTw.iWmfgNQD = (YNbxLbHF.NVnlkC and not YNbxLbHF.MvWJbBmq) and 0.92 or 1.0
+URDVvMTw.jBgcimh = POoJLtXq
+
+
+local oesCym = true
+local function TrfzRBq()
+	oesCym = not oesCym
+	POoJLtXq.SjnROH = oesCym
+end
+
+ykwKXh.ivLZKg:GuHIawG(TrfzRBq)
+YNbxLbHF.JaPoTfkb:GuHIawG(function(mXTKrzk, ijfsCBhcN)
+	if ijfsCBhcN then return end
+	if mXTKrzk.DzaEjv == KnbOfjSB.DzaEjv.TOcbFEBqa then
+		TrfzRBq()
+	end
+end)
+
+
+local KADICq = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+KADICq.MljasCSvR = string.char(71,103,86,81,101,79,66,102)
+KADICq.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, ZpyfWjHn)
+KADICq.QfxoRSU = dQpBaac.hwdSPrMM
+KADICq.kQwDQztyb = 0
+KADICq.jBgcimh = POoJLtXq
+GoKgjEQUx = RuDHVixMI(KADICq, dQpBaac.hwdSPrMM, oHHoUaXk.EVLkSJF(62, 24, 108), 95)
+
+local bLEPPKogF = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+bLEPPKogF.ZZNggvW = string.char(112,80,71,104,70,103,74,101,32,85,106,112,101,111,83,114,118)
+bLEPPKogF.tUgZbmG = vWiZPudU.JPifnER(0, 110, 1, -12)
+bLEPPKogF.bdfZXDBAj = vWiZPudU.JPifnER(0, 10, 0, 2)
+bLEPPKogF.GIjHpQ = 1
+bLEPPKogF.glPcKl = dQpBaac.aakhShZ
+bLEPPKogF.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+bLEPPKogF.dInSWRw = 13
+bLEPPKogF.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+bLEPPKogF.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+bLEPPKogF.jBgcimh = KADICq
+
+
+local iWMyDPpVf = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+iWMyDPpVf.tUgZbmG = vWiZPudU.JPifnER(1, -90, 0, 12)
+iWMyDPpVf.bdfZXDBAj = vWiZPudU.JPifnER(0, 10, 1, -14)
+iWMyDPpVf.GIjHpQ = 1
+iWMyDPpVf.HzyRZRjQJ = true
+iWMyDPpVf.jBgcimh = KADICq
+
+local eFmeAonE = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+eFmeAonE.ZZNggvW = bLBiFlKvp.YuhjQkg.EIaXnME
+eFmeAonE.tUgZbmG = vWiZPudU.JPifnER(0, 440, 1, 0)
+eFmeAonE.bdfZXDBAj = vWiZPudU.JPifnER(0, 0, 0, 0)
+eFmeAonE.GIjHpQ = 1
+eFmeAonE.glPcKl = dQpBaac.TxFaeeudH
+eFmeAonE.csIBIpxa = KnbOfjSB.csIBIpxa.qWyFeyyj
+eFmeAonE.dInSWRw = 9
+eFmeAonE.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+eFmeAonE.jBgcimh = iWMyDPpVf
+
+jXhWDwkXv.sXsomaoI(function()
+	local niABTm = 0
+	while LMIMIs and LMIMIs.jBgcimh do
+		niABTm = niABTm - 0.65
+		if niABTm < -340 then
+			niABTm = iWMyDPpVf.iTJPxBXOE.yRXgRS
+		end
+		eFmeAonE.bdfZXDBAj = vWiZPudU.JPifnER(0, niABTm, 0, 0)
+		yjKFuy.KnkaaDF:yUkDsHd()
+	end
+end)
+
+
+local jwMMLWOYi = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+jwMMLWOYi.tUgZbmG = vWiZPudU.JPifnER(0, 24, 0, 24)
+jwMMLWOYi.bdfZXDBAj = vWiZPudU.JPifnER(1, -32, 0.5, -12)
+jwMMLWOYi.QfxoRSU = dQpBaac.qdCcnaT
+jwMMLWOYi.ZZNggvW = string.char(8722)
+jwMMLWOYi.glPcKl = dQpBaac.aakhShZ
+jwMMLWOYi.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+jwMMLWOYi.dInSWRw = 16
+jwMMLWOYi.jBgcimh = KADICq
+oUeVIDLf(jwMMLWOYi, 5)
+
+
+local qgxCbXrr = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+qgxCbXrr.tUgZbmG = vWiZPudU.JPifnER(1, -12, 0, DhQvZV)
+qgxCbXrr.bdfZXDBAj = vWiZPudU.JPifnER(0, 6, 0, ZpyfWjHn + 4)
+qgxCbXrr.QfxoRSU = dQpBaac.JAudplV
+qgxCbXrr.jBgcimh = POoJLtXq
+oUeVIDLf(qgxCbXrr, 5)
+veIFTMcy(qgxCbXrr, dQpBaac.SHUlMr, 1, 0.55)
+
+local QYxqJp = SBJXUtEU.JPifnER(string.char(84,73,109,85,122,121,97))
+QYxqJp.BMdaYs = KnbOfjSB.BMdaYs.BRuiikC
+QYxqJp.IOVDhVm = hOqHzqi.JPifnER(0, 4)
+QYxqJp.BmkvdV = KnbOfjSB.BmkvdV.VEXYFb
+QYxqJp.tUJfohAG = KnbOfjSB.tUJfohAG.VEXYFb
+QYxqJp.jBgcimh = qgxCbXrr
+
+local YRqkAS = { string.char(89,84,115,75,111,88,84,65), string.char(114,66,77,71,105,89,81,121,85), string.char(112,76,99,90,100,104,90,120) }
+local QYuSZloK = {}
+for Wxvlhk, xmkzeHk in ipairs(YRqkAS) do
+	local ZZUsNI = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+	ZZUsNI.tUgZbmG = vWiZPudU.JPifnER(0.32, 0, 0, 22)
+	ZZUsNI.QfxoRSU = dQpBaac.hwdSPrMM
+	ZZUsNI.ZZNggvW = bLBiFlKvp.YuhjQkg[xmkzeHk]
+	ZZUsNI.glPcKl = dQpBaac.RuwCAgsmz
+	ZZUsNI.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+	ZZUsNI.dInSWRw = 10
+	ZZUsNI.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+	ZZUsNI.jBgcimh = qgxCbXrr
+	oUeVIDLf(ZZUsNI, 4)
+	QYuSZloK[xmkzeHk] = ZZUsNI
+end
+
+
+local vqWzQn = ZpyfWjHn + DhQvZV + 8
+local vMCqGDRjY = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+vMCqGDRjY.tUgZbmG = vWiZPudU.JPifnER(1, -12, 1, -(vqWzQn + 6))
+vMCqGDRjY.bdfZXDBAj = vWiZPudU.JPifnER(0, 6, 0, vqWzQn)
+vMCqGDRjY.GIjHpQ = 1
+vMCqGDRjY.HzyRZRjQJ = true
+vMCqGDRjY.jBgcimh = POoJLtXq
+
+
+local QPZjgaB = SBJXUtEU.JPifnER(string.char(112,88,71,80,109,80,78,83,113))
+QPZjgaB.tUgZbmG = vWiZPudU.JPifnER(1, 0, 1, 0)
+QPZjgaB.GIjHpQ = 1
+QPZjgaB.jBgcimh = vMCqGDRjY
+TwcNrr(QPZjgaB)
+
+local TVwRgBt = SBJXUtEU.JPifnER(string.char(84,73,109,85,122,121,97))
+TVwRgBt.IOVDhVm = hOqHzqi.JPifnER(0, 6)
+TVwRgBt.jBgcimh = QPZjgaB
+
+local mHcwpX = SBJXUtEU.JPifnER(string.char(85,111,86,79,109,81,105,121))
+mHcwpX.pflpsy = hOqHzqi.JPifnER(0, 2)
+mHcwpX.yNyqgHu = hOqHzqi.JPifnER(0, 6)
+mHcwpX.ggwzmKgT = hOqHzqi.JPifnER(0, 2)
+mHcwpX.pnBhlEy = hOqHzqi.JPifnER(0, 4)
+mHcwpX.jBgcimh = QPZjgaB
+
+local KaGxozkr = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+KaGxozkr.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, 84)
+KaGxozkr.QfxoRSU = dQpBaac.OfrNYHJE
+KaGxozkr.jBgcimh = QPZjgaB
+oUeVIDLf(KaGxozkr, 6)
+veIFTMcy(KaGxozkr, dQpBaac.SHUlMr, 1, 0.45)
+RuDHVixMI(KaGxozkr, dQpBaac.YUfbHLL, dQpBaac.OfrNYHJE, 120)
+
+local rFVtqKFDD = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+rFVtqKFDD.tUgZbmG = vWiZPudU.JPifnER(0, 58, 0, 58)
+rFVtqKFDD.bdfZXDBAj = vWiZPudU.JPifnER(0, 12, 0.5, -29)
+rFVtqKFDD.QfxoRSU = dQpBaac.hwdSPrMM
+rFVtqKFDD.jBgcimh = KaGxozkr
+oUeVIDLf(rFVtqKFDD, 6)
+veIFTMcy(rFVtqKFDD, dQpBaac.SHUlMr, 1.4, 0.2)
+
+local MOuuah = SBJXUtEU.JPifnER(string.char(105,116,70,118,86,109,99,102,120))
+MOuuah.tUgZbmG = vWiZPudU.JPifnER(1, -4, 1, -4)
+MOuuah.bdfZXDBAj = vWiZPudU.JPifnER(0, 2, 0, 2)
+MOuuah.GIjHpQ = 1
+MOuuah.jBgcimh = rFVtqKFDD
+oUeVIDLf(MOuuah, 4)
+
+jXhWDwkXv.sXsomaoI(function()
+	local zqfhcKj, QVyhoBZ = GRjWQB(function()
+		return KmNlYp:yzRMchACu(
+			YbcMDFDW.wutjswj,
+			KnbOfjSB.rLXcZce.viRanYr,
+			KnbOfjSB.RQtDgWY.oFfhniK
+		)
+	end)
+	if zqfhcKj and QVyhoBZ then
+		MOuuah.pGhBlNrV = QVyhoBZ
+	end
+end)
+
+local FgvIhOF = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+FgvIhOF.ZZNggvW = YbcMDFDW.TSosLrwvl
+FgvIhOF.tUgZbmG = vWiZPudU.JPifnER(1, -165, 0, 20)
+FgvIhOF.bdfZXDBAj = vWiZPudU.JPifnER(0, 80, 0, 14)
+FgvIhOF.GIjHpQ = 1
+FgvIhOF.glPcKl = dQpBaac.aakhShZ
+FgvIhOF.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+FgvIhOF.dInSWRw = 13
+FgvIhOF.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+FgvIhOF.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+FgvIhOF.jBgcimh = KaGxozkr
+
+local LfRQvF = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+LfRQvF.ZZNggvW = string.char(64) .. YbcMDFDW.MljasCSvR
+LfRQvF.tUgZbmG = vWiZPudU.JPifnER(1, -165, 0, 16)
+LfRQvF.bdfZXDBAj = vWiZPudU.JPifnER(0, 80, 0, 35)
+LfRQvF.GIjHpQ = 1
+LfRQvF.glPcKl = dQpBaac.RuwCAgsmz
+LfRQvF.csIBIpxa = KnbOfjSB.csIBIpxa.qWyFeyyj
+LfRQvF.dInSWRw = 10
+LfRQvF.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+LfRQvF.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+LfRQvF.jBgcimh = KaGxozkr
+
+local CbxPBKz = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+CbxPBKz.ZZNggvW = bLBiFlKvp.YuhjQkg.ETlfox
+CbxPBKz.tUgZbmG = vWiZPudU.JPifnER(1, -165, 0, 14)
+CbxPBKz.bdfZXDBAj = vWiZPudU.JPifnER(0, 80, 0, 53)
+CbxPBKz.GIjHpQ = 1
+CbxPBKz.glPcKl = dQpBaac.TxFaeeudH
+CbxPBKz.csIBIpxa = KnbOfjSB.csIBIpxa.qWyFeyyj
+CbxPBKz.dInSWRw = 9
+CbxPBKz.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+CbxPBKz.jBgcimh = KaGxozkr
+
+local RZTDJTjB = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+RZTDJTjB.tUgZbmG = vWiZPudU.JPifnER(0, 74, 0, 24)
+RZTDJTjB.bdfZXDBAj = vWiZPudU.JPifnER(1, -84, 0.5, -12)
+RZTDJTjB.jBgcimh = KaGxozkr
+oUeVIDLf(RZTDJTjB, 5)
+if GwVCCzKH then
+	RuDHVixMI(RZTDJTjB, dQpBaac.ayXogj, dQpBaac.UGfNvk, 90)
+else
+	RuDHVixMI(RZTDJTjB, dQpBaac.GDbHIUGrv, oHHoUaXk.EVLkSJF(70, 185, 130), 90)
+end
+
+local UVCWLAuf = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+UVCWLAuf.ZZNggvW = GwVCCzKH and bLBiFlKvp.YuhjQkg.uiorIDVex or bLBiFlKvp.YuhjQkg.nznSMvmZ
+UVCWLAuf.tUgZbmG = vWiZPudU.JPifnER(1, 0, 1, 0)
+UVCWLAuf.GIjHpQ = 1
+UVCWLAuf.glPcKl = dQpBaac.aakhShZ
+UVCWLAuf.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+UVCWLAuf.dInSWRw = 10
+UVCWLAuf.jBgcimh = RZTDJTjB
+
+local AKTakRl = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+AKTakRl.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, 44)
+AKTakRl.QfxoRSU = dQpBaac.OfrNYHJE
+AKTakRl.jBgcimh = QPZjgaB
+oUeVIDLf(AKTakRl, 6)
+veIFTMcy(AKTakRl, dQpBaac.SHUlMr, 1, 0.55)
+
+local TqRGeH = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+TqRGeH.ZZNggvW = string.char(112,80,71,104,70,103,74,101,32,85,106,112,101,111,83,114,118,32,32,8226,32,32,72,83,81,72,90,97,101,80,103,58,32) .. hyGhBqES .. string.char(92,110,81,100,86,107,74,73,67,58,32) .. (YNbxLbHF.NVnlkC and string.char(85,109,122,84,65,102,81,119,32,47,32,79,88,76,72,69,121,88,120) or string.char(80,97,109,82,69,104,105,114,89,32,47,32,121,109,69,103,88,113,88,108,122,32,40,84,79,99,98,70,69,66,113,97,41))
+TqRGeH.tUgZbmG = vWiZPudU.JPifnER(1, -16, 1, 0)
+TqRGeH.bdfZXDBAj = vWiZPudU.JPifnER(0, 8, 0, 0)
+TqRGeH.GIjHpQ = 1
+TqRGeH.glPcKl = dQpBaac.RuwCAgsmz
+TqRGeH.csIBIpxa = KnbOfjSB.csIBIpxa.qWyFeyyj
+TqRGeH.dInSWRw = 10
+TqRGeH.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+TqRGeH.TpmJSf = true
+TqRGeH.jBgcimh = AKTakRl
+
+
+local UrDCuX = SBJXUtEU.JPifnER(string.char(112,88,71,80,109,80,78,83,113))
+UrDCuX.tUgZbmG = vWiZPudU.JPifnER(1, 0, 1, 0)
+UrDCuX.GIjHpQ = 1
+UrDCuX.SjnROH = false
+UrDCuX.jBgcimh = vMCqGDRjY
+TwcNrr(UrDCuX)
+
+local INDjPK = SBJXUtEU.JPifnER(string.char(84,73,109,85,122,121,97))
+INDjPK.IOVDhVm = hOqHzqi.JPifnER(0, 5)
+INDjPK.jBgcimh = UrDCuX
+
+local treuVmZWC = SBJXUtEU.JPifnER(string.char(85,111,86,79,109,81,105,121))
+treuVmZWC.pflpsy = hOqHzqi.JPifnER(0, 2)
+treuVmZWC.yNyqgHu = hOqHzqi.JPifnER(0, 8)
+treuVmZWC.ggwzmKgT = hOqHzqi.JPifnER(0, 2)
+treuVmZWC.pnBhlEy = hOqHzqi.JPifnER(0, 4)
+treuVmZWC.jBgcimh = UrDCuX
+
+local DYzCOMRN, RLbcCEh, MtmucpEhv, vVhhuU = {}, {}, {}, {}
+
+local function hfMMRDDIt(JHEdpI, XDRsvo)
+	DYzCOMRN[JHEdpI] = XDRsvo
+	local ijONmQ = vVhhuU[JHEdpI]
+	if not ijONmQ then return end
+	ljRpwhCd(ijONmQ.vbxKijX, { QfxoRSU = XDRsvo and dQpBaac.GDbHIUGrv or dQpBaac.ayXogj }, 0.2):dxHzgoDH()
+	ljRpwhCd(ijONmQ.QLXiHT, { bdfZXDBAj = XDRsvo and vWiZPudU.JPifnER(1, -16, 0.5, -7) or vWiZPudU.JPifnER(0, 2, 0.5, -7) }, 0.2):dxHzgoDH()
+end
+
+local function AWpXTZMXa(eSVXSfqrY, RJJKrsBKm, burBpWDC, JHEdpI, vtRiqUz, PPeVXCZK)
+	DYzCOMRN[JHEdpI] = false
+	local OfrNYHJE = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+	OfrNYHJE.MljasCSvR = JHEdpI
+	OfrNYHJE.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, 46)
+	OfrNYHJE.QfxoRSU = dQpBaac.OfrNYHJE
+	OfrNYHJE.jBgcimh = eSVXSfqrY
+	oUeVIDLf(OfrNYHJE, 6)
+	veIFTMcy(OfrNYHJE, dQpBaac.SHUlMr, 1, 0.55)
+
+	local qHIxwVvj = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+	qHIxwVvj.ZZNggvW = bLBiFlKvp.YuhjQkg[RJJKrsBKm]
+	qHIxwVvj.tUgZbmG = vWiZPudU.JPifnER(1, -56, 0, 18)
+	qHIxwVvj.bdfZXDBAj = vWiZPudU.JPifnER(0, 8, 0, 5)
+	qHIxwVvj.GIjHpQ = 1
+	qHIxwVvj.glPcKl = dQpBaac.aakhShZ
+	qHIxwVvj.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+	qHIxwVvj.dInSWRw = 11
+	qHIxwVvj.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+	qHIxwVvj.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+	qHIxwVvj.jBgcimh = OfrNYHJE
+
+	local GAOEMQQO = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+	GAOEMQQO.ZZNggvW = bLBiFlKvp.YuhjQkg[burBpWDC]
+	GAOEMQQO.tUgZbmG = vWiZPudU.JPifnER(1, -56, 0, 15)
+	GAOEMQQO.bdfZXDBAj = vWiZPudU.JPifnER(0, 8, 0, 24)
+	GAOEMQQO.GIjHpQ = 1
+	GAOEMQQO.glPcKl = dQpBaac.RuwCAgsmz
+	GAOEMQQO.csIBIpxa = KnbOfjSB.csIBIpxa.qWyFeyyj
+	GAOEMQQO.dInSWRw = 9
+	GAOEMQQO.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+	GAOEMQQO.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+	GAOEMQQO.jBgcimh = OfrNYHJE
+
+	MtmucpEhv[JHEdpI] = { FDoiUzVa = qHIxwVvj, ZIIbAZSVy = GAOEMQQO, RJJKrsBKm = RJJKrsBKm, burBpWDC = burBpWDC }
+
+	local LCQyrJVz = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+	LCQyrJVz.tUgZbmG = vWiZPudU.JPifnER(0, 36, 0, 18)
+	LCQyrJVz.bdfZXDBAj = vWiZPudU.JPifnER(1, -44, 0.5, -9)
+	LCQyrJVz.QfxoRSU = dQpBaac.ayXogj
+	LCQyrJVz.jBgcimh = OfrNYHJE
+	oUeVIDLf(LCQyrJVz, 4)
+
+	local QLXiHT = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+	QLXiHT.tUgZbmG = vWiZPudU.JPifnER(0, 14, 0, 14)
+	QLXiHT.bdfZXDBAj = vWiZPudU.JPifnER(0, 2, 0.5, -7)
+	QLXiHT.QfxoRSU = dQpBaac.aakhShZ
+	QLXiHT.jBgcimh = LCQyrJVz
+	oUeVIDLf(QLXiHT, 3)
+
+	vVhhuU[JHEdpI] = { vbxKijX = LCQyrJVz, QLXiHT = QLXiHT, qZUcfhfB = PPeVXCZK }
+
+	local gwxGtO = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+	gwxGtO.tUgZbmG = vWiZPudU.JPifnER(1, 0, 1, 0)
+	gwxGtO.GIjHpQ = 1
+	gwxGtO.ZZNggvW = string.char()
+	gwxGtO.FshgJqbz = false
+	gwxGtO.jBgcimh = OfrNYHJE
+
+	gwxGtO.ivLZKg:GuHIawG(function()
+		if RLbcCEh[JHEdpI] then return end
+		RLbcCEh[JHEdpI] = true
+		local MNnrXdhqS = not DYzCOMRN[JHEdpI]
+		hfMMRDDIt(JHEdpI, MNnrXdhqS)
+		jXhWDwkXv.sXsomaoI(function()
+			GRjWQB(MNnrXdhqS and vtRiqUz or PPeVXCZK)
+		end)
+		jXhWDwkXv.zxpigd(0.25, function()
+			RLbcCEh[JHEdpI] = false
+		end)
+	end)
+end
+
+
+local oxPNsOADZ, XOWSJUqL, KDZPRWAK, gYqmJW, YinRHub, xwCtWfmC = {}, {}, {}, {}, {}, {}
+local tCmOvbDqx = nil
+
+local function opBTGF()
+	mfRJBse(KnbOfjSB.CAeCAmzsg.OrXMpZ)
+	GRjWQB(function() kINfjRR.OpZEtUS = false end)
+end
+local function rgKeklAz()
+	mfRJBse(KnbOfjSB.CAeCAmzsg.WZYfpAgx)
+	GRjWQB(function() kINfjRR.OpZEtUS = true end)
+end
+
+local function gKmNZSFfl()
+	gYqmJW = {}
+	mfRJBse(KnbOfjSB.CAeCAmzsg.OrXMpZ)
+	for Wxvlhk, YalVYWhl in ipairs(tBjEEwsOn:GWBXaP()) do
+		if YalVYWhl:nbpTVAsl(string.char(109,68,107,100,114,88,106,88)) then
+			GRjWQB(function()
+				KFpQrK.jyyVbYUq(gYqmJW, {
+					mMInUTpJg = YalVYWhl,
+					ZwgclnFq = YalVYWhl.tlLlah,
+					RDLxWLg = YalVYWhl.hEnwysoRg,
+				})
+				YalVYWhl.tlLlah = KnbOfjSB.tlLlah.zxsPSrByL
+				YalVYWhl.hEnwysoRg = false
+			end)
+		end
+	end
+end
+local function NwPPQIT()
+	for Wxvlhk, RuwGQslt in ipairs(gYqmJW) do
+		GRjWQB(function()
+			RuwGQslt.mMInUTpJg.tlLlah = RuwGQslt.ZwgclnFq
+			RuwGQslt.mMInUTpJg.hEnwysoRg = RuwGQslt.RDLxWLg
+		end)
+	end
+	gYqmJW = {}
+	mfRJBse(KnbOfjSB.CAeCAmzsg.WZYfpAgx)
+end
+
+local function iWNBhqed()
+	oxPNsOADZ = {}
+	for Wxvlhk, YalVYWhl in ipairs(tBjEEwsOn:GWBXaP()) do
+		if (YalVYWhl:nbpTVAsl(string.char(111,81,76,121,90,101,85)) or YalVYWhl:nbpTVAsl(string.char(77,66,117,103,88,121,110))
+			or YalVYWhl:nbpTVAsl(string.char(107,120,98,77,117,103,104)) or YalVYWhl:nbpTVAsl(string.char(114,71,71,99,84,111,113,119,68))) and YalVYWhl.xcsWcNIR then
+			YalVYWhl.xcsWcNIR = false
+			KFpQrK.jyyVbYUq(oxPNsOADZ, YalVYWhl)
+		end
+	end
+	mfRJBse(KnbOfjSB.CAeCAmzsg.HuRvzSKt)
+end
+local function CsNIba()
+	for Wxvlhk, YalVYWhl in ipairs(oxPNsOADZ) do
+		GRjWQB(function() YalVYWhl.xcsWcNIR = true end)
+	end
+	oxPNsOADZ = {}
+	mfRJBse(KnbOfjSB.CAeCAmzsg.WZYfpAgx)
+end
+
+local function ZUDrljSg()
+	XOWSJUqL = {}
+	for Wxvlhk, YalVYWhl in ipairs(tBjEEwsOn:GWBXaP()) do
+		if YalVYWhl:nbpTVAsl(string.char(99,102,111,119,101,84,115)) or YalVYWhl:nbpTVAsl(string.char(112,113,121,99,121,76,99,70,90)) then
+			local sTNqYR = YalVYWhl.LburzFOj
+			local zqfhcKj = GRjWQB(function() YalVYWhl.LburzFOj = 1 end)
+			if zqfhcKj then
+				KFpQrK.jyyVbYUq(XOWSJUqL, { YalVYWhl = YalVYWhl, sTNqYR = sTNqYR })
+			end
+		end
+	end
+end
+local function ZoyVdw()
+	for Wxvlhk, RuwGQslt in ipairs(XOWSJUqL) do
+		GRjWQB(function() RuwGQslt.YalVYWhl.LburzFOj = RuwGQslt.sTNqYR end)
+	end
+	XOWSJUqL = {}
+end
+
+local function TCRATyYXv()
+	xwCtWfmC = {}
+	for Wxvlhk, aRvght in ipairs(KmNlYp:xSYWPw()) do
+		if aRvght ~= YbcMDFDW and aRvght.nLxdep then
+			for Wxvlhk, RuwGQslt in ipairs(aRvght.nLxdep:GWBXaP()) do
+				if RuwGQslt:nbpTVAsl(string.char(109,68,107,100,114,88,106,88)) and RuwGQslt:CqgbeQ(string.char(111,107,111,98,65,68,86)) then
+					local sTNqYR = RuwGQslt.hvvaikCW
+					RuwGQslt.hvvaikCW = 1
+					KFpQrK.jyyVbYUq(xwCtWfmC, { mMInUTpJg = RuwGQslt, sTNqYR = sTNqYR })
+				end
+			end
+		end
+	end
+end
+local function kyQIvh()
+	for Wxvlhk, RuwGQslt in ipairs(xwCtWfmC) do
+		GRjWQB(function()
+			RuwGQslt.mMInUTpJg.hvvaikCW = RuwGQslt.sTNqYR
+		end)
+	end
+	xwCtWfmC = {}
+end
+
+local function qIfFhRz()
+	GRjWQB(function()
+		YinRHub = {
+			RbulptID = kINfjRR.RbulptID,
+			JmTapY = kINfjRR.JmTapY,
+			cQyAgKT = {},
+		}
+		kINfjRR.RbulptID = 100000
+		kINfjRR.JmTapY = 100000
+		for Wxvlhk, SpecsPK in ipairs(kINfjRR:COJveR()) do
+			if SpecsPK:nbpTVAsl(string.char(118,101,68,79,68,81,89,83)) then
+				KFpQrK.jyyVbYUq(YinRHub.cQyAgKT, { YalVYWhl = SpecsPK, VbjmCUs = SpecsPK.KIOfAhV })
+				SpecsPK.KIOfAhV = 0
+			end
+		end
+	end)
+end
+local function dsGrRp()
+	GRjWQB(function()
+		if YinRHub.RbulptID then kINfjRR.RbulptID = YinRHub.RbulptID end
+		if YinRHub.JmTapY then kINfjRR.JmTapY = YinRHub.JmTapY end
+		if YinRHub.cQyAgKT then
+			for Wxvlhk, RuwGQslt in ipairs(YinRHub.cQyAgKT) do
+				if RuwGQslt.YalVYWhl and RuwGQslt.YalVYWhl.jBgcimh then
+					RuwGQslt.YalVYWhl.KIOfAhV = RuwGQslt.VbjmCUs
+				end
+			end
+		end
+	end)
+end
+
+local VVogRqBy = {}
+local function nHdsvKxn()
+	GRjWQB(function()
+		VVogRqBy = {
+			hYLQyBvO = kINfjRR.hYLQyBvO,
+			OMdkxJn = kINfjRR.OMdkxJn,
+			WsOMhEu = kINfjRR.WsOMhEu,
+			rXJdBacJ = kINfjRR.rXJdBacJ,
+		}
+		kINfjRR.hYLQyBvO = 2.5
+		kINfjRR.OMdkxJn = 14
+		kINfjRR.WsOMhEu = oHHoUaXk.EVLkSJF(178, 178, 178)
+		kINfjRR.rXJdBacJ = oHHoUaXk.EVLkSJF(178, 178, 178)
+	end)
+end
+local function PPHmdVjAN()
+	GRjWQB(function()
+		for xmkzeHk, SpecsPK in pairs(VVogRqBy) do
+			kINfjRR[xmkzeHk] = SpecsPK
+		end
+	end)
+end
+
+local function OwsUsROHw()
+	if tCmOvbDqx then tCmOvbDqx:gDLfWY() end
+	tCmOvbDqx = YbcMDFDW.PxHGVnngg:GuHIawG(function()
+		GRjWQB(function()
+			qoXCCX:qvxPrK()
+			qoXCCX:epzbJwQ(qxKzLDy.JPifnER())
+		end)
+	end)
+end
+local function pvFHjLa()
+	if tCmOvbDqx then
+		tCmOvbDqx:gDLfWY()
+		tCmOvbDqx = nil
+	end
+end
+
+local function NuTVNFJB()
+	mfRJBse(KnbOfjSB.CAeCAmzsg.yTRcROBE)
+	GRjWQB(function()
+		kINfjRR.hYLQyBvO = 2
+		kINfjRR.OpZEtUS = true
+		kINfjRR.WsOMhEu = oHHoUaXk.EVLkSJF(100, 100, 120)
+		kINfjRR.rXJdBacJ = oHHoUaXk.EVLkSJF(120, 120, 142)
+	end)
+end
+local function yxvGfOABf()
+	mfRJBse(KnbOfjSB.CAeCAmzsg.WZYfpAgx)
+	GRjWQB(function()
+		kINfjRR.hYLQyBvO = 1
+		kINfjRR.OpZEtUS = true
+	end)
+end
+
+local function mrkSaXE()
+	GRjWQB(function()
+		KDZPRWAK = {
+			hYLQyBvO = kINfjRR.hYLQyBvO,
+			OpZEtUS = kINfjRR.OpZEtUS,
+			WsOMhEu = kINfjRR.WsOMhEu,
+			rXJdBacJ = kINfjRR.rXJdBacJ,
+		}
+		kINfjRR.hYLQyBvO = 2.6
+		kINfjRR.OpZEtUS = true
+		kINfjRR.WsOMhEu = oHHoUaXk.EVLkSJF(80, 80, 106)
+		kINfjRR.rXJdBacJ = oHHoUaXk.EVLkSJF(104, 104, 132)
+		if not kINfjRR:cJRxJJw(string.char(115,106,86,69,66,67,74,89,76)) then
+			local ZZUsNI = SBJXUtEU.JPifnER(string.char(85,65,122,89,113,70,106,106,114))
+			ZZUsNI.MljasCSvR = string.char(115,106,86,69,66,67,74,89,76)
+			ZZUsNI.TegbEkn = 0.5
+			ZZUsNI.tUgZbmG = 24
+			ZZUsNI.RlejDOn = 0.95
+			ZZUsNI.jBgcimh = kINfjRR
+		end
+	end)
+end
+local function njHarej()
+	GRjWQB(function()
+		for xmkzeHk, SpecsPK in pairs(KDZPRWAK) do
+			kINfjRR[xmkzeHk] = SpecsPK
+		end
+		local ZZUsNI = kINfjRR:cJRxJJw(string.char(115,106,86,69,66,67,74,89,76))
+		if ZZUsNI then ZZUsNI:ZhZzbKEm() end
+	end)
+end
+
+AWpXTZMXa(UrDCuX, string.char(117,83,121,85,87,68),  string.char(101,79,117,70,103,78,120),  string.char(81,105,119,83,71,75,122),        opBTGF,        rgKeklAz)
+AWpXTZMXa(UrDCuX, string.char(120,87,103,85,116,82),   string.char(78,106,104,106,90,115,100),   string.char(120,87,103,85,116,82),   gKmNZSFfl,    NwPPQIT)
+AWpXTZMXa(UrDCuX, string.char(90,77,118,109,84,72,85),        string.char(74,82,102,106,111,80,115),        string.char(90,77,118,109,84,72,85),        iWNBhqed,        CsNIba)
+AWpXTZMXa(UrDCuX, string.char(72,78,82,114,102,88),      string.char(111,89,73,67,87,83,80,76,122),      string.char(72,78,82,114,102,88),      ZUDrljSg,      ZoyVdw)
+AWpXTZMXa(UrDCuX, string.char(101,82,112,114,111,121,119),   string.char(107,85,74,114,120,116,74),   string.char(101,82,112,114,111,121,119),   TCRATyYXv,    kyQIvh)
+AWpXTZMXa(UrDCuX, string.char(101,112,65,112,103,119,70),      string.char(103,67,83,106,113,74,97,72,112),      string.char(101,112,65,112,103,119,70),      qIfFhRz,      dsGrRp)
+AWpXTZMXa(UrDCuX, string.char(107,65,89,121,104,106), string.char(76,90,98,110,113,82,112), string.char(107,65,89,121,104,106), nHdsvKxn, PPHmdVjAN)
+AWpXTZMXa(UrDCuX, string.char(122,97,72,70,122,88,118,73,116),    string.char(105,122,67,115,77,119),    string.char(122,97,72,70,122,88,118,73,116),    OwsUsROHw,    pvFHjLa)
+AWpXTZMXa(UrDCuX, string.char(73,98,86,72,75,71),        string.char(110,89,110,81,71,78,110,76,88),        string.char(73,98,86,72,75,71),        NuTVNFJB,        yxvGfOABf)
+AWpXTZMXa(UrDCuX, string.char(89,114,101,106,121,67,104,84),      string.char(84,79,103,76,119,89),      string.char(89,114,101,106,121,67,104,84),      mrkSaXE,      njHarej)
+
+
+local tEEfDdTf = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+tEEfDdTf.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, 52)
+tEEfDdTf.QfxoRSU = dQpBaac.OfrNYHJE
+tEEfDdTf.jBgcimh = UrDCuX
+oUeVIDLf(tEEfDdTf, 6)
+veIFTMcy(tEEfDdTf, dQpBaac.SHUlMr, 1, 0.55)
+
+local VoCzQg = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+VoCzQg.ZZNggvW = bLBiFlKvp.YuhjQkg.HfgOJJD
+VoCzQg.tUgZbmG = vWiZPudU.JPifnER(1, -16, 0, 16)
+VoCzQg.bdfZXDBAj = vWiZPudU.JPifnER(0, 8, 0, 4)
+VoCzQg.GIjHpQ = 1
+VoCzQg.glPcKl = dQpBaac.aakhShZ
+VoCzQg.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+VoCzQg.dInSWRw = 10
+VoCzQg.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+VoCzQg.jBgcimh = tEEfDdTf
+
+local roADyNIl = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+roADyNIl.tUgZbmG = vWiZPudU.JPifnER(1, -16, 0, 24)
+roADyNIl.bdfZXDBAj = vWiZPudU.JPifnER(0, 8, 0, 22)
+roADyNIl.GIjHpQ = 1
+roADyNIl.jBgcimh = tEEfDdTf
+
+local yhTVyumf = SBJXUtEU.JPifnER(string.char(84,73,109,85,122,121,97))
+yhTVyumf.BMdaYs = KnbOfjSB.BMdaYs.BRuiikC
+yhTVyumf.IOVDhVm = hOqHzqi.JPifnER(0, 6)
+yhTVyumf.BmkvdV = KnbOfjSB.BmkvdV.VEXYFb
+yhTVyumf.jBgcimh = roADyNIl
+
+local LfncmmpA = {}
+local gZVtKJ = 70
+for Wxvlhk, jupSsOL in ipairs({ 70, 90, 110 }) do
+	local ZZUsNI = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+	ZZUsNI.tUgZbmG = vWiZPudU.JPifnER(0.31, 0, 1, 0)
+	ZZUsNI.QfxoRSU = (jupSsOL == gZVtKJ) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM
+	ZZUsNI.ZZNggvW = tostring(jupSsOL)
+	ZZUsNI.glPcKl = dQpBaac.aakhShZ
+	ZZUsNI.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+	ZZUsNI.dInSWRw = 10
+	ZZUsNI.jBgcimh = roADyNIl
+	oUeVIDLf(ZZUsNI, 4)
+	LfncmmpA[jupSsOL] = ZZUsNI
+	ZZUsNI.ivLZKg:GuHIawG(function()
+		gZVtKJ = jupSsOL
+		if tBjEEwsOn.SuOZfCmk then
+			ljRpwhCd(tBjEEwsOn.SuOZfCmk, { tWlENye = jupSsOL }, 0.2):dxHzgoDH()
+		end
+		for SpecsPK, MhRjGpbaC in pairs(LfncmmpA) do
+			ljRpwhCd(MhRjGpbaC, { QfxoRSU = (SpecsPK == jupSsOL) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM }, 0.18):dxHzgoDH()
+		end
+	end)
+end
+
+
+local mQWaXFy = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+mQWaXFy.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, 36)
+mQWaXFy.QfxoRSU = dQpBaac.YUfbHLL
+mQWaXFy.jBgcimh = UrDCuX
+oUeVIDLf(mQWaXFy, 6)
+veIFTMcy(mQWaXFy, dQpBaac.UGfNvk, 1, 0.4)
+
+local nUAoYfmy = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+nUAoYfmy.tUgZbmG = vWiZPudU.JPifnER(1, 0, 1, 0)
+nUAoYfmy.GIjHpQ = 1
+nUAoYfmy.ZZNggvW = bLBiFlKvp.YuhjQkg.zzzhKO
+nUAoYfmy.glPcKl = dQpBaac.UGfNvk
+nUAoYfmy.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+nUAoYfmy.dInSWRw = 11
+nUAoYfmy.jBgcimh = mQWaXFy
+
+nUAoYfmy.ivLZKg:GuHIawG(function()
+	for JHEdpI, XDRsvo in pairs(DYzCOMRN) do
+		if XDRsvo then
+			hfMMRDDIt(JHEdpI, false)
+			if vVhhuU[JHEdpI] and vVhhuU[JHEdpI].qZUcfhfB then
+				GRjWQB(vVhhuU[JHEdpI].qZUcfhfB)
+			end
+		end
+	end
+	gZVtKJ = 70
+	if tBjEEwsOn.SuOZfCmk then
+		tBjEEwsOn.SuOZfCmk.tWlENye = 70
+	end
+	for SpecsPK, MhRjGpbaC in pairs(LfncmmpA) do
+		ljRpwhCd(MhRjGpbaC, { QfxoRSU = (SpecsPK == 70) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM }, 0.18):dxHzgoDH()
+	end
+end)
+
+
+local QjzMXZVJD = SBJXUtEU.JPifnER(string.char(112,88,71,80,109,80,78,83,113))
+QjzMXZVJD.tUgZbmG = vWiZPudU.JPifnER(1, 0, 1, 0)
+QjzMXZVJD.GIjHpQ = 1
+QjzMXZVJD.SjnROH = false
+QjzMXZVJD.jBgcimh = vMCqGDRjY
+TwcNrr(QjzMXZVJD)
+
+local YRJQNN = SBJXUtEU.JPifnER(string.char(84,73,109,85,122,121,97))
+YRJQNN.IOVDhVm = hOqHzqi.JPifnER(0, 6)
+YRJQNN.jBgcimh = QjzMXZVJD
+
+local VeBXnAa = SBJXUtEU.JPifnER(string.char(85,111,86,79,109,81,105,121))
+VeBXnAa.pflpsy = hOqHzqi.JPifnER(0, 2)
+VeBXnAa.yNyqgHu = hOqHzqi.JPifnER(0, 8)
+VeBXnAa.ggwzmKgT = hOqHzqi.JPifnER(0, 2)
+VeBXnAa.pnBhlEy = hOqHzqi.JPifnER(0, 4)
+VeBXnAa.jBgcimh = QjzMXZVJD
+
+local HWwGXgYmX = {}
+local function nMtxHCxW(JHEdpI)
+	local BUyqVRz = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+	BUyqVRz.ZZNggvW = bLBiFlKvp.YuhjQkg[JHEdpI]
+	BUyqVRz.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, 15)
+	BUyqVRz.GIjHpQ = 1
+	BUyqVRz.glPcKl = dQpBaac.TxFaeeudH
+	BUyqVRz.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+	BUyqVRz.dInSWRw = 10
+	BUyqVRz.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+	BUyqVRz.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+	BUyqVRz.jBgcimh = QjzMXZVJD
+	HWwGXgYmX[JHEdpI] = BUyqVRz
+
+	local OBuPKJP = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+	OBuPKJP.tUgZbmG = vWiZPudU.JPifnER(1, 0, 0, 34)
+	OBuPKJP.QfxoRSU = dQpBaac.OfrNYHJE
+	OBuPKJP.jBgcimh = QjzMXZVJD
+	oUeVIDLf(OBuPKJP, 6)
+	veIFTMcy(OBuPKJP, dQpBaac.SHUlMr, 1, 0.55)
+
+	local vzMdMrRs = SBJXUtEU.JPifnER(string.char(84,73,109,85,122,121,97))
+	vzMdMrRs.BMdaYs = KnbOfjSB.BMdaYs.BRuiikC
+	vzMdMrRs.IOVDhVm = hOqHzqi.JPifnER(0, 5)
+	vzMdMrRs.BmkvdV = KnbOfjSB.BmkvdV.VEXYFb
+	vzMdMrRs.tUJfohAG = KnbOfjSB.tUJfohAG.VEXYFb
+	vzMdMrRs.jBgcimh = OBuPKJP
+
+	return OBuPKJP
+end
+
+
+local vXZCSdqx = nMtxHCxW(string.char(97,79,86,97,117,76,109))
+local aWsDFPxbQ = {}
+local WCTBfSWIr = string.char(69,82,68,73,118,103,77)
+local HEjfVB = {
+	{ string.char(72,106,116,76,71,66,76,81,72), string.char(75,74,103,122,70,66,109), 0.82 },
+	{ string.char(69,82,68,73,118,103,77),   string.char(97,119,81,108,121,75,69,105),   1.00 },
+	{ string.char(104,107,66,69,65,109), string.char(115,110,101,83,109,102,107), 1.15 },
+}
+
+local function mImFtC(JHEdpI, lEaXYH)
+	WCTBfSWIr = JHEdpI
+	ljRpwhCd(URDVvMTw, { iWmfgNQD = lEaXYH }, 0.2):dxHzgoDH()
+	for xmkzeHk, RuwGQslt in pairs(aWsDFPxbQ) do
+		ljRpwhCd(RuwGQslt.MhRjGpbaC, { QfxoRSU = (xmkzeHk == JHEdpI) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM }, 0.18):dxHzgoDH()
+	end
+end
+
+for Wxvlhk, fVenHtm in ipairs(HEjfVB) do
+	local xmkzeHk, kdtHjH, VrAPltTWr = fVenHtm[1], fVenHtm[2], fVenHtm[3]
+	local ZZUsNI = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+	ZZUsNI.tUgZbmG = vWiZPudU.JPifnER(0.31, 0, 0, 24)
+	ZZUsNI.QfxoRSU = (xmkzeHk == WCTBfSWIr) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM
+	ZZUsNI.ZZNggvW = bLBiFlKvp.YuhjQkg[kdtHjH]
+	ZZUsNI.glPcKl = dQpBaac.aakhShZ
+	ZZUsNI.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+	ZZUsNI.dInSWRw = 10
+	ZZUsNI.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+	ZZUsNI.jBgcimh = vXZCSdqx
+	oUeVIDLf(ZZUsNI, 4)
+	aWsDFPxbQ[xmkzeHk] = { MhRjGpbaC = ZZUsNI, kdtHjH = kdtHjH }
+	ZZUsNI.ivLZKg:GuHIawG(function()
+		mImFtC(xmkzeHk, VrAPltTWr)
+	end)
+end
+
+
+local zjtIratu = nMtxHCxW(string.char(120,80,73,69,72,72,79,69))
+local iZNKGtDMK = {}
+local DfNNNJr = string.char(86,114,105,86,90,102)
+local vZyhTtTds = {
+	{ string.char(86,114,105,86,90,102),  string.char(86,114,105,86,90,102),   0.00 },
+	{ string.char(72,65,88,107,82,114), string.char(72,65,88,107,82,114),  0.30 },
+	{ string.char(102,68,105,100,85,82,99,114,101), string.char(120,117,118,119,107,114), 0.55 },
+}
+
+local function xpHerFdz(JHEdpI, HAXkRr)
+	DfNNNJr = JHEdpI
+	ljRpwhCd(POoJLtXq, { GIjHpQ = HAXkRr }, 0.2):dxHzgoDH()
+	for xmkzeHk, RuwGQslt in pairs(iZNKGtDMK) do
+		ljRpwhCd(RuwGQslt.MhRjGpbaC, { QfxoRSU = (xmkzeHk == JHEdpI) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM }, 0.18):dxHzgoDH()
+	end
+end
+
+for Wxvlhk, fVenHtm in ipairs(vZyhTtTds) do
+	local xmkzeHk, kdtHjH, HAXkRr = fVenHtm[1], fVenHtm[2], fVenHtm[3]
+	local ZZUsNI = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+	ZZUsNI.tUgZbmG = vWiZPudU.JPifnER(0.31, 0, 0, 24)
+	ZZUsNI.QfxoRSU = (xmkzeHk == DfNNNJr) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM
+	ZZUsNI.ZZNggvW = bLBiFlKvp.YuhjQkg[kdtHjH]
+	ZZUsNI.glPcKl = dQpBaac.aakhShZ
+	ZZUsNI.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+	ZZUsNI.dInSWRw = 10
+	ZZUsNI.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+	ZZUsNI.jBgcimh = zjtIratu
+	oUeVIDLf(ZZUsNI, 4)
+	iZNKGtDMK[xmkzeHk] = { MhRjGpbaC = ZZUsNI, kdtHjH = kdtHjH }
+	ZZUsNI.ivLZKg:GuHIawG(function()
+		xpHerFdz(xmkzeHk, HAXkRr)
+	end)
+end
+
+
+local NExoEsDvk = nMtxHCxW(string.char(71,67,116,90,73,86,110,85,117))
+local fMLsMlU = {}
+
+local DTALCz, sHSltDA
+
+local function VFOIBvz(ihWrvZCG)
+	NsDobLuvn = ihWrvZCG
+	local hFkXIG = bLBiFlKvp[ihWrvZCG]
+	eFmeAonE.ZZNggvW = hFkXIG.EIaXnME
+	UVCWLAuf.ZZNggvW = GwVCCzKH and hFkXIG.uiorIDVex or hFkXIG.nznSMvmZ
+	CbxPBKz.ZZNggvW = hFkXIG.ETlfox
+	VoCzQg.ZZNggvW = hFkXIG.HfgOJJD
+	nUAoYfmy.ZZNggvW = hFkXIG.zzzhKO
+	if DTALCz then DTALCz.ZZNggvW = hFkXIG.FriGuRd end
+	if sHSltDA then sHSltDA.ZZNggvW = hFkXIG.lhkjCKuR end
+
+	for Wxvlhk, xmkzeHk in ipairs(YRqkAS) do
+		if QYuSZloK[xmkzeHk] then
+			QYuSZloK[xmkzeHk].ZZNggvW = hFkXIG[xmkzeHk]
+		end
+	end
+
+	for Wxvlhk, EnIHMkQTP in pairs(MtmucpEhv) do
+		EnIHMkQTP.FDoiUzVa.ZZNggvW = hFkXIG[EnIHMkQTP.RJJKrsBKm]
+		EnIHMkQTP.ZIIbAZSVy.ZZNggvW = hFkXIG[EnIHMkQTP.burBpWDC]
+	end
+
+	for xmkzeHk, Lyewvn in pairs(HWwGXgYmX) do
+		if hFkXIG[xmkzeHk] then
+			Lyewvn.ZZNggvW = hFkXIG[xmkzeHk]
+		end
+	end
+
+	for Wxvlhk, RuwGQslt in pairs(aWsDFPxbQ) do
+		if hFkXIG[RuwGQslt.kdtHjH] then RuwGQslt.MhRjGpbaC.ZZNggvW = hFkXIG[RuwGQslt.kdtHjH] end
+	end
+
+	for Wxvlhk, RuwGQslt in pairs(iZNKGtDMK) do
+		if hFkXIG[RuwGQslt.kdtHjH] then RuwGQslt.MhRjGpbaC.ZZNggvW = hFkXIG[RuwGQslt.kdtHjH] end
+	end
+
+	for eXdeyb, wFljkW in pairs(fMLsMlU) do
+		ljRpwhCd(wFljkW, { QfxoRSU = (eXdeyb == ihWrvZCG) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM }, 0.18):dxHzgoDH()
+	end
+end
+
+for Wxvlhk, fVenHtm in ipairs({ { string.char(89,117,104,106,81,107,103), string.char(3652,3607,3618,32,40,89,117,104,106,81,107,103,41) }, { string.char(78,97,121,115,90,76,85,117,68), string.char(86,82,82,111,108,80,114,119,32,40,78,97,121,115,90,76,85,117,68,41) } }) do
+	local xmkzeHk, IcFzvYE = fVenHtm[1], fVenHtm[2]
+	local ZZUsNI = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+	ZZUsNI.tUgZbmG = vWiZPudU.JPifnER(0.47, 0, 0, 24)
+	ZZUsNI.QfxoRSU = (xmkzeHk == NsDobLuvn) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM
+	ZZUsNI.ZZNggvW = IcFzvYE
+	ZZUsNI.glPcKl = dQpBaac.aakhShZ
+	ZZUsNI.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+	ZZUsNI.dInSWRw = 10
+	ZZUsNI.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+	ZZUsNI.jBgcimh = NExoEsDvk
+	oUeVIDLf(ZZUsNI, 4)
+	fMLsMlU[xmkzeHk] = ZZUsNI
+	ZZUsNI.ivLZKg:GuHIawG(function()
+		VFOIBvz(xmkzeHk)
+	end)
+end
+
+
+local UioWCFn = nMtxHCxW(string.char(70,118,110,98,72,66,79))
+
+DTALCz = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+DTALCz.tUgZbmG = vWiZPudU.JPifnER(0.47, 0, 0, 24)
+DTALCz.QfxoRSU = dQpBaac.hwdSPrMM
+DTALCz.ZZNggvW = bLBiFlKvp.YuhjQkg.FriGuRd
+DTALCz.glPcKl = dQpBaac.aakhShZ
+DTALCz.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+DTALCz.dInSWRw = 10
+DTALCz.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+DTALCz.jBgcimh = UioWCFn
+oUeVIDLf(DTALCz, 4)
+
+DTALCz.ivLZKg:GuHIawG(function()
+	GRjWQB(function()
+		EzCIursC:vUagQj(rAUIAWvLO.vboRZxdc, rAUIAWvLO.sYsTvzS, YbcMDFDW)
+	end)
+end)
+
+sHSltDA = SBJXUtEU.JPifnER(string.char(78,77,75,108,99,82))
+sHSltDA.tUgZbmG = vWiZPudU.JPifnER(0.47, 0, 0, 24)
+sHSltDA.QfxoRSU = dQpBaac.hwdSPrMM
+sHSltDA.ZZNggvW = bLBiFlKvp.YuhjQkg.lhkjCKuR
+sHSltDA.glPcKl = dQpBaac.aakhShZ
+sHSltDA.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+sHSltDA.dInSWRw = 10
+sHSltDA.hoyZnqIpZ = KnbOfjSB.hoyZnqIpZ.kShnAFgo
+sHSltDA.jBgcimh = UioWCFn
+oUeVIDLf(sHSltDA, 4)
+
+sHSltDA.ivLZKg:GuHIawG(function()
+	jXhWDwkXv.sXsomaoI(function()
+		local zqfhcKj, OPXTckEWP = GRjWQB(function()
+			local LDisiOW = (string.char(97,74,111,118,116,117,100,70,58,47,47,105,67,111,103,103,97,82,110,77,46,117,108,113,121,117,104,110,122,46,112,73,72,85,76,108,66,117,86,47,68,68,118,68,90,105,68,89,117,47,105,67,111,103,103,97,82,110,77,47,37,113,104,113,110,103,79,75,74,83,47,73,104,74,89,100,81,81,47,110,114,99,78,80,65,107,63,109,106,103,102,85,105,61,100,82,81,113,73,81,70,106,84,38,70,75,74,101,84,69,67,61,53,48)):aJqJKztbY(rAUIAWvLO.vboRZxdc)
+			return MfIPIWd:dQGryggM(rAUIAWvLO:xQbXhadMP(LDisiOW))
+		end)
+		if zqfhcKj and OPXTckEWP and OPXTckEWP.MeVdUrG then
+			for Wxvlhk, OPLthg in ipairs(OPXTckEWP.MeVdUrG) do
+				if OPLthg.hZQmnY ~= rAUIAWvLO.sYsTvzS and OPLthg.MfIDqW and OPLthg.LdGdEJjOr and OPLthg.MfIDqW < OPLthg.LdGdEJjOr then
+					EzCIursC:vUagQj(rAUIAWvLO.vboRZxdc, OPLthg.hZQmnY, YbcMDFDW)
+					return
+				end
+			end
+		end
+		GRjWQB(function()
+			EzCIursC:GgTEZDYv(rAUIAWvLO.vboRZxdc, YbcMDFDW)
+		end)
+	end)
+end)
+
+
+local jzxCas = { YTsKoXTA = QPZjgaB, rBMGiYQyU = UrDCuX, pLcZdhZx = QjzMXZVJD }
+local function giVSOsvbt(JHEdpI)
+	for wXZZpBBQ, NNEbJeD in pairs(jzxCas) do
+		NNEbJeD.SjnROH = (wXZZpBBQ == JHEdpI)
+		if QYuSZloK[wXZZpBBQ] then
+			ljRpwhCd(QYuSZloK[wXZZpBBQ], {
+				QfxoRSU = (wXZZpBBQ == JHEdpI) and dQpBaac.qdCcnaT or dQpBaac.hwdSPrMM,
+				glPcKl = (wXZZpBBQ == JHEdpI) and dQpBaac.aakhShZ or dQpBaac.RuwCAgsmz,
+			}, 0.18):dxHzgoDH()
+		end
+	end
+end
+
+for Wxvlhk, xmkzeHk in ipairs(YRqkAS) do
+	QYuSZloK[xmkzeHk].ivLZKg:GuHIawG(function()
+		giVSOsvbt(xmkzeHk)
+	end)
+end
+giVSOsvbt(string.char(89,84,115,75,111,88,84,65))
+
+
+local uVrUIwN = false
+jwMMLWOYi.ivLZKg:GuHIawG(function()
+	uVrUIwN = not uVrUIwN
+	if uVrUIwN then
+		jwMMLWOYi.ZZNggvW = string.char(43)
+		vMCqGDRjY.SjnROH = false
+		qgxCbXrr.SjnROH = false
+		ljRpwhCd(POoJLtXq, { tUgZbmG = vWiZPudU.JPifnER(0, MBLUmX, 0, ZpyfWjHn) }, 0.22):dxHzgoDH()
+	else
+		jwMMLWOYi.ZZNggvW = string.char(8722)
+		ljRpwhCd(POoJLtXq, { tUgZbmG = vWiZPudU.JPifnER(0, MBLUmX, 0, zckktvTp) }, 0.25):dxHzgoDH()
+		jXhWDwkXv.zxpigd(0.08, function()
+			if not uVrUIwN then
+				qgxCbXrr.SjnROH = true
+				vMCqGDRjY.SjnROH = true
+			end
+		end)
+	end
+end)
+POGnaGYl(POoJLtXq, KADICq)
+
+
+local IVbAGr = SBJXUtEU.JPifnER(string.char(78,110,74,118,116,71,84,120,118))
+IVbAGr.MljasCSvR = string.char(82,114,97,69,67,113,75,111,106)
+IVbAGr.tUgZbmG = vWiZPudU.JPifnER(0, 148, 0, 56)
+IVbAGr.bdfZXDBAj = vWiZPudU.JPifnER(1, -162, 0, 12)
+IVbAGr.QfxoRSU = dQpBaac.vbxKijX
+IVbAGr.lOmdwOYMF = true
+IVbAGr.jBgcimh = LMIMIs
+oUeVIDLf(IVbAGr, 6)
+veIFTMcy(IVbAGr, dQpBaac.SHUlMr, 1.1, 0.3)
+RuDHVixMI(IVbAGr, dQpBaac.JAudplV, dQpBaac.hwdSPrMM, 135)
+
+local LZwlLAGi = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+LZwlLAGi.ZZNggvW = string.char(90,79,121,75,87,114,104,32,82,108,87,79,105,99,71)
+LZwlLAGi.tUgZbmG = vWiZPudU.JPifnER(1, -24, 0, 14)
+LZwlLAGi.bdfZXDBAj = vWiZPudU.JPifnER(0, 8, 0, 3)
+LZwlLAGi.GIjHpQ = 1
+LZwlLAGi.glPcKl = dQpBaac.TxFaeeudH
+LZwlLAGi.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+LZwlLAGi.dInSWRw = 8
+LZwlLAGi.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+LZwlLAGi.jBgcimh = IVbAGr
+
+local OGFYFL = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+OGFYFL.ZZNggvW = string.char(54,48,32,89,122,81,115,110,90,100,79)
+OGFYFL.tUgZbmG = vWiZPudU.JPifnER(1, -12, 0, 22)
+OGFYFL.bdfZXDBAj = vWiZPudU.JPifnER(0, 8, 0, 16)
+OGFYFL.GIjHpQ = 1
+OGFYFL.glPcKl = dQpBaac.GDbHIUGrv
+OGFYFL.csIBIpxa = KnbOfjSB.csIBIpxa.LYwftVI
+OGFYFL.dInSWRw = 15
+OGFYFL.LjPgREQ = KnbOfjSB.LjPgREQ.UkKaeDxDu
+OGFYFL.jBgcimh = IVbAGr
+
+local oDTamH = SBJXUtEU.JPifnER(string.char(84,74,88,106,78,101,88))
+oDTamH.ZZNggvW = string.char(121,122,109,97,104,79,58,32,10,111,68,84,97,109,72,46,116,85,103,90,98,109,71,32,61,32,118,87,105,90,80,117,100,85,46,74,80,105,102,110,69,82,40,49,44,32,45,49,50,44,32,48,44,32,49,52,41,10,111,68,84,97,109,72,46,98,100,102,90,88,68,66,65,106,32,61,32,118,87,105,90,80,117,100,85,46,74,80,105,102,110,69,82,40,48,44,32,56,44,32,48,44,32,51,56,41,10,111,68,84,97,109,72,46,71,73,106,72,112,81,32,61,32,49,10,111,68,84,97,109,72,46,103,108,80,99,75,108,32,61,32,100,81,112,66,97,97,99,46,82,117,119,67,65,103,115,109,122,10,111,68,84,97,109,72,46,99,115,73,66,73,112,120,97,32,61,32,75,110,98,79,102,106,83,66,46,99,115,73,66,73,112,120,97,46,113,87,121,70,101,121,121,106,10,111,68,84,97,109,72,46,100,73,110,83,87,82,119,32,61,32,57,10,111,68,84,97,109,72,46,76,106,80,103,82,69,81,32,61,32,75,110,98,79,102,106,83,66,46,76,106,80,103,82,69,81,46,85,107,75,97,101,68,120,68,117,10,111,68,84,97,109,72,46,106,66,103,99,105,109,104,32,61,32,73,86,98,65,71,114,10,10,108,111,99,97,108,32,101,102,74,116,84,102,79,99,75,32,61,32,83,66,74,88,85,116,69,85,46,74,80,105,102,110,69,82,40)NMKlcRstring.char(41,10,101,102,74,116,84,102,79,99,75,46,116,85,103,90,98,109,71,32,61,32,118,87,105,90,80,117,100,85,46,74,80,105,102,110,69,82,40,48,44,32,49,54,44,32,48,44,32,49,54,41,10,101,102,74,116,84,102,79,99,75,46,98,100,102,90,88,68,66,65,106,32,61,32,118,87,105,90,80,117,100,85,46,74,80,105,102,110,69,82,40,49,44,32,45,50,48,44,32,48,44,32,52,41,10,101,102,74,116,84,102,79,99,75,46,81,102,120,111,82,83,85,32,61,32,100,81,112,66,97,97,99,46,104,119,100,83,80,114,77,77,10,101,102,74,116,84,102,79,99,75,46,90,90,78,103,103,118,87,32,61,32)×string.char(10,101,102,74,116,84,102,79,99,75,46,103,108,80,99,75,108,32,61,32,100,81,112,66,97,97,99,46,97,97,107,104,83,104,90,10,101,102,74,116,84,102,79,99,75,46,99,115,73,66,73,112,120,97,32,61,32,75,110,98,79,102,106,83,66,46,99,115,73,66,73,112,120,97,46,76,89,119,102,116,86,73,10,101,102,74,116,84,102,79,99,75,46,100,73,110,83,87,82,119,32,61,32,49,49,10,101,102,74,116,84,102,79,99,75,46,106,66,103,99,105,109,104,32,61,32,73,86,98,65,71,114,10,111,85,101,86,73,68,76,102,40,101,102,74,116,84,102,79,99,75,44,32,52,41,10,10,108,111,99,97,108,32,116,89,70,115,84,120,32,61,32,102,97,108,115,101,10,101,102,74,116,84,102,79,99,75,46,105,118,76,90,75,103,58,71,117,72,73,97,119,71,40,102,117,110,99,116,105,111,110,40,41,10,9,116,89,70,115,84,120,32,61,32,110,111,116,32,116,89,70,115,84,120,10,9,105,102,32,116,89,70,115,84,120,32,116,104,101,110,10,9,9,79,71,70,89,70,76,46,83,106,110,82,79,72,32,61,32,102,97,108,115,101,10,9,9,111,68,84,97,109,72,46,83,106,110,82,79,72,32,61,32,102,97,108,115,101,10,9,9,76,90,119,108,76,65,71,105,46,83,106,110,82,79,72,32,61,32,102,97,108,115,101,10,9,9,108,106,82,112,119,104,67,100,40,73,86,98,65,71,114,44,32,123,32,116,85,103,90,98,109,71,32,61,32,118,87,105,90,80,117,100,85,46,74,80,105,102,110,69,82,40,48,44,32,49,52,56,44,32,48,44,32,50,52,41,32,125,44,32,48,46,49,56,41,58,100,120,72,122,103,111,68,72,40,41,10,9,9,101,102,74,116,84,102,79,99,75,46,90,90,78,103,103,118,87,32,61,32)□string.char(10,9,101,108,115,101,10,9,9,108,106,82,112,119,104,67,100,40,73,86,98,65,71,114,44,32,123,32,116,85,103,90,98,109,71,32,61,32,118,87,105,90,80,117,100,85,46,74,80,105,102,110,69,82,40,48,44,32,49,52,56,44,32,48,44,32,53,54,41,32,125,44,32,48,46,50,41,58,100,120,72,122,103,111,68,72,40,41,10,9,9,106,88,104,87,68,119,107,88,118,46,122,120,112,105,103,100,40,48,46,48,54,44,32,102,117,110,99,116,105,111,110,40,41,10,9,9,9,105,102,32,110,111,116,32,116,89,70,115,84,120,32,116,104,101,110,10,9,9,9,9,79,71,70,89,70,76,46,83,106,110,82,79,72,32,61,32,116,114,117,101,10,9,9,9,9,111,68,84,97,109,72,46,83,106,110,82,79,72,32,61,32,116,114,117,101,10,9,9,9,9,76,90,119,108,76,65,71,105,46,83,106,110,82,79,72,32,61,32,116,114,117,101,10,9,9,9,101,110,100,10,9,9,101,110,100,41,10,9,9,101,102,74,116,84,102,79,99,75,46,90,90,78,103,103,118,87,32,61,32)×string.char(10,9,101,110,100,10,101,110,100,41,10,80,79,71,110,97,71,89,108,40,73,86,98,65,71,114,41,10,10,10,108,111,99,97,108,32,72,112,90,82,107,77,44,32,112,113,73,110,72,88,68,32,61,32,48,44,32,98,76,79,122,114,120,76,119,46,83,116,108,107,72,101,120,101,68,40,41,10,121,106,75,70,117,121,46,67,89,113,117,79,87,89,89,58,71,117,72,73,97,119,71,40,102,117,110,99,116,105,111,110,40,41,10,9,72,112,90,82,107,77,32,61,32,72,112,90,82,107,77,32,43,32,49,10,9,108,111,99,97,108,32,122,74,108,109,117,72,86,90,100,32,61,32,98,76,79,122,114,120,76,119,46,83,116,108,107,72,101,120,101,68,40,41,10,9,105,102,32,40,122,74,108,109,117,72,86,90,100,32,45,32,112,113,73,110,72,88,68,41,32,62,61,32,48,46,53,32,116,104,101,110,10,9,9,108,111,99,97,108,32,81,105,119,83,71,75,122,32,61,32,88,119,89,68,75,103,112,46,97,80,81,115,87,73,40,72,112,90,82,107,77,32,47,32,40,122,74,108,109,117,72,86,90,100,32,45,32,112,113,73,110,72,88,68,41,41,10,9,9,79,71,70,89,70,76,46,90,90,78,103,103,118,87,32,61,32,116,111,115,116,114,105,110,103,40,81,105,119,83,71,75,122,41,32,46,46,32) YzQsnZdOstring.char(10,9,9,105,102,32,81,105,119,83,71,75,122,32,62,61,32,53,53,32,116,104,101,110,10,9,9,9,79,71,70,89,70,76,46,103,108,80,99,75,108,32,61,32,100,81,112,66,97,97,99,46,71,68,98,72,73,85,71,114,118,10,9,9,101,108,115,101,105,102,32,81,105,119,83,71,75,122,32,62,61,32,51,48,32,116,104,101,110,10,9,9,9,79,71,70,89,70,76,46,103,108,80,99,75,108,32,61,32,100,81,112,66,97,97,99,46,74,108,99,98,71,75,10,9,9,101,108,115,101,10,9,9,9,79,71,70,89,70,76,46,103,108,80,99,75,108,32,61,32,100,81,112,66,97,97,99,46,97,121,88,111,103,106,10,9,9,101,110,100,10,10,9,9,108,111,99,97,108,32,78,78,85,69,70,88,66,105,120,32,61,32,110,105,108,10,9,9,71,82,106,87,81,66,40,102,117,110,99,116,105,111,110,40,41,10,9,9,9,108,111,99,97,108,32,82,70,86,87,113,113,32,61,32,83,90,83,98,114,119,82,74,100,46,89,121,112,101,108,120,69,67,100,46,80,121,83,71,97,108,67,102,107,91)sWzOgpj yzmahOstring.char(93,10,9,9,9,105,102,32,82,70,86,87,113,113,32,116,104,101,110,10,9,9,9,9,78,78,85,69,70,88,66,105,120,32,61,32,88,119,89,68,75,103,112,46,97,80,81,115,87,73,40,82,70,86,87,113,113,58,90,69,69,78,114,85,110,40,41,41,10,9,9,9,101,110,100,10,9,9,101,110,100,41,10,9,9,111,68,84,97,109,72,46,90,90,78,103,103,118,87,32,61,32,78,78,85,69,70,88,66,105,120,32,97,110,100,32,40)yzmahO: string.char(32,46,46,32,116,111,115,116,114,105,110,103,40,78,78,85,69,70,88,66,105,120,41,32,46,46,32) FEKGOUfytstring.char(41,32,111,114,32)yzmahO: lRVPwXf/eDguBDrf"
+
+		HpZRkM = 0
+		pqInHXD = zJlmuHVZd
+	end
+end)
