@@ -1,0 +1,1262 @@
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local LogService = game:GetService("LogService")
+local TeleportService = game:GetService("TeleportService")
+local HttpService = game:GetService("HttpService")
+local Stats = game:GetService("Stats")
+local VirtualUser = game:GetService("VirtualUser")
+
+local LP = Players.LocalPlayer or Players.PlayerAdded:Wait()
+local PG = LP:WaitForChild("PlayerGui")
+local CAM = workspace.CurrentCamera
+
+local HUB = "128K!t Hub"
+local VER = "v6"
+local OWNER = "icecold_xyz1"
+local isOwner = (string.lower(LP.Name) == string.lower(OWNER)) or (string.lower(LP.DisplayName) == string.lower(OWNER))
+
+local C = {
+    bg       = Color3.fromRGB(12, 8, 22),
+    bgDark   = Color3.fromRGB(8, 4, 16),
+    card     = Color3.fromRGB(26, 14, 46),
+    cardHi   = Color3.fromRGB(36, 20, 64),
+    pDark    = Color3.fromRGB(46, 20, 82),
+    pMid     = Color3.fromRGB(96, 48, 156),
+    pLight   = Color3.fromRGB(156, 100, 228),
+    pAccent  = Color3.fromRGB(190, 120, 255),
+    white    = Color3.fromRGB(255, 255, 255),
+    dim      = Color3.fromRGB(180, 160, 215),
+    green    = Color3.fromRGB(50, 220, 120),
+    red      = Color3.fromRGB(240, 70, 90),
+    orange   = Color3.fromRGB(255, 160, 60),
+    gold     = Color3.fromRGB(255, 210, 80),
+    yellow   = Color3.fromRGB(255, 220, 90),
+    cyan     = Color3.fromRGB(90, 220, 255),
+}
+
+local A1, A2, A3 = Color3.fromRGB(190,120,255), Color3.fromRGB(255,100,220), Color3.fromRGB(90,220,255)
+
+local function tw(o,p,t,s,d)
+    if not o or not o.Parent then return end
+    local ok,x = pcall(TweenService.Create, TweenService, o,
+        TweenInfo.new(t or .22, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out), p)
+    if ok then x:Play() end
+end
+local function cr(p,r) local c=Instance.new("UICorner") c.CornerRadius=UDim.new(0,r or 8) c.Parent=p return c end
+local function sk(p,c,t,tr) local s=Instance.new("UIStroke") s.Color=c or C.pAccent s.Thickness=t or 1 s.Transparency=tr or .35 s.Parent=p return s end
+local function gd(p,a,b,r) local g=Instance.new("UIGradient") g.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,a),ColorSequenceKeypoint.new(1,b)} g.Rotation=r or 90 g.Parent=p return g end
+local function gd3(p,a,b,c,r) local g=Instance.new("UIGradient") g.Color=ColorSequence.new{ColorSequenceKeypoint.new(0,a),ColorSequenceKeypoint.new(.5,b),ColorSequenceKeypoint.new(1,c)} g.Rotation=r or 90 g.Parent=p return g end
+local function scroll(sf)
+    sf.Active=true sf.ScrollingEnabled=true sf.ScrollingDirection=Enum.ScrollingDirection.Y
+    sf.ElasticBehavior=Enum.ElasticBehavior.WhenScrollable
+    sf.ScrollBarThickness=8 sf.ScrollBarImageColor3=C.pAccent sf.ScrollBarImageTransparency=.15
+    sf.AutomaticCanvasSize=Enum.AutomaticSize.Y sf.CanvasSize=UDim2.new(0,0,0,0)
+    sf.ClipsDescendants=true
+end
+
+local drags={}
+local function drag(fr,hd)
+    hd=hd or fr hd.Active=true
+    local d={f=fr,g=false,di=nil,ds=Vector3.zero,sp=fr.Position}
+    drags[fr]=d
+    hd.InputBegan:Connect(function(i)
+        if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then
+            d.g=true d.ds=i.Position d.sp=fr.Position
+        end
+    end)
+    hd.InputChanged:Connect(function(i)
+        if i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch then d.di=i end
+    end)
+    hd.InputEnded:Connect(function(i)
+        if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then d.g=false end
+    end)
+end
+UserInputService.InputChanged:Connect(function(i)
+    for _,d in pairs(drags) do
+        if i==d.di and d.g and d.f.Parent then
+            local dl=i.Position-d.ds
+            d.f.Position=UDim2.new(d.sp.X.Scale,d.sp.X.Offset+dl.X,d.sp.Y.Scale,d.sp.Y.Offset+dl.Y)
+        end
+    end
+end)
+
+for _,n in ipairs({"128KitHub","128KitLoader","128KitReady"}) do
+    local g=PG:FindFirstChild(n) if g then g:Destroy() end
+end
+
+local SG = Instance.new("ScreenGui")
+SG.Name = "128KitHub"
+SG.ResetOnSpawn = false
+SG.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+SG.IgnoreGuiInset = true
+SG.Parent = PG
+
+-- ============================================================
+-- SYSTEM STATE & DETECTION / ANTI-DETECTION
+-- ============================================================
+local Paused = false
+local StealthShield = true
+local cF = 70
+local vMode = "normal"
+local vActive = false
+local vTarget = 150
+local lastSafeCFrame = nil
+local lastClock = os.clock()
+
+local AlertBanner = Instance.new("Frame")
+AlertBanner.Size = UDim2.new(0, 340, 0, 96)
+AlertBanner.Position = UDim2.new(0.5, -170, 0, 14)
+AlertBanner.BackgroundColor3 = C.bgDark
+AlertBanner.Visible = false
+AlertBanner.ZIndex = 90
+AlertBanner.Parent = SG
+cr(AlertBanner, 10)
+sk(AlertBanner, C.red, 1.8, .1)
+gd(AlertBanner, Color3.fromRGB(45,10,20), C.bgDark, 120)
+
+local AlertTxt = Instance.new("TextLabel")
+AlertTxt.Size = UDim2.new(1, -16, 1, -28)
+AlertTxt.Position = UDim2.new(0, 8, 0, 4)
+AlertTxt.BackgroundTransparency = 1
+AlertTxt.Text = "🚨เกมตรวจพบการทำงานผิดปกติ🚨\nสคริปหยุดรันชั่วคราวเพื่อกันแบน❗\nDeveloper by. 128K!t Hub | Office"
+AlertTxt.TextColor3 = C.white
+AlertTxt.Font = Enum.Font.GothamBold
+AlertTxt.TextSize = 10
+AlertTxt.ZIndex = 91
+AlertTxt.Parent = AlertBanner
+
+local ResumeBtn = Instance.new("TextButton")
+ResumeBtn.Size = UDim2.new(0, 110, 0, 20)
+ResumeBtn.Position = UDim2.new(0.5, -55, 1, -24)
+ResumeBtn.BackgroundColor3 = C.green
+ResumeBtn.Text = "กลับมาใช้งานต่อ"
+ResumeBtn.TextColor3 = C.white
+ResumeBtn.Font = Enum.Font.GothamBold
+ResumeBtn.TextSize = 9
+ResumeBtn.AutoButtonColor = false
+ResumeBtn.ZIndex = 92
+ResumeBtn.Parent = AlertBanner
+cr(ResumeBtn, 5)
+
+local function setPaused(state)
+    Paused = state
+    AlertBanner.Visible = state
+    if state then
+        vActive = false
+        local char = LP.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum and hum.WalkSpeed > 16 then hum.WalkSpeed = 16 end
+    end
+end
+ResumeBtn.MouseButton1Click:Connect(function() setPaused(false) end)
+
+local detectKeywords = {
+    "anticheat","anti-cheat","anti cheat","exploit","detected","detection",
+    "injection","tamper","speedhack","speed hack","noclip","unauthorized","flag","kick","ban"
+}
+
+local function scanMsg(msg)
+    local low = string.lower(tostring(msg or ""))
+    for _,k in ipairs(detectKeywords) do
+        if string.find(low, k, 1, true) then
+            setPaused(true)
+            return
+        end
+    end
+end
+
+LogService.MessageOut:Connect(function(msg, mType)
+    if mType == Enum.MessageType.MessageWarning or mType == Enum.MessageType.MessageError then
+        scanMsg(msg)
+    end
+end)
+
+task.spawn(function()
+    while SG.Parent do
+        task.wait(StealthShield and 0.12 or 0.25)
+        local now = os.clock()
+        local dt = now - lastClock
+        lastClock = now
+        if dt <= 0 then setPaused(true) end
+
+        local char = LP.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if hum and hrp then
+            if hum.WalkSpeed > 180 or hum.JumpPower > 200 then
+                setPaused(true)
+            end
+            if lastSafeCFrame and not Paused and not vActive then
+                local dist = (hrp.Position - lastSafeCFrame.Position).Magnitude
+                if dist > (math.max(hum.WalkSpeed, 16) * dt * 4 + 55) and not hum.Sit then
+                    setPaused(true)
+                end
+            end
+            lastSafeCFrame = hrp.CFrame
+        end
+    end
+end)
+
+-- ============================================================
+-- 1) FLOATING TOGGLE BUTTON
+-- ============================================================
+local FloatBtn = Instance.new("TextButton")
+FloatBtn.Size = UDim2.new(0, 96, 0, 30)
+FloatBtn.Position = UDim2.new(0, 14, 0, 22)
+FloatBtn.BackgroundColor3 = C.pDark
+FloatBtn.Text = "⚡ 128K!t Hub"
+FloatBtn.TextColor3 = C.white
+FloatBtn.Font = Enum.Font.GothamBold
+FloatBtn.TextSize = 11
+FloatBtn.AutoButtonColor = false
+FloatBtn.ZIndex = 50
+FloatBtn.Parent = SG
+cr(FloatBtn, 8)
+sk(FloatBtn, C.pAccent, 1.4, .15)
+gd(FloatBtn, C.pDark, C.pMid, 90)
+drag(FloatBtn)
+
+-- ============================================================
+-- 2) MAIN WINDOW
+-- ============================================================
+local BW, BH = 380, 260
+local HH, TH = 44, 32
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, BW, 0, BH)
+Main.Position = UDim2.new(0, 14, 0, 60)
+Main.BackgroundColor3 = C.bg
+Main.ClipsDescendants = true
+Main.Active = true
+Main.ZIndex = 2
+Main.Parent = SG
+cr(Main, 10)
+sk(Main, C.pAccent, 1.4, .2)
+gd3(Main, C.bgDark, C.bg, Color3.fromRGB(18,8,28), 135)
+
+local UIScale = Instance.new("UIScale")
+UIScale.Scale = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled) and .92 or 1
+UIScale.Parent = Main
+
+local vis = true
+local function toggleUI() vis = not vis Main.Visible = vis end
+FloatBtn.MouseButton1Click:Connect(toggleUI)
+FloatBtn.Activated:Connect(toggleUI)
+UserInputService.InputBegan:Connect(function(i,g)
+    if g then return end
+    if i.KeyCode == Enum.KeyCode.RightShift then toggleUI() end
+end)
+
+-- ============================================================
+-- 3) HEADER
+-- ============================================================
+local Hdr = Instance.new("Frame")
+Hdr.Size = UDim2.new(1, 0, 0, HH)
+Hdr.BackgroundColor3 = C.pDark
+Hdr.BorderSizePixel = 0
+Hdr.Parent = Main
+gd3(Hdr, C.pDark, Color3.fromRGB(70,26,120), Color3.fromRGB(50,18,90), 95)
+
+local HdrGlow = Instance.new("Frame")
+HdrGlow.Size = UDim2.new(1, 0, 0, 1)
+HdrGlow.Position = UDim2.new(0, 0, 1, -1)
+HdrGlow.BackgroundColor3 = C.pAccent
+HdrGlow.BorderSizePixel = 0
+HdrGlow.Parent = Hdr
+gd3(HdrGlow, A1, A2, A3, 0)
+
+local HdrIcon = Instance.new("TextLabel")
+HdrIcon.Text = "⚡"
+HdrIcon.Size = UDim2.new(0, 28, 0, 28)
+HdrIcon.Position = UDim2.new(0, 8, .5, -14)
+HdrIcon.BackgroundTransparency = 1
+HdrIcon.TextColor3 = C.gold
+HdrIcon.Font = Enum.Font.GothamBlack
+HdrIcon.TextSize = 18
+HdrIcon.Parent = Hdr
+
+local TitleLbl = Instance.new("TextLabel")
+TitleLbl.Text = "128K!t Hub"
+TitleLbl.Size = UDim2.new(0, 120, 1, -16)
+TitleLbl.Position = UDim2.new(0, 38, 0, 4)
+TitleLbl.BackgroundTransparency = 1
+TitleLbl.TextColor3 = C.white
+TitleLbl.Font = Enum.Font.GothamBlack
+TitleLbl.TextSize = 14
+TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
+TitleLbl.Parent = Hdr
+
+local VerLbl = Instance.new("TextLabel")
+VerLbl.Text = VER
+VerLbl.Size = UDim2.new(0, 34, 0, 14)
+VerLbl.Position = UDim2.new(0, 116, 0, 6)
+VerLbl.BackgroundColor3 = C.pAccent
+VerLbl.BackgroundTransparency = .2
+VerLbl.TextColor3 = C.white
+VerLbl.Font = Enum.Font.GothamBold
+VerLbl.TextSize = 8
+VerLbl.Parent = Hdr
+cr(VerLbl, 3)
+gd(VerLbl, A2, A1, 90)
+
+local CredClip = Instance.new("Frame")
+CredClip.Size = UDim2.new(1, -110, 0, 12)
+CredClip.Position = UDim2.new(0, 38, 1, -16)
+CredClip.BackgroundTransparency = 1
+CredClip.ClipsDescendants = true
+CredClip.Parent = Hdr
+
+local CredL = Instance.new("TextLabel")
+CredL.Text = "✦ 128K!t Hub ✦ สร้างโดย icecold_xyz1 ✦"
+CredL.Size = UDim2.new(0, 480, 1, 0)
+CredL.BackgroundTransparency = 1
+CredL.TextColor3 = C.pLight
+CredL.Font = Enum.Font.Gotham
+CredL.TextSize = 9
+CredL.TextXAlignment = Enum.TextXAlignment.Left
+CredL.Parent = CredClip
+
+local cRun = true
+SG.Destroying:Connect(function() cRun=false end)
+task.spawn(function()
+    local x=0
+    while cRun and SG.Parent do
+        x=x-.7
+        if x<-380 then x=CredClip.AbsoluteSize.X end
+        if CredL.Parent then CredL.Position=UDim2.new(0,x,0,0) else break end
+        task.wait(1/60)
+    end
+end)
+
+local MinBtn = Instance.new("TextButton")
+MinBtn.Size = UDim2.new(0, 26, 0, 26)
+MinBtn.Position = UDim2.new(1, -34, .5, -13)
+MinBtn.BackgroundColor3 = C.pMid
+MinBtn.Text = "−"
+MinBtn.TextColor3 = C.white
+MinBtn.Font = Enum.Font.GothamBold
+MinBtn.TextSize = 18
+MinBtn.AutoButtonColor = false
+MinBtn.Parent = Hdr
+cr(MinBtn, 6)
+gd(MinBtn, C.pMid, C.pDark, 90)
+
+-- ============================================================
+-- 4) TAB BAR
+-- ============================================================
+local TabBar = Instance.new("Frame")
+TabBar.Size = UDim2.new(1, -12, 0, TH)
+TabBar.Position = UDim2.new(0, 6, 0, HH+6)
+TabBar.BackgroundColor3 = C.bgDark
+TabBar.Parent = Main
+cr(TabBar, 8)
+sk(TabBar, C.pAccent, 1, .5)
+
+local TBL = Instance.new("UIListLayout")
+TBL.FillDirection = Enum.FillDirection.Horizontal
+TBL.Padding = UDim.new(0, 4)
+TBL.HorizontalAlignment = Enum.HorizontalAlignment.Center
+TBL.VerticalAlignment = Enum.VerticalAlignment.Center
+TBL.Parent = TabBar
+
+local tabKeys = {"hello","main","setting"}
+local tabBtns = {}
+for _,k in ipairs(tabKeys) do
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(.32, 0, 0, 24)
+    b.BackgroundColor3 = C.pDark
+    b.Text = string.upper(k)
+    b.TextColor3 = C.dim
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 10
+    b.AutoButtonColor = false
+    b.Parent = TabBar
+    cr(b, 5)
+    tabBtns[k] = b
+end
+
+-- ============================================================
+-- 5) CONTENT AREA
+-- ============================================================
+local ContentTop = HH + TH + 12
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, -12, 1, -(ContentTop+8))
+Content.Position = UDim2.new(0, 6, 0, ContentTop)
+Content.BackgroundTransparency = 1
+Content.ClipsDescendants = true
+Content.Parent = Main
+
+-- ============================================================
+-- 6) TAB 1: HELLO
+-- ============================================================
+local HellSF = Instance.new("ScrollingFrame")
+HellSF.Size = UDim2.new(1, 0, 1, 0)
+HellSF.BackgroundTransparency = 1
+HellSF.Parent = Content
+scroll(HellSF)
+local HL = Instance.new("UIListLayout") HL.Padding = UDim.new(0,8) HL.Parent = HellSF
+local HP = Instance.new("UIPadding")
+HP.PaddingTop=UDim.new(0,4) HP.PaddingBottom=UDim.new(0,8)
+HP.PaddingLeft=UDim.new(0,4) HP.PaddingRight=UDim.new(0,12)
+HP.Parent = HellSF
+
+local PCard = Instance.new("Frame")
+PCard.Size = UDim2.new(1, 0, 0, 90)
+PCard.BackgroundColor3 = C.card
+PCard.Parent = HellSF
+cr(PCard, 10)
+sk(PCard, C.pAccent, 1.2, .4)
+gd3(PCard, C.cardHi, C.card, Color3.fromRGB(22,10,40), 120)
+
+local AvFrame = Instance.new("Frame")
+AvFrame.Size = UDim2.new(0, 64, 0, 64)
+AvFrame.Position = UDim2.new(0, 14, .5, -32)
+AvFrame.BackgroundColor3 = C.pDark
+AvFrame.Parent = PCard
+cr(AvFrame, 10)
+sk(AvFrame, C.pAccent, 1.6, .15)
+gd(AvFrame, C.pDark, C.pMid, 90)
+
+local AvImg = Instance.new("ImageLabel")
+AvImg.Size = UDim2.new(1, -6, 1, -6)
+AvImg.Position = UDim2.new(0, 3, 0, 3)
+AvImg.BackgroundTransparency = 1
+AvImg.Parent = AvFrame
+cr(AvImg, 8)
+
+task.spawn(function()
+    local ok,img = pcall(function()
+        return Players:GetUserThumbnailAsync(LP.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+    end)
+    if ok and img and AvImg.Parent then AvImg.Image = img end
+end)
+
+local DispL = Instance.new("TextLabel")
+DispL.Text = LP.DisplayName
+DispL.Size = UDim2.new(1, -180, 0, 22)
+DispL.Position = UDim2.new(0, 88, 0, 14)
+DispL.BackgroundTransparency = 1
+DispL.TextColor3 = C.white
+DispL.Font = Enum.Font.GothamBlack
+DispL.TextSize = 14
+DispL.TextXAlignment = Enum.TextXAlignment.Left
+DispL.TextTruncate = Enum.TextTruncate.AtEnd
+DispL.Parent = PCard
+
+local UserL = Instance.new("TextLabel")
+UserL.Text = "@" .. LP.Name
+UserL.Size = UDim2.new(1, -180, 0, 16)
+UserL.Position = UDim2.new(0, 88, 0, 38)
+UserL.BackgroundTransparency = 1
+UserL.TextColor3 = C.dim
+UserL.Font = Enum.Font.Gotham
+UserL.TextSize = 10
+UserL.TextXAlignment = Enum.TextXAlignment.Left
+UserL.TextTruncate = Enum.TextTruncate.AtEnd
+UserL.Parent = PCard
+
+local RoleCapL = Instance.new("TextLabel")
+RoleCapL.Text = "สถานะบัญชี"
+RoleCapL.Size = UDim2.new(1, -180, 0, 14)
+RoleCapL.Position = UDim2.new(0, 88, 0, 56)
+RoleCapL.BackgroundTransparency = 1
+RoleCapL.TextColor3 = C.pLight
+RoleCapL.Font = Enum.Font.Gotham
+RoleCapL.TextSize = 9
+RoleCapL.TextXAlignment = Enum.TextXAlignment.Left
+RoleCapL.Parent = PCard
+
+local Badge = Instance.new("Frame")
+Badge.Size = UDim2.new(0, 78, 0, 26)
+Badge.Position = UDim2.new(1, -90, .5, -13)
+Badge.Parent = PCard
+cr(Badge, 6)
+if isOwner then gd(Badge, C.red, C.orange, 90) else gd(Badge, C.green, Color3.fromRGB(70,220,140), 90) end
+sk(Badge, C.white, 1, .5)
+
+local BadgeL = Instance.new("TextLabel")
+BadgeL.Text = isOwner and "OWNER" or "Member"
+BadgeL.Size = UDim2.new(1, 0, 1, 0)
+BadgeL.BackgroundTransparency = 1
+BadgeL.TextColor3 = C.white
+BadgeL.Font = Enum.Font.GothamBold
+BadgeL.TextSize = 10
+BadgeL.Parent = Badge
+
+local InfoCard = Instance.new("Frame")
+InfoCard.Size = UDim2.new(1, 0, 0, 50)
+InfoCard.BackgroundColor3 = C.card
+InfoCard.Parent = HellSF
+cr(InfoCard, 10)
+sk(InfoCard, C.pAccent, 1.2, .5)
+gd(InfoCard, C.cardHi, C.card, 120)
+
+local InfoL = Instance.new("TextLabel")
+InfoL.Text = "⚡ "..HUB.." "..VER.." • Owner: "..OWNER.."\nDevice: "..(UserInputService.TouchEnabled and "Mobile / Touch" or "PC / Desktop (RightShift)")
+InfoL.Size = UDim2.new(1, -20, 1, 0)
+InfoL.Position = UDim2.new(0, 10, 0, 0)
+InfoL.BackgroundTransparency = 1
+InfoL.TextColor3 = C.dim
+InfoL.Font = Enum.Font.Gotham
+InfoL.TextSize = 10
+InfoL.TextXAlignment = Enum.TextXAlignment.Left
+InfoL.TextWrapped = true
+InfoL.Parent = InfoCard
+
+-- ============================================================
+-- 7) TAB 2: MAIN (ORIGINAL FEATURES WIRED)
+-- ============================================================
+local MainSF = Instance.new("ScrollingFrame")
+MainSF.Size = UDim2.new(1, 0, 1, 0)
+MainSF.BackgroundTransparency = 1
+MainSF.Visible = false
+MainSF.Parent = Content
+scroll(MainSF)
+local ML = Instance.new("UIListLayout") ML.Padding = UDim.new(0,6) ML.Parent = MainSF
+local MP = Instance.new("UIPadding")
+MP.PaddingTop=UDim.new(0,4) MP.PaddingBottom=UDim.new(0,10)
+MP.PaddingLeft=UDim.new(0,4) MP.PaddingRight=UDim.new(0,12)
+MP.Parent = MainSF
+
+local tState, tUI, tCallbacks = {}, {}, {}
+
+local function applyFeature(key, s)
+    if Paused and s then return end
+    if key == "fps" then
+        pcall(function()
+            settings().Rendering.QualityLevel = s and Enum.QualityLevel.Level01 or Enum.QualityLevel.Automatic
+        end)
+    elseif key == "deep_fps" then
+        Lighting.GlobalShadows = not s
+        for _,obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") then
+                pcall(function() obj.CastShadow = not s end)
+            end
+        end
+    elseif key == "lag" then
+        for _,obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") or obj:IsA("Smoke") or obj:IsA("Fire") or obj:IsA("Sparkles") then
+                pcall(function() obj.Enabled = not s end)
+            end
+        end
+    elseif key == "clean" then
+        for _,obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("Texture") or obj:IsA("Decal") then
+                pcall(function() obj.Transparency = s and 1 or 0 end)
+            end
+        end
+    elseif key == "hide_acc" then
+        for _,p in ipairs(Players:GetPlayers()) do
+            if p ~= LP and p.Character then
+                for _,acc in ipairs(p.Character:GetChildren()) do
+                    if acc:IsA("Accoutrement") then
+                        for _,part in ipairs(acc:GetDescendants()) do
+                            if part:IsA("BasePart") then part.LocalTransparencyModifier = s and 1 or 0 end
+                        end
+                    end
+                end
+            end
+        end
+    elseif key == "nofog" then
+        if s then
+            Lighting.FogEnd = 1e6
+            Lighting.FogStart = 1e5
+        else
+            Lighting.FogEnd = 1000
+            Lighting.FogStart = 0
+        end
+    elseif key == "fullbright" then
+        Lighting.Brightness = s and 3 or 1
+        Lighting.Ambient = s and Color3.new(1,1,1) or Color3.fromRGB(128,128,128)
+        Lighting.OutdoorAmbient = s and Color3.new(1,1,1) or Color3.fromRGB(128,128,128)
+    elseif key == "gfx" then
+        local bloom = Lighting:FindFirstChild("Hub128Bloom") or Instance.new("BloomEffect")
+        bloom.Name = "Hub128Bloom"
+        bloom.Intensity = s and 0.6 or 0
+        bloom.Size = 24
+        bloom.Threshold = 1
+        bloom.Parent = Lighting
+        local sun = Lighting:FindFirstChild("Hub128Sun") or Instance.new("SunRaysEffect")
+        sun.Name = "Hub128Sun"
+        sun.Intensity = s and 0.15 or 0
+        sun.Parent = Lighting
+    elseif key == "light" then
+        Lighting.GlobalShadows = s
+    end
+end
+
+local function setTV(k,s)
+    tState[k]=s
+    local u=tUI[k] if not u then return end
+    tw(u.bg,{BackgroundColor3=s and C.green or C.red},.2)
+    tw(u.dot,{Position=s and UDim2.new(1,-18,.5,-8) or UDim2.new(0,2,.5,-8)},.22,Enum.EasingStyle.Back)
+    pcall(applyFeature, k, s)
+    if tCallbacks[k] then pcall(tCallbacks[k], s) end
+end
+
+local function mkToggle(parent, title, desc, key, cb)
+    tState[key]=false
+    tCallbacks[key]=cb
+    local card = Instance.new("Frame")
+    card.Name=key
+    card.Size=UDim2.new(1,0,0,50)
+    card.BackgroundColor3=C.card
+    card.Parent=parent
+    cr(card,8)
+    sk(card,C.pAccent,1,.5)
+    gd(card,C.cardHi,C.card,120)
+
+    local tl = Instance.new("TextLabel")
+    tl.Text=title
+    tl.Size=UDim2.new(1,-62,0,18)
+    tl.Position=UDim2.new(0,10,0,6)
+    tl.BackgroundTransparency=1
+    tl.TextColor3=C.white
+    tl.Font=Enum.Font.GothamBold
+    tl.TextSize=11
+    tl.TextXAlignment=Enum.TextXAlignment.Left
+    tl.TextTruncate=Enum.TextTruncate.AtEnd
+    tl.ZIndex=2
+    tl.Parent=card
+
+    local dl = Instance.new("TextLabel")
+    dl.Text=desc
+    dl.Size=UDim2.new(1,-62,0,15)
+    dl.Position=UDim2.new(0,10,0,26)
+    dl.BackgroundTransparency=1
+    dl.TextColor3=C.dim
+    dl.Font=Enum.Font.Gotham
+    dl.TextSize=9
+    dl.TextXAlignment=Enum.TextXAlignment.Left
+    dl.TextTruncate=Enum.TextTruncate.AtEnd
+    dl.ZIndex=2
+    dl.Parent=card
+
+    local bg = Instance.new("Frame")
+    bg.Size=UDim2.new(0,42,0,20)
+    bg.Position=UDim2.new(1,-50,.5,-10)
+    bg.BackgroundColor3=C.red
+    bg.ZIndex=2
+    bg.Parent=card
+    cr(bg,5)
+
+    local dot = Instance.new("Frame")
+    dot.Size=UDim2.new(0,16,0,16)
+    dot.Position=UDim2.new(0,2,.5,-8)
+    dot.BackgroundColor3=C.white
+    dot.ZIndex=3
+    dot.Parent=bg
+    cr(dot,4)
+
+    tUI[key]={bg=bg,dot=dot}
+
+    local hit = Instance.new("TextButton")
+    hit.Size=UDim2.new(1,0,1,0)
+    hit.BackgroundTransparency=1
+    hit.Text=""
+    hit.AutoButtonColor=false
+    hit.ZIndex=20
+    hit.Parent=card
+
+    local function fire()
+        local ns = not tState[key]
+        setTV(key,ns)
+    end
+    hit.MouseButton1Click:Connect(fire)
+    hit.Activated:Connect(fire)
+end
+
+mkToggle(MainSF, "เพิ่ม FPS (จริง)", "ลดโหลด GPU/CPU แบบ real-time", "fps")
+mkToggle(MainSF, "โหมดลื่นขั้นสุด", "ปิดเงา+ลด LOD ทุก part", "deep_fps")
+mkToggle(MainSF, "ลดความแลค", "ฆ่า effect ทั้งแมพ", "lag")
+mkToggle(MainSF, "ลบสิ่งของไม่จำเป็น", "ซ่อน texture/decal", "clean")
+mkToggle(MainSF, "ซ่อนของแต่งตัวคนอื่น", "ลดแลคเวลาคนเยอะ", "hide_acc")
+mkToggle(MainSF, "ลบหมอกในแมพ", "มองเห็นไกลชัด", "nofog")
+mkToggle(MainSF, "สว่างไม่มืดเลย", "ปรับแสงสว่างชัดเจน", "fullbright")
+mkToggle(MainSF, "กันหลุด AFK", "ป้องกันโดนเตะ", "antiafk")
+mkToggle(MainSF, "ภาพสวยฉิบหาย", "Bloom+SunRays ไม่แล็ค", "gfx")
+mkToggle(MainSF, "แสงเงาสวย", "เงาลงพื้น", "light")
+
+LP.Idled:Connect(function()
+    if tState["antiafk"] and not Paused then
+        VirtualUser:CaptureController()
+        VirtualUser:ClickButton2(Vector2.new())
+    end
+end)
+
+-- Vehicle Speed card
+local VCard = Instance.new("Frame")
+VCard.Size=UDim2.new(1,0,0,138)
+VCard.BackgroundColor3=C.card
+VCard.Parent=MainSF
+cr(VCard,8)
+sk(VCard,C.orange,1.2,.25)
+gd3(VCard,C.cardHi,C.card,Color3.fromRGB(22,10,40),120)
+
+local VTitle = Instance.new("TextLabel")
+VTitle.Text="🚗 Vehicle Speed Boost"
+VTitle.Size=UDim2.new(1,-20,0,18)
+VTitle.Position=UDim2.new(0,10,0,6)
+VTitle.BackgroundTransparency=1
+VTitle.TextColor3=C.orange
+VTitle.Font=Enum.Font.GothamBold
+VTitle.TextSize=12
+VTitle.TextXAlignment=Enum.TextXAlignment.Left
+VTitle.Parent=VCard
+
+local VDesc = Instance.new("TextLabel")
+VDesc.Text="ดักจับความเร็วรถ แล้วเร่งให้ถึงเป้าหมาย"
+VDesc.Size=UDim2.new(1,-20,0,12)
+VDesc.Position=UDim2.new(0,10,0,24)
+VDesc.BackgroundTransparency=1
+VDesc.TextColor3=C.dim
+VDesc.Font=Enum.Font.Gotham
+VDesc.TextSize=9
+VDesc.TextXAlignment=Enum.TextXAlignment.Left
+VDesc.Parent=VCard
+
+local VStatusL = Instance.new("TextLabel")
+VStatusL.Text="สถานะ: ยังไม่นั่งรถ"
+VStatusL.Size=UDim2.new(1,-20,0,12)
+VStatusL.Position=UDim2.new(0,10,0,38)
+VStatusL.BackgroundTransparency=1
+VStatusL.TextColor3=C.yellow
+VStatusL.Font=Enum.Font.GothamBold
+VStatusL.TextSize=10
+VStatusL.TextXAlignment=Enum.TextXAlignment.Left
+VStatusL.Parent=VCard
+
+local VCurL = Instance.new("TextLabel")
+VCurL.Text="ความเร็ว: --"
+VCurL.Size=UDim2.new(1,-20,0,12)
+VCurL.Position=UDim2.new(0,10,0,52)
+VCurL.BackgroundTransparency=1
+VCurL.TextColor3=C.green
+VCurL.Font=Enum.Font.GothamBold
+VCurL.TextSize=10
+VCurL.TextXAlignment=Enum.TextXAlignment.Left
+VCard.Parent = MainSF
+VCurL.Parent=VCard
+
+local VModeRow = Instance.new("Frame")
+VModeRow.Size=UDim2.new(1,-20,0,22)
+VModeRow.Position=UDim2.new(0,10,0,70)
+VModeRow.BackgroundTransparency=1
+VModeRow.Parent=VCard
+local VModeLay = Instance.new("UIListLayout")
+VModeLay.FillDirection=Enum.FillDirection.Horizontal
+VModeLay.Padding=UDim.new(0,4)
+VModeLay.Parent=VModeRow
+
+local vB = {}
+local vModes = {{"slow","ช้า"},{"normal","ปกติ"},{"fast","เร็ว"},{"ultra","โครตเร็ว"}}
+for _,o in ipairs(vModes) do
+    local k,l=o[1],o[2]
+    local b=Instance.new("TextButton")
+    b.Size=UDim2.new(.23,0,1,0)
+    b.BackgroundColor3=(k==vMode) and C.pMid or C.pDark
+    b.Text=l
+    b.TextColor3=C.white
+    b.Font=Enum.Font.GothamBold
+    b.TextSize=9
+    b.AutoButtonColor=false
+    b.ZIndex=5
+    b.Parent=VModeRow
+    cr(b,4)
+    vB[k]=b
+    local function sel()
+        vMode=k
+        for mk,btn in pairs(vB) do
+            tw(btn,{BackgroundColor3=(mk==k) and C.pMid or C.pDark},.15)
+        end
+    end
+    b.MouseButton1Click:Connect(sel)
+    b.Activated:Connect(sel)
+end
+
+local VInput = Instance.new("TextBox")
+VInput.Size=UDim2.new(.32,0,0,28)
+VInput.Position=UDim2.new(0,10,0,100)
+VInput.BackgroundColor3=C.pDark
+VInput.Text="150"
+VInput.PlaceholderText="10-1000"
+VInput.TextColor3=C.white
+VInput.Font=Enum.Font.GothamBold
+VInput.TextSize=11
+VInput.ClearTextOnFocus=false
+VInput.Parent=VCard
+cr(VInput,5)
+sk(VInput,C.orange,1,.4)
+
+local VApply = Instance.new("TextButton")
+VApply.Size=UDim2.new(.3,0,0,28)
+VApply.Position=UDim2.new(.36,0,0,100)
+VApply.BackgroundColor3=C.green
+VApply.Text="ใช้งาน"
+VApply.TextColor3=C.white
+VApply.Font=Enum.Font.GothamBold
+VApply.TextSize=11
+VApply.AutoButtonColor=false
+VApply.ZIndex=5
+VApply.Parent=VCard
+cr(VApply,5)
+gd(VApply,C.green,Color3.fromRGB(40,180,100),90)
+
+local VStop = Instance.new("TextButton")
+VStop.Size=UDim2.new(.3,0,0,28)
+VStop.Position=UDim2.new(.68,0,0,100)
+VStop.BackgroundColor3=C.red
+VStop.Text="หยุด"
+VStop.TextColor3=C.white
+VStop.Font=Enum.Font.GothamBold
+VStop.TextSize=11
+VStop.AutoButtonColor=false
+VStop.ZIndex=5
+VStop.Parent=VCard
+cr(VStop,5)
+gd(VStop,C.red,Color3.fromRGB(180,40,60),90)
+
+local modeMult = {slow=0.5, normal=1.0, fast=1.6, ultra=2.4}
+VApply.MouseButton1Click:Connect(function()
+    if Paused then return end
+    local num = tonumber(VInput.Text) or 150
+    vTarget = math.clamp(num, 10, 1000)
+    vActive = true
+end)
+VStop.MouseButton1Click:Connect(function()
+    vActive = false
+end)
+
+RunService.Heartbeat:Connect(function(dt)
+    local char = LP.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    local seat = hum and hum.SeatPart
+    if seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart then
+        local spd = math.floor(seat.AssemblyLinearVelocity.Magnitude)
+        VStatusL.Text = "สถานะ: นั่งรถ ("..seat.Name..")"
+        VCurL.Text = "ความเร็ว: "..tostring(spd).." studs/s"
+        if vActive and not Paused then
+            local th = seat.ThrottleFloat
+            if math.abs(th) > 0.05 then
+                local rp = seat.AssemblyRootPart
+                local desired = vTarget * (modeMult[vMode] or 1)
+                if StealthShield then desired = math.min(desired, 260) end
+                local add = rp.CFrame.LookVector * math.clamp((desired - spd) * dt * 2.5, -60, 120) * th
+                rp.AssemblyLinearVelocity = rp.AssemblyLinearVelocity + add
+            end
+        end
+    else
+        VStatusL.Text = "สถานะ: ยังไม่นั่งรถ"
+        VCurL.Text = "ความเร็ว: --"
+    end
+
+    if CAM and not Paused then
+        if math.abs(CAM.FieldOfView - cF) > 0.1 then
+            CAM.FieldOfView = cF
+        end
+    end
+end)
+
+-- FOV card
+local FOVCard = Instance.new("Frame")
+FOVCard.Size=UDim2.new(1,0,0,56)
+FOVCard.BackgroundColor3=C.card
+FOVCard.Parent=MainSF
+cr(FOVCard,8)
+sk(FOVCard,C.pAccent,1,.5)
+gd(FOVCard,C.cardHi,C.card,120)
+
+local FOVTitle = Instance.new("TextLabel")
+FOVTitle.Text="มุมมองกล้อง (FOV)"
+FOVTitle.Size=UDim2.new(1,-20,0,16)
+FOVTitle.Position=UDim2.new(0,10,0,6)
+FOVTitle.BackgroundTransparency=1
+FOVTitle.TextColor3=C.white
+FOVTitle.Font=Enum.Font.GothamBold
+FOVTitle.TextSize=11
+FOVTitle.TextXAlignment=Enum.TextXAlignment.Left
+FOVTitle.Parent=FOVCard
+
+local FOVRow = Instance.new("Frame")
+FOVRow.Size=UDim2.new(1,-20,0,24)
+FOVRow.Position=UDim2.new(0,10,0,24)
+FOVRow.BackgroundTransparency=1
+FOVRow.Parent=FOVCard
+local FOVLay = Instance.new("UIListLayout")
+FOVLay.FillDirection=Enum.FillDirection.Horizontal
+FOVLay.Padding=UDim.new(0,6)
+FOVLay.HorizontalAlignment=Enum.HorizontalAlignment.Center
+FOVLay.Parent=FOVRow
+
+local fB = {}
+for _,v in ipairs({70,90,110}) do
+    local b=Instance.new("TextButton")
+    b.Size=UDim2.new(.31,0,1,0)
+    b.BackgroundColor3=(v==cF) and C.pMid or C.pDark
+    b.Text=tostring(v)
+    b.TextColor3=C.white
+    b.Font=Enum.Font.GothamBold
+    b.TextSize=10
+    b.AutoButtonColor=false
+    b.Parent=FOVRow
+    cr(b,5)
+    fB[v]=b
+    b.MouseButton1Click:Connect(function()
+        cF=v
+        if CAM then CAM.FieldOfView = cF end
+        for vv,bb in pairs(fB) do
+            tw(bb,{BackgroundColor3=(vv==v) and C.pMid or C.pDark},.18)
+        end
+    end)
+end
+
+-- Reset card
+local ResetCard = Instance.new("Frame")
+ResetCard.Size=UDim2.new(1,0,0,40)
+ResetCard.BackgroundColor3=C.cardHi
+ResetCard.Parent=MainSF
+cr(ResetCard,8)
+sk(ResetCard,C.orange,1,.35)
+gd(ResetCard,C.cardHi,C.card,120)
+
+local ResetBtn = Instance.new("TextButton")
+ResetBtn.Size=UDim2.new(1,0,1,0)
+ResetBtn.BackgroundTransparency=1
+ResetBtn.Text="↺  คืนค่าทั้งหมด"
+ResetBtn.TextColor3=C.orange
+ResetBtn.Font=Enum.Font.GothamBold
+ResetBtn.TextSize=12
+ResetBtn.AutoButtonColor=false
+ResetBtn.ZIndex=5
+ResetBtn.Parent=ResetCard
+
+ResetBtn.MouseButton1Click:Connect(function()
+    vActive = false
+    setPaused(false)
+    for k,s in pairs(tState) do
+        if s then setTV(k,false) end
+    end
+    cF=70
+    if CAM then CAM.FieldOfView = 70 end
+    for v,b in pairs(fB) do
+        tw(b,{BackgroundColor3=(v==70) and C.pMid or C.pDark},.18)
+    end
+end)
+
+-- ============================================================
+-- 8) TAB 3: SETTING (FUNCTIONAL SERVER & SHIELD CONTROLS)
+-- ============================================================
+local SetSF = Instance.new("ScrollingFrame")
+SetSF.Size = UDim2.new(1, 0, 1, 0)
+SetSF.BackgroundTransparency = 1
+SetSF.Visible = false
+SetSF.Parent = Content
+scroll(SetSF)
+local SL = Instance.new("UIListLayout") SL.Padding = UDim.new(0,8) SL.Parent = SetSF
+local SP = Instance.new("UIPadding")
+SP.PaddingTop=UDim.new(0,4) SP.PaddingBottom=UDim.new(0,10)
+SP.PaddingLeft=UDim.new(0,4) SP.PaddingRight=UDim.new(0,12)
+SP.Parent = SetSF
+
+local function mkSection(name)
+    local l = Instance.new("TextLabel")
+    l.Text = "▸ "..name
+    l.Size = UDim2.new(1,0,0,16)
+    l.BackgroundTransparency = 1
+    l.TextColor3 = C.pLight
+    l.Font = Enum.Font.GothamBold
+    l.TextSize = 10
+    l.TextXAlignment = Enum.TextXAlignment.Left
+    l.Parent = SetSF
+
+    local r = Instance.new("Frame")
+    r.Size = UDim2.new(1,0,0,38)
+    r.BackgroundColor3 = C.card
+    r.Parent = SetSF
+    cr(r,8)
+    sk(r,C.pAccent,1,.5)
+    gd(r,C.cardHi,C.card,120)
+    local la = Instance.new("UIListLayout")
+    la.FillDirection = Enum.FillDirection.Horizontal
+    la.Padding = UDim.new(0,6)
+    la.HorizontalAlignment = Enum.HorizontalAlignment.Center
+    la.VerticalAlignment = Enum.VerticalAlignment.Center
+    la.Parent = r
+    return r
+end
+
+local SzRow = mkSection("ขนาด UI")
+local szB = {}
+local cSz = "med"
+local szData = {{"small","เล็ก",.82},{"med","กลาง",1},{"large","ใหญ่",1.15}}
+for _,o in ipairs(szData) do
+    local k,lk,v = o[1],o[2],o[3]
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(.31,0,0,28)
+    b.BackgroundColor3 = (k==cSz) and C.pMid or C.pDark
+    b.Text = lk
+    b.TextColor3 = C.white
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 10
+    b.AutoButtonColor = false
+    b.Parent = SzRow
+    cr(b,5)
+    szB[k] = b
+    b.MouseButton1Click:Connect(function()
+        cSz = k
+        tw(UIScale,{Scale=v},.2)
+        for kk,bb in pairs(szB) do
+            tw(bb,{BackgroundColor3=(kk==k) and C.pMid or C.pDark},.18)
+        end
+    end)
+end
+
+local OpRow = mkSection("ความจาง UI")
+local opB = {}
+local cOp = "dark"
+local opData = {{"dark","เข้ม",0},{"trans","จาง",.3},{"glass","จางมาก",.55}}
+for _,o in ipairs(opData) do
+    local k,lk,v = o[1],o[2],o[3]
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(.31,0,0,28)
+    b.BackgroundColor3 = (k==cOp) and C.pMid or C.pDark
+    b.Text = lk
+    b.TextColor3 = C.white
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 10
+    b.AutoButtonColor = false
+    b.Parent = OpRow
+    cr(b,5)
+    opB[k] = b
+    b.MouseButton1Click:Connect(function()
+        cOp = k
+        tw(Main,{BackgroundTransparency=v},.2)
+        for kk,bb in pairs(opB) do
+            tw(bb,{BackgroundColor3=(kk==k) and C.pMid or C.pDark},.18)
+        end
+    end)
+end
+
+local LangRow = mkSection("ภาษา & กันดักจับ")
+local cLang = "TH"
+local LangBtn = Instance.new("TextButton")
+LangBtn.Size = UDim2.new(.47,0,0,28)
+LangBtn.BackgroundColor3 = C.pMid
+LangBtn.Text = "ไทย (TH)"
+LangBtn.TextColor3 = C.white
+LangBtn.Font = Enum.Font.GothamBold
+LangBtn.TextSize = 10
+LangBtn.AutoButtonColor = false
+LangBtn.Parent = LangRow
+cr(LangBtn,5)
+LangBtn.MouseButton1Click:Connect(function()
+    cLang = (cLang == "TH") and "EN" or "TH"
+    LangBtn.Text = (cLang == "TH") and "ไทย (TH)" or "English (EN)"
+end)
+
+local ShieldBtn = Instance.new("TextButton")
+ShieldBtn.Size = UDim2.new(.47,0,0,28)
+ShieldBtn.BackgroundColor3 = C.green
+ShieldBtn.Text = "กันดักจับ: ON"
+ShieldBtn.TextColor3 = C.white
+ShieldBtn.Font = Enum.Font.GothamBold
+ShieldBtn.TextSize = 10
+ShieldBtn.AutoButtonColor = false
+ShieldBtn.Parent = LangRow
+cr(ShieldBtn,5)
+ShieldBtn.MouseButton1Click:Connect(function()
+    StealthShield = not StealthShield
+    ShieldBtn.Text = StealthShield and "กันดักจับ: ON" or "กันดักจับ: OFF"
+    ShieldBtn.BackgroundColor3 = StealthShield and C.green or C.red
+end)
+
+local SrvRow = mkSection("จัดการเซิร์ฟเวอร์")
+local RejoinBtn = Instance.new("TextButton")
+RejoinBtn.Size = UDim2.new(.47,0,0,28)
+RejoinBtn.BackgroundColor3 = C.pDark
+RejoinBtn.Text = "เข้าเซิร์ฟเดิม"
+RejoinBtn.TextColor3 = C.white
+RejoinBtn.Font = Enum.Font.GothamBold
+RejoinBtn.TextSize = 10
+RejoinBtn.AutoButtonColor = false
+RejoinBtn.Parent = SrvRow
+cr(RejoinBtn,5)
+
+local HopBtn = Instance.new("TextButton")
+HopBtn.Size = UDim2.new(.47,0,0,28)
+HopBtn.BackgroundColor3 = C.pDark
+HopBtn.Text = "ย้ายเซิร์ฟคนน้อย"
+HopBtn.TextColor3 = C.white
+HopBtn.Font = Enum.Font.GothamBold
+HopBtn.TextSize = 10
+HopBtn.AutoButtonColor = false
+HopBtn.Parent = SrvRow
+cr(HopBtn,5)
+
+RejoinBtn.MouseButton1Click:Connect(function()
+    pcall(function()
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LP)
+    end)
+end)
+
+HopBtn.MouseButton1Click:Connect(function()
+    pcall(function()
+        local url = "https://games.roblox.com/v1/games/"..tostring(game.PlaceId).."/servers/Public?sortOrder=Asc&limit=100"
+        local raw = game:HttpGet(url)
+        local data = HttpService:JSONDecode(raw)
+        if data and data.data then
+            for _,srv in ipairs(data.data) do
+                if srv.id ~= game.JobId and (srv.playing or 0) < (srv.maxPlayers or 1) then
+                    TeleportService:TeleportToPlaceInstance(game.PlaceId, srv.id, LP)
+                    break
+                end
+            end
+        end
+    end)
+end)
+
+-- ============================================================
+-- 9) TAB SWITCHING
+-- ============================================================
+local tabFrames = {hello=HellSF, main=MainSF, setting=SetSF}
+local function switchTab(k)
+    for tk,tf in pairs(tabFrames) do
+        tf.Visible = (tk==k)
+        if tabBtns[tk] then
+            tw(tabBtns[tk],{
+                BackgroundColor3 = (tk==k) and C.pMid or C.pDark,
+                TextColor3 = (tk==k) and C.white or C.dim,
+            },.18)
+        end
+    end
+end
+for _,k in ipairs(tabKeys) do
+    tabBtns[k].MouseButton1Click:Connect(function() switchTab(k) end)
+end
+switchTab("hello")
+
+-- ============================================================
+-- 10) MINIMIZE
+-- ============================================================
+local minimized = false
+MinBtn.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    if minimized then
+        MinBtn.Text = "+"
+        Content.Visible = false
+        TabBar.Visible = false
+        tw(Main,{Size=UDim2.new(0,BW,0,HH)},.22)
+    else
+        MinBtn.Text = "−"
+        tw(Main,{Size=UDim2.new(0,BW,0,BH)},.25)
+        task.delay(.08,function()
+            if not minimized then
+                TabBar.Visible = true
+                Content.Visible = true
+            end
+        end)
+    end
+end)
+drag(Main, Hdr)
+
+-- ============================================================
+-- 11) FPS / PING MONITOR
+-- ============================================================
+local FPSG = Instance.new("Frame")
+FPSG.Size = UDim2.new(0, 156, 0, 60)
+FPSG.Position = UDim2.new(1, -170, 0, 12)
+FPSG.BackgroundColor3 = C.bg
+FPSG.Active = true
+FPSG.Parent = SG
+cr(FPSG, 8)
+sk(FPSG, C.pAccent, 1.2, .25)
+gd3(FPSG, C.bgDark, C.pDark, Color3.fromRGB(30,12,55), 135)
+
+local FPSTitle = Instance.new("TextLabel")
+FPSTitle.Text = "⚡ 128K!t PERFORMANCE"
+FPSTitle.Size = UDim2.new(1, -26, 0, 14)
+FPSTitle.Position = UDim2.new(0, 8, 0, 3)
+FPSTitle.BackgroundTransparency = 1
+FPSTitle.TextColor3 = C.pLight
+FPSTitle.Font = Enum.Font.GothamBold
+FPSTitle.TextSize = 8
+FPSTitle.TextXAlignment = Enum.TextXAlignment.Left
+FPSTitle.Parent = FPSG
+
+local FPSVal = Instance.new("TextLabel")
+FPSVal.Text = "60 FPS"
+FPSVal.Size = UDim2.new(1, -12, 0, 22)
+FPSVal.Position = UDim2.new(0, 8, 0, 16)
+FPSVal.BackgroundTransparency = 1
+FPSVal.TextColor3 = C.green
+FPSVal.Font = Enum.Font.GothamBold
+FPSVal.TextSize = 15
+FPSVal.TextXAlignment = Enum.TextXAlignment.Left
+FPSVal.Parent = FPSG
+
+local PingL = Instance.new("TextLabel")
+PingL.Text = "Ping: -- ms"
+PingL.Size = UDim2.new(1, -12, 0, 14)
+PingL.Position = UDim2.new(0, 8, 0, 40)
+PingL.BackgroundTransparency = 1
+PingL.TextColor3 = C.dim
+PingL.Font = Enum.Font.Gotham
+PingL.TextSize = 9
+PingL.TextXAlignment = Enum.TextXAlignment.Left
+PingL.Parent = FPSG
+
+local HideBtn = Instance.new("TextButton")
+HideBtn.Size = UDim2.new(0, 18, 0, 18)
+HideBtn.Position = UDim2.new(1, -22, 0, 4)
+HideBtn.BackgroundColor3 = C.pDark
+HideBtn.Text = "×"
+HideBtn.TextColor3 = C.white
+HideBtn.Font = Enum.Font.GothamBold
+HideBtn.TextSize = 12
+HideBtn.AutoButtonColor = false
+HideBtn.Parent = FPSG
+cr(HideBtn, 4)
+
+local fpsHidden = false
+HideBtn.MouseButton1Click:Connect(function()
+    fpsHidden = not fpsHidden
+    if fpsHidden then
+        FPSVal.Visible = false
+        PingL.Visible = false
+        FPSTitle.Visible = false
+        tw(FPSG,{Size=UDim2.new(0,156,0,26)},.18)
+        HideBtn.Text = "□"
+    else
+        tw(FPSG,{Size=UDim2.new(0,156,0,60)},.2)
+        task.delay(.06,function()
+            if not fpsHidden then
+                FPSVal.Visible = true
+                PingL.Visible = true
+                FPSTitle.Visible = true
+            end
+        end)
+        HideBtn.Text = "×"
+    end
+end)
+drag(FPSG)
+
+local fc = 0
+task.spawn(function()
+    while SG.Parent do
+        fc = 0
+        local t0 = os.clock()
+        repeat task.wait() fc = fc + 1 until (os.clock() - t0) >= 0.5
+        local fps = math.floor(fc / (os.clock() - t0))
+        FPSVal.Text = tostring(fps).." FPS"
+        FPSVal.TextColor3 = fps >= 55 and C.green or (fps >= 30 and C.yellow or C.red)
+        pcall(function()
+            local ping = math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue())
+            PingL.Text = "Ping: "..tostring(ping).." ms"
+        end)
+    end
+end)
