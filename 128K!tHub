@@ -8,13 +8,12 @@ local Lighting = game:GetService("Lighting")
 local TeleportService = game:GetService("TeleportService")
 local HttpService = game:GetService("HttpService")
 local VirtualUser = game:GetService("VirtualUser")
-local VirtualInputManager = pcall(function() return game:GetService("VirtualInputManager") end) and game:GetService("VirtualInputManager") or nil
 
 local LP = Players.LocalPlayer or Players.PlayerAdded:Wait()
 local PG = LP:WaitForChild("PlayerGui")
 
 local HUB = "128K!t Hub"
-local VER = "v8"
+local VER = "v9"
 local OWNER = "icecold_xyz1"
 local ASSET_ID = "119855890789304"
 local ICON_ID = "rbxassetid://" .. ASSET_ID
@@ -55,7 +54,7 @@ local function tw(o, p, t, s, d)
     safeCall(function()
         TweenService:Create(
             o,
-            TweenInfo.new(t or 0.18, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out),
+            TweenInfo.new(t or 0.16, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out),
             p
         ):Play()
     end)
@@ -105,7 +104,7 @@ local function scroll(sf)
     sf.ScrollingEnabled = true
     sf.ScrollingDirection = Enum.ScrollingDirection.Y
     sf.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
-    sf.ScrollBarThickness = 6
+    sf.ScrollBarThickness = 5
     sf.ScrollBarImageColor3 = C.pAccent
     sf.ScrollBarImageTransparency = 0.2
     sf.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -141,66 +140,70 @@ local function bindReliableAssetImage(imgObj, primaryId, preferAvatar, pxSize)
     end)
 end
 
--- ระบบลากแบบล็อกตัวแปรเฉพาะอันที่กำลังลาก ลื่นและไม่แย่งกันบนจอสัมผัส
-local currentDraggingObj = nil
+-- ระบบลากแบบคุมความเร็ว 1:1 ไม่พุ่งเร็วเกิน และล็อกเฉพาะตัวที่ลาก
+local activeDragToken = nil
 local function bindDrag(targetFrame, handleObj, onTap)
     handleObj = handleObj or targetFrame
     handleObj.Active = true
     local dragging = false
     local moved = false
-    local dragInputObj = nil
-    local startPos = Vector2.zero
-    local frameStart = Vector2.zero
+    local inputObj = nil
+    local lastScreenPos = Vector2.zero
 
     handleObj.InputBegan:Connect(function(input)
-        if currentDraggingObj and currentDraggingObj ~= targetFrame then return end
+        if activeDragToken ~= nil then return end
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
             dragging = true
             moved = false
-            dragInputObj = input
-            currentDraggingObj = targetFrame
-            startPos = Vector2.new(input.Position.X, input.Position.Y)
-            frameStart = Vector2.new(targetFrame.AbsolutePosition.X, targetFrame.AbsolutePosition.Y)
-            if targetFrame:IsA("GuiObject") then
-                targetFrame.ZIndex = math.max(targetFrame.ZIndex, 35)
-            end
+            inputObj = input
+            activeDragToken = handleObj
+            lastScreenPos = Vector2.new(input.Position.X, input.Position.Y)
         end
     end)
 
     UserInputService.InputChanged:Connect(function(input)
-        if not dragging or input ~= dragInputObj or not targetFrame.Parent then return end
+        if not dragging or input ~= inputObj or activeDragToken ~= handleObj or not targetFrame.Parent then return end
         if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-            local cur = Vector2.new(input.Position.X, input.Position.Y)
-            local delta = cur - startPos
-            if delta.Magnitude > 5 then
+            local curPos = Vector2.new(input.Position.X, input.Position.Y)
+            local step = curPos - lastScreenPos
+            if step.Magnitude > 4 then
                 moved = true
             end
             if moved then
-                local scaleVal = 1
+                local scaleFactor = 1
                 local uiScale = targetFrame:FindFirstChildOfClass("UIScale")
                 if uiScale and uiScale.Scale > 0 then
-                    scaleVal = uiScale.Scale
+                    scaleFactor = uiScale.Scale
                 end
-                local nextX = frameStart.X + (delta.X / scaleVal)
-                local nextY = frameStart.Y + (delta.Y / scaleVal)
-                targetFrame.Position = UDim2.fromOffset(nextX, nextY)
+                local dx = step.X / scaleFactor
+                local dy = step.Y / scaleFactor
+                targetFrame.Position = UDim2.new(
+                    targetFrame.Position.X.Scale,
+                    targetFrame.Position.X.Offset + dx,
+                    targetFrame.Position.Y.Scale,
+                    targetFrame.Position.Y.Offset + dy
+                )
+                lastScreenPos = curPos
             end
         end
     end)
 
-    UserInputService.InputEnded:Connect(function(input)
-        if dragging and input == dragInputObj then
-            local wasTap = not moved
+    local function finishDrag(input)
+        if dragging and input == inputObj then
+            local shouldTap = not moved
             dragging = false
-            dragInputObj = nil
-            if currentDraggingObj == targetFrame then
-                currentDraggingObj = nil
+            inputObj = nil
+            if activeDragToken == handleObj then
+                activeDragToken = nil
             end
-            if wasTap and onTap then
+            if shouldTap and onTap then
                 onTap()
             end
         end
-    end)
+    end
+
+    UserInputService.InputEnded:Connect(finishDrag)
+    handleObj.InputEnded:Connect(finishDrag)
 end
 
 for _, n in ipairs({"128KitHub", "128KitLoader", "128KitKeyUI", "128KitReady", "Hub128KtFlow", "Hub128KtMapLoader", "Hub128KtPicker", "Hub128KtAimUI", "Hub128KtMahaUI", "Hub128KtMahaFab"}) do
@@ -209,7 +212,7 @@ for _, n in ipairs({"128KitHub", "128KitLoader", "128KitKeyUI", "128KitReady", "
 end
 
 -- ============================================================
--- STATE (ไม่เริ่มลูปฟิสิกส์จนกว่าจะกดเปิดฟีเจอร์)
+-- STATE (ถอดระบบเกียร์ออก + คืนรถถอยหลัง/รถลอย/กันชน/กันล้ม/เร่งจริง)
 -- ============================================================
 local aimEnabled = false
 local aimFov = 110
@@ -221,9 +224,137 @@ local walkSpeedVal = 24
 
 local revBoostEnabled = false
 local revBoostMult = 10.0
-local autoGearEnabled = false
-local lastGearActionTime = 0
-local simulatedGear = 1
+local reverseBoostEnabled = false
+local carFloatEnabled = false
+local carFloatHeight = 4
+local bumperGuardEnabled = false
+local antiFlipEnabled = true
+
+local function getActiveVehicle()
+    local char = LP.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    local seat = hum and hum.SeatPart
+    if seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart then
+        local model = seat:FindFirstAncestorOfClass("Model")
+        return model, seat, seat.AssemblyRootPart
+    end
+    return nil, nil, nil
+end
+
+local function clearAntiFlipGyro(model, rp)
+    if model then
+        for _, d in ipairs(model:GetDescendants()) do
+            if d.Name == "Hub128KtGyro" or d.Name == "Hub128KtFloatPos" then
+                pcall(function() d:Destroy() end)
+            end
+        end
+    end
+    if rp then
+        for _, c in ipairs(rp:GetChildren()) do
+            if c.Name == "Hub128KtGyro" or c.Name == "Hub128KtFloatPos" then
+                pcall(function() c:Destroy() end)
+            end
+        end
+    end
+end
+
+local function applyAntiFlipAndBumper(model, seat, rp, dt)
+    if not model or not rp then return end
+
+    -- กันชนสิ่งของแล้วล้ม / กันรถคว่ำ: ปรับมวลย่อยและล็อกแนวตั้งของตัวรถให้อยู่ระดับพื้น
+    if antiFlipEnabled or bumperGuardEnabled then
+        local bg = rp:FindFirstChild("Hub128KtGyro")
+        if not bg or not bg:IsA("BodyGyro") then
+            bg = Instance.new("BodyGyro")
+            bg.Name = "Hub128KtGyro"
+            bg.MaxTorque = Vector3.new(1e6, 0, 1e6)
+            bg.P = 45000
+            bg.D = 3500
+            bg.Parent = rp
+        end
+        local look = rp.CFrame.LookVector
+        local flatLook = Vector3.new(look.X, 0, look.Z)
+        if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) else flatLook = flatLook.Unit end
+        bg.CFrame = CFrame.lookAt(rp.Position, rp.Position + flatLook, Vector3.new(0, 1, 0))
+
+        local ang = rp.AssemblyAngularVelocity
+        if math.abs(ang.X) > 2.2 or math.abs(ang.Z) > 2.2 then
+            rp.AssemblyAngularVelocity = Vector3.new(ang.X * 0.25, ang.Y, ang.Z * 0.25)
+        end
+    else
+        local oldBg = rp:FindFirstChild("Hub128KtGyro")
+        if oldBg then oldBg:Destroy() end
+    end
+
+    if bumperGuardEnabled then
+        for _, part in ipairs(model:GetDescendants()) do
+            if part:IsA("BasePart") then
+                pcall(function()
+                    if part.CustomPhysicalProperties == nil then
+                        part.CustomPhysicalProperties = PhysicalProperties.new(0.4, 0.3, 0.0, 1, 1)
+                    else
+                        local cpp = part.CustomPhysicalProperties
+                        part.CustomPhysicalProperties = PhysicalProperties.new(math.min(cpp.Density, 0.5), cpp.Friction, 0.0, cpp.FrictionWeight, cpp.ElasticityWeight)
+                    end
+                end)
+            end
+        end
+    end
+
+    if carFloatEnabled then
+        local bp = rp:FindFirstChild("Hub128KtFloatPos")
+        if not bp or not bp:IsA("BodyPosition") then
+            bp = Instance.new("BodyPosition")
+            bp.Name = "Hub128KtFloatPos"
+            bp.MaxForce = Vector3.new(0, 1e6, 0)
+            bp.P = 18000
+            bp.D = 2200
+            bp.Parent = rp
+        end
+        local rayParams = RaycastParams.new()
+        rayParams.FilterType = Enum.RaycastFilterType.Exclude
+        rayParams.FilterDescendantsInstances = {model, LP.Character}
+        local hit = workspace:Raycast(rp.Position, Vector3.new(0, -120, 0), rayParams)
+        local groundY = hit and hit.Position.Y or (rp.Position.Y - carFloatHeight)
+        bp.Position = Vector3.new(rp.Position.X, groundY + carFloatHeight, rp.Position.Z)
+    else
+        local oldBp = rp:FindFirstChild("Hub128KtFloatPos")
+        if oldBp then oldBp:Destroy() end
+    end
+end
+
+local function applyThrottleAndRev(model, seat, rp, dt)
+    if not seat or not rp then return end
+    local th = seat.ThrottleFloat
+    local mult = math.clamp(revBoostMult, 1.0, 50.0)
+
+    -- เร่งเดินหน้าจริงเมื่อกดคันเร่งไปข้างหน้า (หรือเปิดโหมดเร่งไว้)
+    if revBoostEnabled and th > 0.05 then
+        local forwardDir = rp.CFrame.LookVector
+        local flatForward = Vector3.new(forwardDir.X, 0, forwardDir.Z)
+        if flatForward.Magnitude > 0.01 then
+            flatForward = flatForward.Unit
+            local targetSpeed = math.clamp(28 + (mult * 2.4), 30, 145)
+            local curVel = rp.AssemblyLinearVelocity
+            local desiredVel = flatForward * (targetSpeed * th)
+            local nextVel = curVel:Lerp(Vector3.new(desiredVel.X, curVel.Y, desiredVel.Z), math.clamp(dt * 5.5, 0.06, 0.35))
+            rp.AssemblyLinearVelocity = nextVel
+        end
+    end
+
+    -- รถถอยหลังแรง/ลื่นขึ้นเมื่อกดถอยหลังหรือเปิดโหมดถอยหลัง
+    if reverseBoostEnabled and th < -0.05 then
+        local backDir = -rp.CFrame.LookVector
+        local flatBack = Vector3.new(backDir.X, 0, backDir.Z)
+        if flatBack.Magnitude > 0.01 then
+            flatBack = flatBack.Unit
+            local revSpeed = math.clamp(24 + (mult * 1.6), 26, 95)
+            local curVel = rp.AssemblyLinearVelocity
+            local desiredVel = flatBack * (revSpeed * math.abs(th))
+            rp.AssemblyLinearVelocity = curVel:Lerp(Vector3.new(desiredVel.X, curVel.Y, desiredVel.Z), math.clamp(dt * 5.5, 0.06, 0.35))
+        end
+    end
+end
 
 local function refreshEspVisuals()
     safeCall(function()
@@ -240,69 +371,6 @@ local function refreshEspVisuals()
     end)
 end
 
-local function triggerGearKey(isUp)
-    if not autoGearEnabled then return end
-    local now = os.clock()
-    if now - lastGearActionTime < 0.24 then return end
-    lastGearActionTime = now
-
-    local keyCode = isUp and Enum.KeyCode.E or Enum.KeyCode.Q
-    if VirtualInputManager then
-        pcall(function()
-            VirtualInputManager:SendKeyEvent(true, keyCode, false, game)
-            task.delay(0.05, function()
-                pcall(function()
-                    VirtualInputManager:SendKeyEvent(false, keyCode, false, game)
-                end)
-            end)
-        end)
-    end
-end
-
-local function applyRevBoostOnly(model, seat, rp, dt)
-    if not seat or not rp then return end
-    local th = seat.ThrottleFloat
-    local absTh = math.abs(th)
-    if absTh <= 0.04 then
-        simulatedGear = 1
-        return
-    end
-
-    local rpmFactor = math.clamp(revBoostMult, 1.0, 50.0)
-    local currentVel = rp.AssemblyLinearVelocity
-    local speedNow = Vector3.new(currentVel.X, 0, currentVel.Z).Magnitude
-
-    local spinAxis = rp.CFrame.RightVector
-    local targetSpinSpeed = (th > 0 and -1 or 1) * math.clamp(rpmFactor * 1.4, 2, 70)
-    local nextAngVel = rp.AssemblyAngularVelocity:Lerp(spinAxis * targetSpinSpeed, math.clamp(dt * 8, 0.08, 0.45))
-    rp.AssemblyAngularVelocity = Vector3.new(nextAngVel.X, rp.AssemblyAngularVelocity.Y, rp.AssemblyAngularVelocity.Z)
-
-    if model then
-        for _, d in ipairs(model:GetDescendants()) do
-            if d:IsA("AngularVelocity") and d.Enabled then
-                pcall(function()
-                    d.AngularVelocity = Vector3.new(targetSpinSpeed, 0, 0)
-                end)
-            elseif d:IsA("HingeConstraint") and d.ActuatorType == Enum.ActuatorType.Motor then
-                pcall(function()
-                    d.AngularVelocity = targetSpinSpeed * 0.65
-                end)
-            end
-        end
-    end
-
-    if autoGearEnabled then
-        local desiredGear = math.clamp(math.floor(speedNow / 18) + 1, 1, 6)
-        if desiredGear > simulatedGear then
-            simulatedGear = desiredGear
-            triggerGearKey(true)
-        elseif desiredGear < simulatedGear or (speedNow < 8 and simulatedGear > 1) then
-            simulatedGear = math.max(1, desiredGear)
-            triggerGearKey(false)
-        end
-    end
-end
-
 -- ============================================================
 -- SUB-PANEL 1: AIMBOT
 -- ============================================================
@@ -317,9 +385,10 @@ local function openAimbotPanel()
     sg.Parent = PG
 
     local mf = Instance.new("Frame")
-    mf.Size = UDim2.new(0, 240, 0, 205)
-    mf.Position = UDim2.fromOffset(260, 120)
+    mf.Size = UDim2.fromOffset(236, 200)
+    mf.Position = UDim2.fromOffset(250, 120)
     mf.BackgroundColor3 = C.bg
+    mf.ZIndex = 20
     mf.Parent = sg
     cr(mf, 12)
     sk(mf, C.pAccent, 1.4, 0.2)
@@ -328,6 +397,7 @@ local function openAimbotPanel()
     local tb = Instance.new("Frame")
     tb.Size = UDim2.new(1, 0, 0, 32)
     tb.BackgroundColor3 = C.pDark
+    tb.ZIndex = 22
     tb.Parent = mf
     cr(tb, 12)
     bindDrag(mf, tb)
@@ -341,16 +411,18 @@ local function openAimbotPanel()
     tl.Font = Enum.Font.GothamBold
     tl.TextSize = 11
     tl.TextXAlignment = Enum.TextXAlignment.Left
+    tl.ZIndex = 23
     tl.Parent = tb
 
     local xb = Instance.new("TextButton")
-    xb.Size = UDim2.new(0, 22, 0, 22)
+    xb.Size = UDim2.fromOffset(22, 22)
     xb.Position = UDim2.new(1, -27, 0, 5)
     xb.BackgroundColor3 = C.red
     xb.Text = "×"
     xb.TextColor3 = C.white
     xb.Font = Enum.Font.GothamBold
     xb.TextSize = 12
+    xb.ZIndex = 24
     xb.Parent = tb
     cr(xb, 6)
     xb.MouseButton1Click:Connect(function() sg:Destroy() end)
@@ -359,6 +431,7 @@ local function openAimbotPanel()
     sf.Size = UDim2.new(1, -12, 1, -40)
     sf.Position = UDim2.new(0, 6, 0, 36)
     sf.BackgroundTransparency = 1
+    sf.ZIndex = 21
     sf.Parent = mf
     scroll(sf)
     local lay = Instance.new("UIListLayout")
@@ -373,6 +446,7 @@ local function openAimbotPanel()
         b.TextColor3 = C.white
         b.Font = Enum.Font.GothamBold
         b.TextSize = 10
+        b.ZIndex = 22
         b.Parent = sf
         cr(b, 7)
         sk(b, C.pAccent, 1, 0.4)
@@ -406,17 +480,19 @@ local function openAimbotPanel()
     local stepRow = Instance.new("Frame")
     stepRow.Size = UDim2.new(1, -6, 0, 28)
     stepRow.BackgroundColor3 = C.card
+    stepRow.ZIndex = 22
     stepRow.Parent = sf
     cr(stepRow, 7)
 
     local minusB = Instance.new("TextButton")
-    minusB.Size = UDim2.new(0, 32, 1, -6)
+    minusB.Size = UDim2.fromOffset(32, 22)
     minusB.Position = UDim2.new(0, 3, 0, 3)
     minusB.BackgroundColor3 = C.pDark
     minusB.Text = "-"
     minusB.TextColor3 = C.white
     minusB.Font = Enum.Font.GothamBold
     minusB.TextSize = 13
+    minusB.ZIndex = 23
     minusB.Parent = stepRow
     cr(minusB, 5)
 
@@ -428,16 +504,18 @@ local function openAimbotPanel()
     fovLbl.TextColor3 = C.gold
     fovLbl.Font = Enum.Font.GothamBold
     fovLbl.TextSize = 10
+    fovLbl.ZIndex = 23
     fovLbl.Parent = stepRow
 
     local plusB = Instance.new("TextButton")
-    plusB.Size = UDim2.new(0, 32, 1, -6)
+    plusB.Size = UDim2.fromOffset(32, 22)
     plusB.Position = UDim2.new(1, -35, 0, 3)
     plusB.BackgroundColor3 = C.pDark
     plusB.Text = "+"
     plusB.TextColor3 = C.white
     plusB.Font = Enum.Font.GothamBold
     plusB.TextSize = 13
+    plusB.ZIndex = 23
     plusB.Parent = stepRow
     cr(plusB, 5)
 
@@ -452,7 +530,7 @@ local function openAimbotPanel()
 end
 
 -- ============================================================
--- SUB-PANEL 2: มหานครเรซซิ่ง (ลากลื่น + เปิดปิดได้ในตัว + ดำล่าง->แดงบน + ไฟลอยขึ้น)
+-- SUB-PANEL 2: มหานครเรซซิ่ง (ไม่มีเกียร์ + เร่งจริง + ถอยหลัง + รถลอย + กันชน/กันล้ม + ปุ่มมองเห็นชัด + ลากไม่หาย)
 -- ============================================================
 local function openMahanakornPanel()
     local oldPanel = PG:FindFirstChild("Hub128KtMahaUI")
@@ -464,26 +542,31 @@ local function openMahanakornPanel()
     sg.Name = "Hub128KtMahaUI"
     sg.ResetOnSpawn = false
     sg.IgnoreGuiInset = true
+    sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     sg.Parent = PG
 
+    -- ปุ่มเปิด-ปิด มหานคร UI แยกชั้นชัดเจน สีพื้นเข้ม+ขอบแดง+ตัวหนังสือขาวชัด
     local fab = Instance.new("TextButton")
     fab.Name = "Hub128KtMahaFab"
-    fab.Size = UDim2.fromOffset(102, 32)
-    fab.Position = UDim2.fromOffset(220, 65)
-    fab.BackgroundColor3 = C.red
+    fab.Size = UDim2.fromOffset(108, 34)
+    fab.Position = UDim2.fromOffset(210, 56)
+    fab.BackgroundColor3 = Color3.fromRGB(165, 18, 28)
+    fab.BackgroundTransparency = 0
     fab.Text = "มหานคร UI"
-    fab.TextColor3 = C.white
+    fab.TextColor3 = Color3.fromRGB(255, 255, 255)
+    fab.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    fab.TextStrokeTransparency = 0.2
     fab.Font = Enum.Font.GothamBlack
-    fab.TextSize = 10.5
-    fab.ZIndex = 65
+    fab.TextSize = 11
+    fab.AutoButtonColor = false
+    fab.ZIndex = 80
     fab.Parent = sg
     cr(fab, 999)
-    sk(fab, C.redBright, 1.4, 0.15)
-    gd(fab, C.redBright, C.redDark, 90)
+    sk(fab, Color3.fromRGB(255, 110, 100), 1.6, 0)
 
     local mf = Instance.new("Frame")
-    mf.Size = UDim2.fromOffset(268, 244)
-    mf.Position = UDim2.fromOffset(220, 105)
+    mf.Size = UDim2.fromOffset(268, 252)
+    mf.Position = UDim2.fromOffset(210, 98)
     mf.BackgroundColor3 = C.white
     mf.ClipsDescendants = true
     mf.ZIndex = 20
@@ -492,11 +575,11 @@ local function openMahanakornPanel()
     sk(mf, C.redBright, 1.5, 0.15)
     gd3(mf, C.redBright, C.redMid, C.redDark, 90)
 
-    local function toggleMahaWin()
+    bindDrag(fab, fab, function()
         mf.Visible = not mf.Visible
-    end
-    bindDrag(fab, fab, toggleMahaWin)
+    end)
 
+    -- เลเยอร์ไฟลอยอยู่ด้านหลัง UI จริง (ZIndex 21) ไม่บังปุ่ม (ZIndex 25+)
     local fireLayer = Instance.new("Frame")
     fireLayer.Size = UDim2.new(1, 0, 1, 0)
     fireLayer.BackgroundTransparency = 1
@@ -511,21 +594,21 @@ local function openMahanakornPanel()
             if mf.Visible then
                 safeCall(function()
                     local ember = Instance.new("Frame")
-                    local sz = math.random(4, 9)
-                    local sx = math.random(10, 250)
+                    local sz = math.random(4, 8)
+                    local sx = math.random(12, 248)
                     ember.Size = UDim2.fromOffset(sz, sz)
-                    ember.Position = UDim2.new(0, sx, 1, 2)
+                    ember.Position = UDim2.new(0, sx, 1, 0)
                     ember.BackgroundColor3 = (math.random() > 0.4) and C.orange or C.redBright
-                    ember.BackgroundTransparency = math.random(5, 30) / 100
+                    ember.BackgroundTransparency = math.random(10, 35) / 100
                     ember.BorderSizePixel = 0
                     ember.ZIndex = 21
                     ember.Parent = fireLayer
                     cr(ember, 999)
 
-                    local driftX = sx + math.random(-22, 22)
-                    local dur = math.random(9, 17) / 10
+                    local driftX = sx + math.random(-18, 18)
+                    local dur = math.random(9, 16) / 10
                     tw(ember, {
-                        Position = UDim2.new(0, driftX, 0, -14),
+                        Position = UDim2.new(0, driftX, 0, -12),
                         BackgroundTransparency = 1,
                         Size = UDim2.fromOffset(2, 2)
                     }, dur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -534,14 +617,14 @@ local function openMahanakornPanel()
                     end)
                 end)
             end
-            task.wait(0.12)
+            task.wait(0.14)
         end
     end)
 
     local tb = Instance.new("Frame")
     tb.Size = UDim2.new(1, 0, 0, 34)
     tb.BackgroundColor3 = Color3.fromRGB(45, 6, 12)
-    tb.ZIndex = 25
+    tb.ZIndex = 26
     tb.Parent = mf
     cr(tb, 14)
     bindDrag(mf, tb)
@@ -550,12 +633,12 @@ local function openMahanakornPanel()
     tl.Size = UDim2.new(1, -44, 1, 0)
     tl.Position = UDim2.new(0, 12, 0, 0)
     tl.BackgroundTransparency = 1
-    tl.Text = "128K!t • มหานครเรซซิ่ง (เร่งรอบ 50x)"
+    tl.Text = "128K!t • มหานครเรซซิ่ง"
     tl.TextColor3 = C.white
     tl.Font = Enum.Font.GothamBold
-    tl.TextSize = 10.5
+    tl.TextSize = 11
     tl.TextXAlignment = Enum.TextXAlignment.Left
-    tl.ZIndex = 26
+    tl.ZIndex = 27
     tl.Parent = tb
 
     local xb = Instance.new("TextButton")
@@ -566,7 +649,7 @@ local function openMahanakornPanel()
     xb.TextColor3 = C.white
     xb.Font = Enum.Font.GothamBold
     xb.TextSize = 12
-    xb.ZIndex = 26
+    xb.ZIndex = 28
     xb.Parent = tb
     cr(xb, 7)
     xb.MouseButton1Click:Connect(function()
@@ -577,18 +660,19 @@ local function openMahanakornPanel()
     sf.Size = UDim2.new(1, -12, 1, -42)
     sf.Position = UDim2.new(0, 6, 0, 38)
     sf.BackgroundTransparency = 1
-    sf.ZIndex = 24
+    sf.ZIndex = 25
     sf.Parent = mf
     scroll(sf)
     local lay = Instance.new("UIListLayout")
     lay.Padding = UDim.new(0, 6)
     lay.Parent = sf
 
+    -- กล่องเร่งความเร็ว/แรงขับ
     local revBox = Instance.new("Frame")
     revBox.Size = UDim2.new(1, -6, 0, 72)
     revBox.BackgroundColor3 = Color3.fromRGB(22, 8, 12)
-    revBox.BackgroundTransparency = 0.2
-    revBox.ZIndex = 24
+    revBox.BackgroundTransparency = 0.15
+    revBox.ZIndex = 25
     revBox.Parent = sf
     cr(revBox, 10)
     sk(revBox, C.redBright, 1, 0.25)
@@ -597,18 +681,18 @@ local function openMahanakornPanel()
     togRev.Size = UDim2.new(1, -12, 0, 26)
     togRev.Position = UDim2.new(0, 6, 0, 6)
     togRev.BackgroundColor3 = revBoostEnabled and C.green or C.redBright
-    togRev.Text = revBoostEnabled and "เร่งรอบเครื่อง (ไม่เพิ่มความเร็ว): ON" or "เร่งรอบเครื่อง (ไม่เพิ่มความเร็ว): OFF"
+    togRev.Text = revBoostEnabled and "เร่งเครื่องรถ: ON" or "เร่งเครื่องรถ: OFF"
     togRev.TextColor3 = C.white
     togRev.Font = Enum.Font.GothamBold
-    togRev.TextSize = 9.5
-    togRev.ZIndex = 25
+    togRev.TextSize = 10
+    togRev.ZIndex = 26
     togRev.Parent = revBox
     cr(togRev, 7)
 
     togRev.MouseButton1Click:Connect(function()
         revBoostEnabled = not revBoostEnabled
         togRev.BackgroundColor3 = revBoostEnabled and C.green or C.redBright
-        togRev.Text = revBoostEnabled and "เร่งรอบเครื่อง (ไม่เพิ่มความเร็ว): ON" or "เร่งรอบเครื่อง (ไม่เพิ่มความเร็ว): OFF"
+        togRev.Text = revBoostEnabled and "เร่งเครื่องรถ: ON" or "เร่งเครื่องรถ: OFF"
     end)
 
     local subB = Instance.new("TextButton")
@@ -619,7 +703,7 @@ local function openMahanakornPanel()
     subB.TextColor3 = C.white
     subB.Font = Enum.Font.GothamBold
     subB.TextSize = 14
-    subB.ZIndex = 25
+    subB.ZIndex = 26
     subB.Parent = revBox
     cr(subB, 6)
 
@@ -627,11 +711,11 @@ local function openMahanakornPanel()
     revDisp.Size = UDim2.new(1, -84, 0, 26)
     revDisp.Position = UDim2.new(0, 42, 0, 39)
     revDisp.BackgroundColor3 = Color3.fromRGB(12, 4, 6)
-    revDisp.Text = string.format("รอบเครื่อง %.1fx (สูงสุด 50.0x)", revBoostMult)
+    revDisp.Text = string.format("แรงเร่ง %.1fx (สูงสุด 50.0x)", revBoostMult)
     revDisp.TextColor3 = C.gold
     revDisp.Font = Enum.Font.GothamBold
     revDisp.TextSize = 9.5
-    revDisp.ZIndex = 25
+    revDisp.ZIndex = 26
     revDisp.Parent = revBox
     cr(revDisp, 6)
 
@@ -643,13 +727,13 @@ local function openMahanakornPanel()
     addB.TextColor3 = C.white
     addB.Font = Enum.Font.GothamBold
     addB.TextSize = 14
-    addB.ZIndex = 25
+    addB.ZIndex = 26
     addB.Parent = revBox
     cr(addB, 6)
 
     local function syncRev(nv)
         revBoostMult = math.clamp(math.floor(nv * 10 + 0.5) / 10, 1.0, 50.0)
-        revDisp.Text = string.format("รอบเครื่อง %.1fx (สูงสุด 50.0x)", revBoostMult)
+        revDisp.Text = string.format("แรงเร่ง %.1fx (สูงสุด 50.0x)", revBoostMult)
     end
     subB.MouseButton1Click:Connect(function()
         local step = (revBoostMult > 10) and 2.5 or 1.0
@@ -660,58 +744,58 @@ local function openMahanakornPanel()
         syncRev(revBoostMult + step)
     end)
 
-    local gearBtn = Instance.new("TextButton")
-    gearBtn.Size = UDim2.new(1, -6, 0, 34)
-    gearBtn.BackgroundColor3 = autoGearEnabled and C.green or Color3.fromRGB(28, 8, 12)
-    gearBtn.Text = autoGearEnabled and "สับเกียร์ออโต้: ON (ซ้าย=ลด | ขวา=เพิ่ม)" or "สับเกียร์ออโต้: OFF (ซ้าย=ลด | ขวา=เพิ่ม)"
-    gearBtn.TextColor3 = C.white
-    gearBtn.Font = Enum.Font.GothamBold
-    gearBtn.TextSize = 9.5
-    gearBtn.ZIndex = 25
-    gearBtn.Parent = sf
-    cr(gearBtn, 8)
-    sk(gearBtn, C.redBright, 1, 0.25)
+    local function mkMahaBtn(txt, getState, toggleFn)
+        local b = Instance.new("TextButton")
+        b.Size = UDim2.new(1, -6, 0, 32)
+        b.BackgroundColor3 = getState() and C.green or Color3.fromRGB(32, 9, 14)
+        b.Text = txt .. ": " .. (getState() and "ON" or "OFF")
+        b.TextColor3 = C.white
+        b.Font = Enum.Font.GothamBold
+        b.TextSize = 10
+        b.ZIndex = 26
+        b.Parent = sf
+        cr(b, 8)
+        sk(b, C.redBright, 1, 0.25)
+        b.MouseButton1Click:Connect(function()
+            local ns = toggleFn()
+            b.BackgroundColor3 = ns and C.green or Color3.fromRGB(32, 9, 14)
+            b.Text = txt .. ": " .. (ns and "ON" or "OFF")
+        end)
+    end
 
-    gearBtn.MouseButton1Click:Connect(function()
-        autoGearEnabled = not autoGearEnabled
-        gearBtn.BackgroundColor3 = autoGearEnabled and C.green or Color3.fromRGB(28, 8, 12)
-        gearBtn.Text = autoGearEnabled and "สับเกียร์ออโต้: ON (ซ้าย=ลด | ขวา=เพิ่ม)" or "สับเกียร์ออโต้: OFF (ซ้าย=ลด | ขวา=เพิ่ม)"
+    mkMahaBtn("รถถอยหลังแรง", function() return reverseBoostEnabled end, function()
+        reverseBoostEnabled = not reverseBoostEnabled
+        return reverseBoostEnabled
     end)
 
-    local infoCard = Instance.new("Frame")
-    infoCard.Size = UDim2.new(1, -6, 0, 48)
-    infoCard.BackgroundColor3 = Color3.fromRGB(16, 5, 8)
-    infoCard.BackgroundTransparency = 0.25
-    infoCard.ZIndex = 24
-    infoCard.Parent = sf
-    cr(infoCard, 8)
-    sk(infoCard, C.orange, 1, 0.4)
+    mkMahaBtn("รถลอยเหนือพื้น", function() return carFloatEnabled end, function()
+        carFloatEnabled = not carFloatEnabled
+        if not carFloatEnabled then
+            local m, _, rp = getActiveVehicle()
+            clearAntiFlipGyro(m, rp)
+        end
+        return carFloatEnabled
+    end)
 
-    local infoLbl = Instance.new("TextLabel")
-    infoLbl.Size = UDim2.new(1, -12, 1, 0)
-    infoLbl.Position = UDim2.new(0, 6, 0, 0)
-    infoLbl.BackgroundTransparency = 1
-    infoLbl.Text = "• เร่งรอบสูงสุด 50x ไม่เพิ่มความเร็วปลาย\n• กดปุ่ม [มหานคร UI] เพื่อซ่อน/เปิดหน้าต่างได้ตลอด"
-    infoLbl.TextColor3 = C.white
-    infoLbl.Font = Enum.Font.Gotham
-    infoLbl.TextSize = 9
-    infoLbl.TextXAlignment = Enum.TextXAlignment.Left
-    infoLbl.ZIndex = 25
-    infoLbl.Parent = infoCard
+    mkMahaBtn("กันชน & กันรถล้ม", function() return bumperGuardEnabled end, function()
+        bumperGuardEnabled = not bumperGuardEnabled
+        return bumperGuardEnabled
+    end)
+
+    mkMahaBtn("ล็อกไม่ให้รถคว่ำ", function() return antiFlipEnabled end, function()
+        antiFlipEnabled = not antiFlipEnabled
+        return antiFlipEnabled
+    end)
 end
 
 RunService.Heartbeat:Connect(function(dt)
-    if not (revBoostEnabled or autoGearEnabled) then return end
-    safeCall(function()
-        local char = LP.Character
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        local seat = hum and hum.SeatPart
-        if seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart then
-            local rp = seat.AssemblyRootPart
-            local model = seat:FindFirstAncestorOfClass("Model")
-            applyRevBoostOnly(model, seat, rp, dt)
-        end
-    end)
+    local model, seat, rp = getActiveVehicle()
+    if model and seat and rp then
+        safeCall(function()
+            applyAntiFlipAndBumper(model, seat, rp, dt)
+            applyThrottleAndRev(model, seat, rp, dt)
+        end)
+    end
 end)
 
 RunService.RenderStepped:Connect(function()
@@ -785,7 +869,7 @@ local function buildMainHub(selectedMap, launchFn)
 
     local Main = Instance.new("Frame")
     Main.Size = UDim2.fromOffset(BW, BH)
-    Main.Position = UDim2.fromOffset(85, 85)
+    Main.Position = UDim2.fromOffset(75, 85)
     Main.BackgroundColor3 = C.bg
     Main.ClipsDescendants = true
     Main.Active = true
