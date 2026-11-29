@@ -14,7 +14,7 @@ local LP = Players.LocalPlayer or Players.PlayerAdded:Wait()
 local PG = LP:WaitForChild("PlayerGui")
 
 local HUB = "128K!t Hub"
-local VER = "v7"
+local VER = "v8"
 local OWNER = "icecold_xyz1"
 local ASSET_ID = "119855890789304"
 local ICON_ID = "rbxassetid://" .. ASSET_ID
@@ -55,7 +55,7 @@ local function tw(o, p, t, s, d)
     safeCall(function()
         TweenService:Create(
             o,
-            TweenInfo.new(t or 0.22, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out),
+            TweenInfo.new(t or 0.18, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out),
             p
         ):Play()
     end)
@@ -133,61 +133,72 @@ local function bindReliableAssetImage(imgObj, primaryId, preferAvatar, pxSize)
     imgObj.Image = preferAvatar and playerThumb or (primaryId or playerThumb)
 
     task.spawn(function()
-        task.wait(1.2)
+        task.wait(1.0)
         if not imgObj or not imgObj.Parent then return end
         if not imgObj.IsLoaded or imgObj.Image == "" then
             imgObj.Image = getPlayerAvatarUrl(pxSize or 150)
         end
-        for _ = 1, 4 do
-            if not imgObj or not imgObj.Parent then return end
-            if imgObj.IsLoaded then break end
-            imgObj.Image = getPlayerAvatarUrl(pxSize or 150)
-            task.wait(0.6)
-        end
     end)
 end
 
-local function bindDrag(fr, hd, onTap)
-    hd = hd or fr
-    hd.Active = true
+-- ระบบลากแบบล็อกตัวแปรเฉพาะอันที่กำลังลาก ลื่นและไม่แย่งกันบนจอสัมผัส
+local currentDraggingObj = nil
+local function bindDrag(targetFrame, handleObj, onTap)
+    handleObj = handleObj or targetFrame
+    handleObj.Active = true
     local dragging = false
     local moved = false
-    local startInput = Vector3.zero
-    local startPos = fr.Position
+    local dragInputObj = nil
+    local startPos = Vector2.zero
+    local frameStart = Vector2.zero
 
-    hd.InputBegan:Connect(function(i)
-        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+    handleObj.InputBegan:Connect(function(input)
+        if currentDraggingObj and currentDraggingObj ~= targetFrame then return end
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
             dragging = true
             moved = false
-            startInput = i.Position
-            startPos = fr.Position
+            dragInputObj = input
+            currentDraggingObj = targetFrame
+            startPos = Vector2.new(input.Position.X, input.Position.Y)
+            frameStart = Vector2.new(targetFrame.AbsolutePosition.X, targetFrame.AbsolutePosition.Y)
+            if targetFrame:IsA("GuiObject") then
+                targetFrame.ZIndex = math.max(targetFrame.ZIndex, 35)
+            end
         end
     end)
 
-    UserInputService.InputChanged:Connect(function(i)
-        if not dragging or not fr.Parent then return end
-        if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then
-            local delta = i.Position - startInput
-            if delta.Magnitude > 6 then
+    UserInputService.InputChanged:Connect(function(input)
+        if not dragging or input ~= dragInputObj or not targetFrame.Parent then return end
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            local cur = Vector2.new(input.Position.X, input.Position.Y)
+            local delta = cur - startPos
+            if delta.Magnitude > 5 then
                 moved = true
             end
             if moved then
-                fr.Position = UDim2.new(
-                    startPos.X.Scale,
-                    startPos.X.Offset + delta.X,
-                    startPos.Y.Scale,
-                    startPos.Y.Offset + delta.Y
-                )
+                local scaleVal = 1
+                local uiScale = targetFrame:FindFirstChildOfClass("UIScale")
+                if uiScale and uiScale.Scale > 0 then
+                    scaleVal = uiScale.Scale
+                end
+                local nextX = frameStart.X + (delta.X / scaleVal)
+                local nextY = frameStart.Y + (delta.Y / scaleVal)
+                targetFrame.Position = UDim2.fromOffset(nextX, nextY)
             end
         end
     end)
 
-    hd.InputEnded:Connect(function(i)
-        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-            if dragging and not moved and onTap then
+    UserInputService.InputEnded:Connect(function(input)
+        if dragging and input == dragInputObj then
+            local wasTap = not moved
+            dragging = false
+            dragInputObj = nil
+            if currentDraggingObj == targetFrame then
+                currentDraggingObj = nil
+            end
+            if wasTap and onTap then
                 onTap()
             end
-            dragging = false
         end
     end)
 end
@@ -198,7 +209,7 @@ for _, n in ipairs({"128KitHub", "128KitLoader", "128KitKeyUI", "128KitReady", "
 end
 
 -- ============================================================
--- STATE (เร่งรอบสูงสุด 50x ไม่เพิ่มความเร็วรถ + ออโต้เกียร์)
+-- STATE (ไม่เริ่มลูปฟิสิกส์จนกว่าจะกดเปิดฟีเจอร์)
 -- ============================================================
 local aimEnabled = false
 local aimFov = 110
@@ -264,7 +275,7 @@ local function applyRevBoostOnly(model, seat, rp, dt)
     local spinAxis = rp.CFrame.RightVector
     local targetSpinSpeed = (th > 0 and -1 or 1) * math.clamp(rpmFactor * 1.4, 2, 70)
     local nextAngVel = rp.AssemblyAngularVelocity:Lerp(spinAxis * targetSpinSpeed, math.clamp(dt * 8, 0.08, 0.45))
-    rp.AssemblyAngularVelocity = Vector3.new(nextAngVel.X, rp.AssemblyAngularVelocity.Y, nextAngVel.Z)
+    rp.AssemblyAngularVelocity = Vector3.new(nextAngVel.X, rp.AssemblyAngularVelocity.Y, rp.AssemblyAngularVelocity.Z)
 
     if model then
         for _, d in ipairs(model:GetDescendants()) do
@@ -307,7 +318,7 @@ local function openAimbotPanel()
 
     local mf = Instance.new("Frame")
     mf.Size = UDim2.new(0, 240, 0, 205)
-    mf.Position = UDim2.new(0.5, 35, 0.5, -102)
+    mf.Position = UDim2.fromOffset(260, 120)
     mf.BackgroundColor3 = C.bg
     mf.Parent = sg
     cr(mf, 12)
@@ -441,7 +452,7 @@ local function openAimbotPanel()
 end
 
 -- ============================================================
--- SUB-PANEL 2: มหานครเรซซิ่ง
+-- SUB-PANEL 2: มหานครเรซซิ่ง (ลากลื่น + เปิดปิดได้ในตัว + ดำล่าง->แดงบน + ไฟลอยขึ้น)
 -- ============================================================
 local function openMahanakornPanel()
     local oldPanel = PG:FindFirstChild("Hub128KtMahaUI")
@@ -457,13 +468,13 @@ local function openMahanakornPanel()
 
     local fab = Instance.new("TextButton")
     fab.Name = "Hub128KtMahaFab"
-    fab.Size = UDim2.new(0, 96, 0, 30)
-    fab.Position = UDim2.new(0.5, 165, 0.5, -135)
+    fab.Size = UDim2.fromOffset(102, 32)
+    fab.Position = UDim2.fromOffset(220, 65)
     fab.BackgroundColor3 = C.red
     fab.Text = "มหานคร UI"
     fab.TextColor3 = C.white
     fab.Font = Enum.Font.GothamBlack
-    fab.TextSize = 10
+    fab.TextSize = 10.5
     fab.ZIndex = 65
     fab.Parent = sg
     cr(fab, 999)
@@ -471,8 +482,8 @@ local function openMahanakornPanel()
     gd(fab, C.redBright, C.redDark, 90)
 
     local mf = Instance.new("Frame")
-    mf.Size = UDim2.new(0, 268, 0, 244)
-    mf.Position = UDim2.new(0.5, 25, 0.5, -100)
+    mf.Size = UDim2.fromOffset(268, 244)
+    mf.Position = UDim2.fromOffset(220, 105)
     mf.BackgroundColor3 = C.white
     mf.ClipsDescendants = true
     mf.ZIndex = 20
@@ -502,7 +513,7 @@ local function openMahanakornPanel()
                     local ember = Instance.new("Frame")
                     local sz = math.random(4, 9)
                     local sx = math.random(10, 250)
-                    ember.Size = UDim2.new(0, sz, 0, sz)
+                    ember.Size = UDim2.fromOffset(sz, sz)
                     ember.Position = UDim2.new(0, sx, 1, 2)
                     ember.BackgroundColor3 = (math.random() > 0.4) and C.orange or C.redBright
                     ember.BackgroundTransparency = math.random(5, 30) / 100
@@ -516,14 +527,14 @@ local function openMahanakornPanel()
                     tw(ember, {
                         Position = UDim2.new(0, driftX, 0, -14),
                         BackgroundTransparency = 1,
-                        Size = UDim2.new(0, 2, 0, 2)
+                        Size = UDim2.fromOffset(2, 2)
                     }, dur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
                     task.delay(dur + 0.05, function()
                         if ember and ember.Parent then ember:Destroy() end
                     end)
                 end)
             end
-            task.wait(0.09)
+            task.wait(0.12)
         end
     end)
 
@@ -548,7 +559,7 @@ local function openMahanakornPanel()
     tl.Parent = tb
 
     local xb = Instance.new("TextButton")
-    xb.Size = UDim2.new(0, 22, 0, 22)
+    xb.Size = UDim2.fromOffset(22, 22)
     xb.Position = UDim2.new(1, -28, 0, 6)
     xb.BackgroundColor3 = C.redBright
     xb.Text = "×"
@@ -601,7 +612,7 @@ local function openMahanakornPanel()
     end)
 
     local subB = Instance.new("TextButton")
-    subB.Size = UDim2.new(0, 34, 0, 26)
+    subB.Size = UDim2.fromOffset(34, 26)
     subB.Position = UDim2.new(0, 6, 0, 39)
     subB.BackgroundColor3 = Color3.fromRGB(55, 10, 16)
     subB.Text = "-"
@@ -625,7 +636,7 @@ local function openMahanakornPanel()
     cr(revDisp, 6)
 
     local addB = Instance.new("TextButton")
-    addB.Size = UDim2.new(0, 34, 0, 26)
+    addB.Size = UDim2.fromOffset(34, 26)
     addB.Position = UDim2.new(1, -40, 0, 39)
     addB.BackgroundColor3 = Color3.fromRGB(55, 10, 16)
     addB.Text = "+"
@@ -680,7 +691,7 @@ local function openMahanakornPanel()
     infoLbl.Size = UDim2.new(1, -12, 1, 0)
     infoLbl.Position = UDim2.new(0, 6, 0, 0)
     infoLbl.BackgroundTransparency = 1
-    infoLbl.Text = "• โหมดนี้เร่งรอบอย่างเดียว ไม่เพิ่มความเร็วปลาย\n• กดปุ่ม [มหานคร UI] เพื่อซ่อน/เปิดหน้าต่างได้ตลอด"
+    infoLbl.Text = "• เร่งรอบสูงสุด 50x ไม่เพิ่มความเร็วปลาย\n• กดปุ่ม [มหานคร UI] เพื่อซ่อน/เปิดหน้าต่างได้ตลอด"
     infoLbl.TextColor3 = C.white
     infoLbl.Font = Enum.Font.Gotham
     infoLbl.TextSize = 9
@@ -756,8 +767,8 @@ local function buildMainHub(selectedMap, launchFn)
     SG.Parent = PG
 
     local ToggleImgBtn = Instance.new("ImageButton")
-    ToggleImgBtn.Size = UDim2.new(0, 46, 0, 46)
-    ToggleImgBtn.Position = UDim2.new(0, 18, 0.5, -23)
+    ToggleImgBtn.Size = UDim2.fromOffset(48, 48)
+    ToggleImgBtn.Position = UDim2.fromOffset(18, 220)
     ToggleImgBtn.BackgroundColor3 = C.pDark
     ToggleImgBtn.ImageColor3 = C.white
     ToggleImgBtn.ImageTransparency = 0
@@ -773,8 +784,8 @@ local function buildMainHub(selectedMap, launchFn)
     local HH, TH = 42, 30
 
     local Main = Instance.new("Frame")
-    Main.Size = UDim2.new(0, BW, 0, BH)
-    Main.Position = UDim2.new(0.5, -BW/2, 0.5, -BH/2)
+    Main.Size = UDim2.fromOffset(BW, BH)
+    Main.Position = UDim2.fromOffset(85, 85)
     Main.BackgroundColor3 = C.bg
     Main.ClipsDescendants = true
     Main.Active = true
@@ -840,7 +851,7 @@ local function buildMainHub(selectedMap, launchFn)
     CredL.Parent = Hdr
 
     local MinBtn = Instance.new("TextButton")
-    MinBtn.Size = UDim2.new(0, 24, 0, 24)
+    MinBtn.Size = UDim2.fromOffset(24, 24)
     MinBtn.Position = UDim2.new(1, -32, 0.5, -12)
     MinBtn.BackgroundColor3 = C.pMid
     MinBtn.Text = "−"
@@ -913,7 +924,7 @@ local function buildMainHub(selectedMap, launchFn)
     sk(PCard, C.pAccent, 1.2, 0.4)
 
     local AvFrame = Instance.new("Frame")
-    AvFrame.Size = UDim2.new(0, 58, 0, 58)
+    AvFrame.Size = UDim2.fromOffset(58, 58)
     AvFrame.Position = UDim2.new(0, 12, 0.5, -29)
     AvFrame.BackgroundColor3 = C.white
     AvFrame.ZIndex = 17
@@ -960,7 +971,7 @@ local function buildMainHub(selectedMap, launchFn)
     UserL.Parent = PCard
 
     local Badge = Instance.new("Frame")
-    Badge.Size = UDim2.new(0, 72, 0, 24)
+    Badge.Size = UDim2.fromOffset(72, 24)
     Badge.Position = UDim2.new(1, -82, 0.5, -12)
     Badge.ZIndex = 17
     Badge.Parent = PCard
@@ -1036,8 +1047,8 @@ local function buildMainHub(selectedMap, launchFn)
         tState[k] = s
         local u = tUI[k]
         if not u then return end
-        tw(u.bg, {BackgroundColor3 = s and C.green or C.red}, 0.2)
-        tw(u.dot, {Position = s and UDim2.new(1,-18,0.5,-8) or UDim2.new(0,2,0.5,-8)}, 0.22, Enum.EasingStyle.Back)
+        tw(u.bg, {BackgroundColor3 = s and C.green or C.red}, 0.16)
+        tw(u.dot, {Position = s and UDim2.new(1,-18,0.5,-8) or UDim2.new(0,2,0.5,-8)}, 0.16, Enum.EasingStyle.Quad)
         safeCall(applyMainToggle, k, s)
     end
 
@@ -1076,7 +1087,7 @@ local function buildMainHub(selectedMap, launchFn)
         dl.Parent = card
 
         local bg = Instance.new("Frame")
-        bg.Size = UDim2.new(0, 40, 0, 20)
+        bg.Size = UDim2.fromOffset(40, 20)
         bg.Position = UDim2.new(1, -48, 0.5, -10)
         bg.BackgroundColor3 = C.red
         bg.ZIndex = 17
@@ -1084,7 +1095,7 @@ local function buildMainHub(selectedMap, launchFn)
         cr(bg, 5)
 
         local dot = Instance.new("Frame")
-        dot.Size = UDim2.new(0, 16, 0, 16)
+        dot.Size = UDim2.fromOffset(16, 16)
         dot.Position = UDim2.new(0, 2, 0.5, -8)
         dot.BackgroundColor3 = C.white
         dot.ZIndex = 18
@@ -1174,8 +1185,8 @@ local function buildMainHub(selectedMap, launchFn)
         cr(b, 5)
         szB[k] = b
         b.MouseButton1Click:Connect(function()
-            tw(UIScale, {Scale = v}, 0.2)
-            for kk, bb in pairs(szB) do tw(bb, {BackgroundColor3 = (kk == k) and C.pMid or C.pDark}, 0.18) end
+            tw(UIScale, {Scale = v}, 0.18)
+            for kk, bb in pairs(szB) do tw(bb, {BackgroundColor3 = (kk == k) and C.pMid or C.pDark}, 0.16) end
         end)
     end
 
@@ -1195,8 +1206,8 @@ local function buildMainHub(selectedMap, launchFn)
         cr(b, 5)
         opB[k] = b
         b.MouseButton1Click:Connect(function()
-            tw(Main, {BackgroundTransparency = v}, 0.2)
-            for kk, bb in pairs(opB) do tw(bb, {BackgroundColor3 = (kk == k) and C.pMid or C.pDark}, 0.18) end
+            tw(Main, {BackgroundTransparency = v}, 0.18)
+            for kk, bb in pairs(opB) do tw(bb, {BackgroundColor3 = (kk == k) and C.pMid or C.pDark}, 0.16) end
         end)
     end
 
@@ -1248,7 +1259,7 @@ local function buildMainHub(selectedMap, launchFn)
                 tw(tabBtns[tk], {
                     BackgroundColor3 = (tk == k) and C.pMid or C.pDark,
                     TextColor3 = (tk == k) and C.white or C.dim,
-                }, 0.18)
+                }, 0.16)
             end
         end
     end
@@ -1264,11 +1275,11 @@ local function buildMainHub(selectedMap, launchFn)
             MinBtn.Text = "+"
             Content.Visible = false
             TabBar.Visible = false
-            tw(Main, {Size = UDim2.new(0, BW, 0, HH)}, 0.22)
+            tw(Main, {Size = UDim2.fromOffset(BW, HH)}, 0.18)
         else
             MinBtn.Text = "−"
-            tw(Main, {Size = UDim2.new(0, BW, 0, BH)}, 0.25)
-            task.delay(0.08, function()
+            tw(Main, {Size = UDim2.fromOffset(BW, BH)}, 0.2)
+            task.delay(0.06, function()
                 if not minimized then
                     TabBar.Visible = true
                     Content.Visible = true
@@ -1291,15 +1302,15 @@ local function showMapLoader(mapName, launchFn)
     lg.Parent = PG
 
     local box = Instance.new("Frame")
-    box.Size = UDim2.new(0, 248, 0, 184)
-    box.Position = UDim2.new(0.5, -124, 0.5, -92)
+    box.Size = UDim2.fromOffset(248, 184)
+    box.Position = UDim2.fromOffset(230, 100)
     box.BackgroundColor3 = C.card
     box.Parent = lg
     cr(box, 14)
     sk(box, C.pAccent, 1.5, 0.2)
 
     local ring = Instance.new("Frame")
-    ring.Size = UDim2.new(0, 56, 0, 56)
+    ring.Size = UDim2.fromOffset(56, 56)
     ring.Position = UDim2.new(0.5, -28, 0, 12)
     ring.BackgroundColor3 = C.white
     ring.Parent = box
@@ -1364,8 +1375,8 @@ local function showMapLoader(mapName, launchFn)
 
     task.spawn(function()
         for i = 1, 4 do
-            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.42)
-            task.wait(0.45)
+            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.35)
+            task.wait(0.35)
         end
         if lg and lg.Parent then lg:Destroy() end
         buildMainHub(mapName, launchFn)
@@ -1383,8 +1394,8 @@ local function showScriptSelector()
     sg.Parent = PG
 
     local panel = Instance.new("Frame")
-    panel.Size = UDim2.new(0, 260, 0, 168)
-    panel.Position = UDim2.new(0.5, -130, 0.5, -84)
+    panel.Size = UDim2.fromOffset(260, 168)
+    panel.Position = UDim2.fromOffset(220, 110)
     panel.BackgroundColor3 = C.card
     panel.Parent = sg
     cr(panel, 14)
@@ -1443,15 +1454,15 @@ local function showInitialLoader()
     lg.Parent = PG
 
     local box = Instance.new("Frame")
-    box.Size = UDim2.new(0, 210, 0, 146)
-    box.Position = UDim2.new(0.5, -105, 0.5, -73)
+    box.Size = UDim2.fromOffset(210, 146)
+    box.Position = UDim2.fromOffset(240, 120)
     box.BackgroundColor3 = C.card
     box.Parent = lg
     cr(box, 14)
     sk(box, C.pAccent, 1.5, 0.2)
 
     local circleImg = Instance.new("ImageLabel")
-    circleImg.Size = UDim2.new(0, 62, 0, 62)
+    circleImg.Size = UDim2.fromOffset(62, 62)
     circleImg.Position = UDim2.new(0.5, -31, 0, 12)
     circleImg.BackgroundColor3 = C.pDark
     circleImg.ImageColor3 = C.white
@@ -1486,8 +1497,8 @@ local function showInitialLoader()
 
     task.spawn(function()
         for i = 1, 4 do
-            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.45)
-            task.wait(0.5)
+            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.35)
+            task.wait(0.35)
         end
         if lg and lg.Parent then lg:Destroy() end
         showScriptSelector()
