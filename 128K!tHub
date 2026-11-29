@@ -1,1592 +1,1574 @@
-if not game:IsLoaded() then game.Loaded:Wait() end
+-- Obfuscated with QuasarTools (Lua / Luau)
+_0x66v52_0x66v52 game:IsLoaded_0x66v52then game.Loaded:Wait_0x66v52_0x66v52
 
-local Players = game:GetService("Players")
-local TweenService = game:GetService("TweenService")
-local UserInputService = game:GetService("UserInputService")
-local RunService = game:GetService("RunService")
-local Lighting = game:GetService("Lighting")
-local TeleportService = game:GetService("TeleportService")
-local HttpService = game:GetService("HttpService")
-local VirtualUser = game:GetService("VirtualUser")
+local _0xb4v93_0x66v52game:GetService("\080\108\097\121\101\114\115")
+local _0xb5v60_0x66v52game:GetService("\084\119\101\101\110\083\101\114\118\105\099\101")
+local _0xb6v43_0x66v52game:GetService("\085\115\101\114\073\110\112\117\116\083\101\114\118\105\099\101")
+local _0xb7v68_0x66v52game:GetService("\082\117\110\083\101\114\118\105\099\101")
+local _0xb8v80_0x66v52game:GetService("\076\105\103\104\116\105\110\103")
+local _0xb9v44_0x66v52game:GetService("\084\101\108\101\112\111\114\116\083\101\114\118\105\099\101")
+local _0xbav33_0x66v52game:GetService("\072\116\116\112\083\101\114\118\105\099\101")
+local _0xbbv98_0x66v52game:GetService("\086\105\114\116\117\097\108\085\115\101\114")
 
-local LP = Players.LocalPlayer or Players.PlayerAdded:Wait()
-local PG = LP:WaitForChild("PlayerGui")
+local _0xbcv99_0x66v52Players.LocalPlayer_0x66v52 _0xb4v93.PlayerAdded:Wait()
+local _0xbdv26_0x66v52_0x66v52WaitForChild("\080\108\097\121\101\114\071\117\105")
 
-local HUB = "128K!t Hub"
-local VER = "v9"
-local OWNER = "icecold_xyz1"
-local ASSET_ID = "119855890789304"
-local ICON_ID = "rbxassetid://" .. ASSET_ID
-local isOwner = (string.lower(LP.Name) == string.lower(OWNER)) or (string.lower(LP.DisplayName) == string.lower(OWNER))
+local _0xbev49_0x66v52"\049\050\056\075\033\116\032\072\117\098"
+local _0xbfv58_0x66v52"\118\057"
+local _0xc0v39_0x66v52"\105\099\101\099\111\108\100\095\120\121\122\049"
+local _0xc1v27_0x66v52"\049\049\057\056\053\053\056\057\048\055\056\057\051\048\052"
+local _0xc2v37_0x66v52"\114\098\120\097\115\115\101\116\105\100\058\047\047" .. _0xc1v27
+local _0xc3v27 = (string.lower_0x66v52.Name) == string.lower(OWNER_0x66v52or (string.lower_0x66v52.DisplayName) == string.lower(_0xc0v39))
 
-local C = {
-    bg       = Color3.fromRGB(12, 8, 22),
-    bgDark   = Color3.fromRGB(8, 4, 16),
-    card     = Color3.fromRGB(26, 14, 46),
-    cardHi   = Color3.fromRGB(36, 20, 64),
-    pDark    = Color3.fromRGB(46, 20, 82),
-    pMid     = Color3.fromRGB(96, 48, 156),
-    pLight   = Color3.fromRGB(156, 100, 228),
-    pAccent  = Color3.fromRGB(190, 120, 255),
-    white    = Color3.fromRGB(255, 255, 255),
-    dim      = Color3.fromRGB(185, 175, 205),
-    green    = Color3.fromRGB(50, 220, 120),
-    red      = Color3.fromRGB(235, 45, 55),
-    redDark  = Color3.fromRGB(28, 6, 10),
-    redMid   = Color3.fromRGB(115, 12, 22),
-    redBright= Color3.fromRGB(255, 65, 55),
-    orange   = Color3.fromRGB(255, 145, 40),
-    gold     = Color3.fromRGB(255, 210, 80),
+local _0xc4v77 = {
+ _0xecv71_0x66v52Color3.fromRGB_0x66v52_0x66v52, 22_0x66v52_0x16cv47_0x66v52Color3.fromRGB(_0x66v52_0x66v5216_0x66v52_0x14bv34_0x66v52Color3.fromRGB_0x66v52, (0x7 + 0x7), 46_0x66v52_0x16dv87_0x66v52Color3.fromRGB_0x66v52, (0xa + 0xa), 64_0x66v52_0x16ev40_0x66v52Color3.fromRGB_0x66v52, (0xa + 0xa), 82_0x66v52_0x16fv95_0x66v52Color3.fromRGB_0x66v52, (0x18 + 0x18), _0x66v52_0x66v52_0x170v58_0x66v52Color3.fromRGB(_0x66v52, _0x66v52, _0x66v52_0x66v52_0x171v97_0x66v52Color3.fromRGB(_0x66v52, _0x66v52, _0x66v52_0x66v52_0x172v31_0x66v52Color3.fromRGB(_0x66v52, _0x66v52, _0x66v52_0x66v52_0x173v50_0x66v52Color3.fromRGB(_0x66v52, _0x66v52, _0x66v52_0x66v52_0x174v97_0x66v52Color3.fromRGB_0x66v52, _0x66v52, _0x66v52_0x66v52_0x175v26_0x66v52Color3.fromRGB(_0x66v52, (0x16 + 0x17), 55_0x66v52_0x176v39_0x66v52Color3.fromRGB_0x66v52_0x66v52, 10_0x66v52_0x177v89_0x66v52Color3.fromRGB(_0x66v52, (0x6 + 0x6), 22_0x66v52_0x178v69_0x66v52Color3.fromRGB(_0x66v52, (0x20 + 0x21), 55_0x66v52_0x179v80_0x66v52Color3.fromRGB(_0x66v52, _0x66v52, 40_0x66v52_0x17av20_0x66v52Color3.fromRGB(_0x66v52, _0x66v52, (0x28 + 0x28)),
 }
 
-local A1, A2, A3 = Color3.fromRGB(190,120,255), Color3.fromRGB(255,100,220), Color3.fromRGB(90,220,255)
+local _0xc5v78, _0xc6v36, _0x17bv54_0x66v52Color3.fromRGB(_0x66v52,_0x66v52,_0x66v52_0x66v52Color3.fromRGB(_0x66v52,_0x66v52,_0x66v52_0x66v52Color3.fromRGB_0x66v52,_0x66v52,_0x66v52)
 
-local function safeCall(fn, ...)
-    local ok, err = pcall(fn, ...)
-    if not ok then
-        warn("[128K!t Hub]:", tostring(err))
-    end
-    return ok, err
-end
+local function _0x64v42(_0x65v37, _0x66v52)
+    local _0xc8v57, _0x17cv74_0x66v52pcall(_0x65v37, ...)
+    _0x66v52_0x66v52_0x66v52 then
+        warn("\091\049\050\056\075\033\116\032\072\117\098\093\058", tostring(_0x66v52))
+    _0x66v52
+    return_0x66v52, _0x66v52
+_0x66v52
 
-local function tw(o, p, t, s, d)
-    if not o or not o.Parent then return end
-    safeCall(function()
-        TweenService:Create(
-            o,
-            TweenInfo.new(t or 0.16, s or Enum.EasingStyle.Quad, d or Enum.EasingDirection.Out),
-            p
+local function _0x67v13(_0x68v36, _0x69v84, _0x6av40, _0x6bv44, _0x6cv43)
+    _0x66v52_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52Parent then return _0x66v52
+    _0x64v42(function()
+        _0xb5v60:Create(
+            _0x68v36,
+            TweenInfo._0x66v52_0x66v52_0x66v520_0x66v52_0x66v52_0x66v52 Enum.EasingStyle.Quad_0x66v52_0x66v52 Enum.EasingDirection._0x66v52),
+            _0x69v84
         ):Play()
-    end)
-end
+    _0x66v52)
+_0x66v52
 
-local function cr(p, r)
-    local c = Instance.new("UICorner")
-    c.CornerRadius = UDim.new(0, r or 8)
-    c.Parent = p
-    return c
-end
+local function _0x6dv38(_0x69v84, _0x6ev23)
+    local _0x78v31_0x66v52Instance._0x66v52("\085\073\067\111\114\110\101\114")
+    _0x78v31.CornerRadius_0x66v52UDim._0x66v52(_0x66v52r_0x66v52 (0x4 + 0x4))
+    _0x78v31.Parent_0x66v52p
+    return _0x78v31
+_0x66v52
 
-local function sk(p, col, th, tr)
-    local s = Instance.new("UIStroke")
-    s.Color = col or C.pAccent
-    s.Thickness = th or 1
-    s.Transparency = tr or 0.35
-    s.Parent = p
-    return s
-end
+local function _0x6fv36(_0x69v84, _0x70v75, _0x71v10, _0x72v39)
+    local _0x6bv44_0x66v52Instance._0x66v52("\085\073\083\116\114\111\107\101")
+    _0x6bv44.Color_0x66v52_0x66v52_0x66v52_0x66v52pAccent
+    _0x6bv44.Thickness_0x66v52_0x66v52_0x66v521
+    _0x6bv44.Transparency_0x66v52_0x66v52_0x66v520_0x66v52
+    _0x6bv44.Parent_0x66v52p
+    return _0x6bv44
+_0x66v52
 
-local function gd(p, a, b, rot)
-    local g = Instance.new("UIGradient")
-    g.Color = ColorSequence.new{
-        ColorSequenceKeypoint.new(0, a),
-        ColorSequenceKeypoint.new(1, b)
+local function _0x73v17(_0x69v84, _0x74v79, _0x75v59, _0x76v91)
+    local _0xa3v21_0x66v52Instance._0x66v52("\085\073\071\114\097\100\105\101\110\116")
+    _0xa3v21.Color_0x66v52ColorSequence._0x66v52{
+        ColorSequenceKeypoint._0x66v52(_0x66v52a),
+        ColorSequenceKeypoint._0x66v52(_0x66v52b)
     }
-    g.Rotation = rot or 90
-    g.Parent = p
-    return g
-end
+    _0xa3v21.Rotation_0x66v52_0x66v52_0x66v52_0x66v52
+    _0xa3v21.Parent_0x66v52p
+    return _0xa3v21
+_0x66v52
 
-local function gd3(p, a, b, c, rot)
-    local g = Instance.new("UIGradient")
-    g.Color = ColorSequence.new{
-        ColorSequenceKeypoint.new(0, a),
-        ColorSequenceKeypoint.new(0.5, b),
-        ColorSequenceKeypoint.new(1, c)
+local function _0x77v35(_0x69v84, _0x74v79, _0x75v59, _0x78v31, _0x76v91)
+    local _0xa3v21_0x66v52Instance._0x66v52("\085\073\071\114\097\100\105\101\110\116")
+    _0xa3v21.Color_0x66v52ColorSequence._0x66v52{
+        ColorSequenceKeypoint._0x66v52(_0x66v52a),
+        ColorSequenceKeypoint._0x66v52_0x66v52_0x66v52b),
+        ColorSequenceKeypoint._0x66v52(_0x66v52c)
     }
-    g.Rotation = rot or 90
-    g.Parent = p
-    return g
-end
+    _0xa3v21.Rotation_0x66v52_0x66v52_0x66v52_0x66v52
+    _0xa3v21.Parent_0x66v52p
+    return _0xa3v21
+_0x66v52
 
-local function scroll(sf)
-    sf.Active = true
-    sf.ScrollingEnabled = true
-    sf.ScrollingDirection = Enum.ScrollingDirection.Y
-    sf.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
-    sf.ScrollBarThickness = 5
-    sf.ScrollBarImageColor3 = C.pAccent
-    sf.ScrollBarImageTransparency = 0.2
-    sf.AutomaticCanvasSize = Enum.AutomaticSize.Y
-    sf.CanvasSize = UDim2.new(0, 0, 0, 0)
-    sf.ClipsDescendants = true
-end
+local function _0x79v10(_0x7av39)
+    _0x66v52Active_0x66v52true
+    _0x66v52ScrollingEnabled_0x66v52true
+    _0x66v52ScrollingDirection_0x66v52Enum.ScrollingDirection.Y
+    _0x66v52ElasticBehavior_0x66v52Enum.ElasticBehavior.WhenScrollable
+    _0x66v52ScrollBarThickness_0x66v525
+    _0x66v52ScrollBarImageColor3_0x66v52C._0x171v97
+    _0x66v52ScrollBarImageTransparency_0x66v52_0x66v52
+    _0x66v52AutomaticCanvasSize_0x66v52Enum.AutomaticSize.Y
+    _0x66v52CanvasSize_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x66v52ClipsDescendants_0x66v52true
+_0x66v52
 
-local function getPlayerAvatarUrl(pxSize)
-    local sz = tostring(pxSize or 150)
-    local thumbUrl = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LP.UserId) .. "&w=" .. sz .. "&h=" .. sz
+local function _0x7bv18(_0x7cv30)
+    local _0xcav84_0x66v52tostring(pxSize_0x66v52 _0x66v52)
+    local _0xcbv21_0x66v52"\114\098\120\116\104\117\109\098\058\047\047\116\121\112\101\061\065\118\097\116\097\114\072\101\097\100\083\104\111\116\038\105\100\061" .. tostring_0x66v52.UserId) .. "\038\119\061" .. _0xcav84 .. "\038\104\061" .. _0xcav84
     pcall(function()
-        local tType = (Enum.ThumbnailType and Enum.ThumbnailType.HeadShot) or "HeadShot"
-        local tSize = (Enum.ThumbnailSize and Enum.ThumbnailSize.Size150x150) or "Size150x150"
-        local fetched = Players:GetUserThumbnailAsync(LP.UserId, tType, tSize)
-        if fetched and fetched ~= "" then
-            thumbUrl = fetched
-        end
-    end)
-    return thumbUrl
-end
+        local _0xccv32 = (Enum.ThumbnailType _0x66v52 Enum.ThumbnailType.HeadShot) _0x66v52"\072\101\097\100\083\104\111\116"
+        local _0xcdv66 = (Enum.ThumbnailSize _0x66v52 Enum.ThumbnailSize.Size150x150) _0x66v52"\083\105\122\101\049\053\048\120\049\053\048"
+        local _0xcev11_0x66v52Players:GetUserThumbnailAsync_0x66v52.UserId, _0xccv32, _0xcdv66)
+        _0x66v52fetched _0x66v52 _0xcev11 ~= "" then
+ _0xcbv21_0x66v52fetched
+        _0x66v52
+    _0x66v52)
+    return _0xcbv21
+_0x66v52
 
-local function bindReliableAssetImage(imgObj, primaryId, preferAvatar, pxSize)
-    if not imgObj then return end
-    local playerThumb = getPlayerAvatarUrl(pxSize or 150)
-    imgObj.Image = preferAvatar and playerThumb or (primaryId or playerThumb)
+local function _0x7dv37(_0x7ev49, _0x7fv82, _0x80v31, _0x7cv30)
+    _0x66v52_0x66v52 _0x7ev49 then return _0x66v52
+    local _0xcfv14_0x66v52getPlayerAvatarUrl(pxSize_0x66v52 _0x66v52)
+    _0x7ev49.Image_0x66v52preferAvatar _0x66v52 playerThumb_0x66v52 (primaryId_0x66v52 _0xcfv14)
 
     task.spawn(function()
-        task.wait(1.0)
-        if not imgObj or not imgObj.Parent then return end
-        if not imgObj.IsLoaded or imgObj.Image == "" then
-            imgObj.Image = getPlayerAvatarUrl(pxSize or 150)
-        end
-    end)
-end
+        task.wait_0x66v520)
+        _0x66v52_0x66v52 imgObj_0x66v52 _0x66v52 _0x7ev49.Parent then return _0x66v52
+        _0x66v52_0x66v52 _0x7ev49.IsLoaded_0x66v52 _0x7ev49.Image == "" then
+            _0x7ev49.Image_0x66v52getPlayerAvatarUrl(pxSize_0x66v52 _0x66v52)
+        _0x66v52
+    _0x66v52)
+_0x66v52
 
--- ระบบลากแบบคุมความเร็ว 1:1 ไม่พุ่งเร็วเกิน และล็อกเฉพาะตัวที่ลาก
-local activeDragToken = nil
-local function bindDrag(targetFrame, handleObj, onTap)
-    handleObj = handleObj or targetFrame
-    handleObj.Active = true
-    local dragging = false
-    local moved = false
-    local inputObj = nil
-    local lastScreenPos = Vector2.zero
 
-    handleObj.InputBegan:Connect(function(input)
-        if activeDragToken ~= nil then return end
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            dragging = true
-            moved = false
-            inputObj = input
-            activeDragToken = handleObj
-            lastScreenPos = Vector2.new(input.Position.X, input.Position.Y)
-        end
-    end)
+local _0xd0v48_0x66v52_0x66v52
+local function _0x81v78(_0x82v72, _0x83v22, _0x84v32)
+ _0x83v22_0x66v52handleObj_0x66v52 _0x82v72
+    _0x83v22.Active_0x66v52true
+    local _0xd1v14_0x66v52false
+    local _0xd2v14_0x66v52false
+    local _0xd3v89_0x66v52_0x66v52
+    local _0xd4v70_0x66v52Vector2.zero
 
-    UserInputService.InputChanged:Connect(function(input)
-        if not dragging or input ~= inputObj or activeDragToken ~= handleObj or not targetFrame.Parent then return end
-        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-            local curPos = Vector2.new(input.Position.X, input.Position.Y)
-            local step = curPos - lastScreenPos
-            if step.Magnitude > 4 then
-                moved = true
-            end
-            if moved then
-                local scaleFactor = 1
-                local uiScale = targetFrame:FindFirstChildOfClass("UIScale")
-                if uiScale and uiScale.Scale > 0 then
-                    scaleFactor = uiScale.Scale
-                end
-                local dx = step.X / scaleFactor
-                local dy = step.Y / scaleFactor
-                targetFrame.Position = UDim2.new(
-                    targetFrame.Position.X.Scale,
-                    targetFrame.Position.X.Offset + dx,
-                    targetFrame.Position.Y.Scale,
-                    targetFrame.Position.Y.Offset + dy
+    _0x83v22.InputBegan:Connect(function(_0x85v91)
+        _0x66v52activeDragToken ~= _0x66v52 then return _0x66v52
+        _0x66v52input.UserInputType == Enum.UserInputType.MouseButton1_0x66v52 _0x85v91.UserInputType == Enum.UserInputType.Touch then
+ _0xd1v14_0x66v52true
+ _0xd2v14_0x66v52false
+ _0xd3v89_0x66v52input
+ _0xd0v48_0x66v52handleObj
+ _0xd4v70_0x66v52Vector2._0x66v52(_0x85v91._0x17dv92._0x66v52input._0x17dv92.Y)
+        _0x66v52
+    _0x66v52)
+
+    _0xb6v43.InputChanged:Connect(function(_0x85v91)
+        _0x66v52_0x66v52 dragging_0x66v52 _0x85v91 ~= inputObj_0x66v52 _0xd0v48 ~= handleObj_0x66v52 _0x66v52 _0x82v72.Parent then return _0x66v52
+        _0x66v52input.UserInputType == Enum.UserInputType.MouseMovement_0x66v52 _0x85v91.UserInputType == Enum.UserInputType.Touch then
+            local _0xd5v69_0x66v52Vector2._0x66v52(_0x85v91._0x17dv92._0x66v52input._0x17dv92.Y)
+            local _0xd6v21_0x66v52curPos_0x66v52lastScreenPos
+            _0x66v52step.Magnitude_0x66v524 then
+ _0xd2v14_0x66v52true
+            _0x66v52
+            _0x66v52moved then
+                local _0xd7v79_0x66v521
+                local _0xd8v40_0x66v52targetFrame:FindFirstChildOfClass("\085\073\083\099\097\108\101")
+                _0x66v52uiScale _0x66v52 _0xd8v40.Scale_0x66v520 then
+ _0xd7v79_0x66v52uiScale.Scale
+                _0x66v52
+                local _0xd9v56_0x66v52step.X_0x66v52scaleFactor
+                local _0xdav94_0x66v52step.Y_0x66v52scaleFactor
+                _0x82v72.Position_0x66v52UDim2._0x66v52(
+                    _0x82v72.Position_0x66v52Scale,
+                    _0x82v72.Position_0x66v52Offset_0x66v52dx,
+                    _0x82v72.Position_0x66v52Scale,
+                    _0x82v72.Position_0x66v52Offset_0x66v52dy
                 )
-                lastScreenPos = curPos
-            end
-        end
-    end)
+ _0xd4v70_0x66v52curPos
+            _0x66v52
+        _0x66v52
+    _0x66v52)
 
-    local function finishDrag(input)
-        if dragging and input == inputObj then
-            local shouldTap = not moved
-            dragging = false
-            inputObj = nil
-            if activeDragToken == handleObj then
-                activeDragToken = nil
-            end
-            if shouldTap and onTap then
-                onTap()
-            end
-        end
-    end
+    local function _0x86v88(_0x85v91)
+        _0x66v52dragging _0x66v52 _0x85v91 == _0xd3v89 then
+            local _0xdbv83_0x66v52_0x66v52 _0xd2v14
+ _0xd1v14_0x66v52false
+ _0xd3v89_0x66v52_0x66v52
+            _0x66v52activeDragToken == _0x83v22 then
+ _0xd0v48_0x66v52_0x66v52
+            _0x66v52
+            _0x66v52shouldTap _0x66v52 _0x84v32 then
+                _0x84v32()
+            _0x66v52
+        _0x66v52
+    _0x66v52
 
-    UserInputService.InputEnded:Connect(finishDrag)
-    handleObj.InputEnded:Connect(finishDrag)
-end
+    _0xb6v43.InputEnded:Connect(_0x86v88)
+    _0x83v22.InputEnded:Connect(_0x86v88)
+_0x66v52
 
-for _, n in ipairs({"128KitHub", "128KitLoader", "128KitKeyUI", "128KitReady", "Hub128KtFlow", "Hub128KtMapLoader", "Hub128KtPicker", "Hub128KtAimUI", "Hub128KtMahaUI", "Hub128KtMahaFab"}) do
-    local g = PG:FindFirstChild(n)
-    if g then g:Destroy() end
-end
+_0x66v52 _0x66v52n_0x66v52 ipairs({"\049\050\056\075\105\116\072\117\098", "\049\050\056\075\105\116\076\111\097\100\101\114", "\049\050\056\075\105\116\075\101\121\085\073", "\049\050\056\075\105\116\082\101\097\100\121", "\072\117\098\049\050\056\075\116\070\108\111\119", "\072\117\098\049\050\056\075\116\077\097\112\076\111\097\100\101\114", "\072\117\098\049\050\056\075\116\080\105\099\107\101\114", "\072\117\098\049\050\056\075\116\065\105\109\085\073", "\072\117\098\049\050\056\075\116\077\097\104\097\085\073", "\072\117\098\049\050\056\075\116\077\097\104\097\070\097\098"_0x66v52do
+    local _0xa3v21_0x66v52_0x66v52FindFirstChild(n)
+    _0x66v52g then_0x66v52Destroy_0x66v52_0x66v52
+_0x66v52
 
--- ============================================================
--- STATE (ถอดระบบเกียร์ออก + คืนรถถอยหลัง/รถลอย/กันชน/กันล้ม/เร่งจริง)
--- ============================================================
-local aimEnabled = false
-local aimFov = 110
-local aimSmooth = 0.22
-local espEnabled = false
-local noclipEnabled = false
-local speedHackEnabled = false
-local walkSpeedVal = 24
 
-local revBoostEnabled = false
-local revBoostMult = 10.0
-local reverseBoostEnabled = false
-local carFloatEnabled = false
-local carFloatHeight = 4
-local bumperGuardEnabled = false
-local antiFlipEnabled = true
 
-local function getActiveVehicle()
-    local char = LP.Character
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    local seat = hum and hum.SeatPart
-    if seat and seat:IsA("VehicleSeat") and seat.AssemblyRootPart then
-        local model = seat:FindFirstAncestorOfClass("Model")
-        return model, seat, seat.AssemblyRootPart
-    end
-    return nil, nil, nil
-end
 
-local function clearAntiFlipGyro(model, rp)
-    if model then
-        for _, d in ipairs(model:GetDescendants()) do
-            if d.Name == "Hub128KtGyro" or d.Name == "Hub128KtFloatPos" then
-                pcall(function() d:Destroy() end)
-            end
-        end
-    end
-    if rp then
-        for _, c in ipairs(rp:GetChildren()) do
-            if c.Name == "Hub128KtGyro" or c.Name == "Hub128KtFloatPos" then
-                pcall(function() c:Destroy() end)
-            end
-        end
-    end
-end
+local _0xdcv58_0x66v52false
+local _0xddv37_0x66v52_0x66v52
+local _0xdev38_0x66v520_0x66v52
+local _0xdfv53_0x66v52false
+local _0xe0v93_0x66v52false
+local _0xe1v35_0x66v52false
+local _0xe2v30_0x66v5224
 
-local function applyAntiFlipAndBumper(model, seat, rp, dt)
-    if not model or not rp then return end
+local _0xe3v66_0x66v52false
+local _0xe4v60_0x66v52_0x66v520
+local _0xe5v58_0x66v52false
+local _0xe6v46_0x66v52false
+local _0xe7v46_0x66v524
+local _0xe8v78_0x66v52false
+local _0xe9v70_0x66v52true
 
-    -- กันชนสิ่งของแล้วล้ม / กันรถคว่ำ: ปรับมวลย่อยและล็อกแนวตั้งของตัวรถให้อยู่ระดับพื้น
-    if antiFlipEnabled or bumperGuardEnabled then
-        local bg = rp:FindFirstChild("Hub128KtGyro")
-        if not bg or not bg:IsA("BodyGyro") then
-            bg = Instance.new("BodyGyro")
-            bg.Name = "Hub128KtGyro"
-            bg.MaxTorque = Vector3.new(1e6, 0, 1e6)
-            bg.P = 45000
-            bg.D = 3500
-            bg.Parent = rp
-        end
-        local look = rp.CFrame.LookVector
-        local flatLook = Vector3.new(look.X, 0, look.Z)
-        if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) else flatLook = flatLook.Unit end
-        bg.CFrame = CFrame.lookAt(rp.Position, rp.Position + flatLook, Vector3.new(0, 1, 0))
+local function _0x87v35()
+    local _0xeav13_0x66v52_0x66v52Character
+    local _0xebv83_0x66v52char _0x66v52 _0xeav13:FindFirstChildOfClass("\072\117\109\097\110\111\105\100")
+    local _0x8cv55_0x66v52_0x66v52 _0x66v52 _0x66v52.SeatPart
+    _0x66v52seat _0x66v52 _0x8cv55:_0x66v52("\086\101\104\105\099\108\101\083\101\097\116") _0x66v52 _0x8cv55.AssemblyRootPart then
+        local _0x89v34_0x66v52seat:FindFirstAncestorOfClass("\077\111\100\101\108")
+        return _0x89v34, _0x8cv55, _0x8cv55.AssemblyRootPart
+    _0x66v52
+    return _0x66v52, _0x66v52, _0x66v52
+_0x66v52
 
-        local ang = rp.AssemblyAngularVelocity
-        if math.abs(ang.X) > 2.2 or math.abs(ang.Z) > 2.2 then
-            rp.AssemblyAngularVelocity = Vector3.new(ang.X * 0.25, ang.Y, ang.Z * 0.25)
-        end
+local function _0x88v57(_0x89v34, _0x180v51)
+    _0x66v52model then
+        _0x66v52 _0x66v52d_0x66v52 ipairs(_0x89v34:GetDescendants()) do
+            _0x66v52d.Name == "\072\117\098\049\050\056\075\116\071\121\114\111"_0x66v52_0x66v52Name == "\072\117\098\049\050\056\075\116\070\108\111\097\116\080\111\115" then
+                pcall(function_0x66v52d:Destroy_0x66v52_0x66v52)
+            _0x66v52
+        _0x66v52
+    _0x66v52
+    _0x66v52_0x66v52then
+        _0x66v52 _0x66v52c_0x66v52 ipairs_0x66v52:GetChildren()) do
+            _0x66v52c.Name == "\072\117\098\049\050\056\075\116\071\121\114\111"_0x66v52_0x66v52Name == "\072\117\098\049\050\056\075\116\070\108\111\097\116\080\111\115" then
+                pcall(function_0x66v52c:Destroy_0x66v52_0x66v52)
+            _0x66v52
+        _0x66v52
+    _0x66v52
+_0x66v52
+
+local function _0x8bv59(_0x89v34, _0x8cv55, _0x180v51, _0x8dv14)
+    _0x66v52_0x66v52 model_0x66v52 _0x66v52_0x66v52 then return _0x66v52
+
+    
+    _0x66v52antiFlipEnabled_0x66v52 _0xe8v78 then
+        local _0xecv71_0x66v52_0x66v52FindFirstChild("\072\117\098\049\050\056\075\116\071\121\114\111")
+        _0x66v52_0x66v52_0x66v52_0x66v52 _0x66v52_0x66v52:_0x66v52("\066\111\100\121\071\121\114\111") then
+ _0xecv71_0x66v52Instance._0x66v52("\066\111\100\121\071\121\114\111")
+            _0x66v52Name_0x66v52"\072\117\098\049\050\056\075\116\071\121\114\111"
+            _0x66v52MaxTorque_0x66v52Vector3._0x66v52(_0x66v52_0x66v52, _0x66v52)
+            _0x66v52P_0x66v5245000
+            _0x66v52D_0x66v523500
+            _0x66v52Parent_0x66v52rp
+        _0x66v52
+        local _0xedv66_0x66v52_0x66v52CFrame.LookVector
+        local _0xeev89_0x66v52Vector3._0x66v52(_0xedv66._0x66v52_0x66v52look.Z)
+        _0x66v52flatLook.Magnitude_0x66v520_0x66v52 then flatLook_0x66v52Vector3._0x66v52(_0x66v520_0x66v52_0x66v52else flatLook_0x66v52flatLook.Unit _0x66v52
+        _0x66v52CFrame_0x66v52CFrame.lookAt_0x66v52._0x17dv92, _0x66v52Position_0x66v52flatLook, Vector3._0x66v52(_0x66v52_0x66v520))
+
+        local _0xefv66_0x66v52_0x66v52AssemblyAngularVelocity
+        _0x66v52math._0x66v52(_0x66v52.X) > _0x66v52_0x66v52 math._0x66v52(_0x66v52.Z) > _0x66v52 then
+            _0x66v52AssemblyAngularVelocity_0x66v52Vector3._0x66v52(_0x66v52.X_0x66v520_0x66v52, _0x66v52._0x66v52_0x66v52.Z_0x66v520_0x66v52)
+        _0x66v52
     else
-        local oldBg = rp:FindFirstChild("Hub128KtGyro")
-        if oldBg then oldBg:Destroy() end
-    end
+        local _0xf0v55_0x66v52_0x66v52FindFirstChild("\072\117\098\049\050\056\075\116\071\121\114\111")
+        _0x66v52oldBg then _0xf0v55:Destroy_0x66v52_0x66v52
+    _0x66v52
 
-    if bumperGuardEnabled then
-        for _, part in ipairs(model:GetDescendants()) do
-            if part:IsA("BasePart") then
+    _0x66v52bumperGuardEnabled then
+        _0x66v52 _0x66v52part_0x66v52 ipairs(_0x89v34:GetDescendants()) do
+            _0x66v52part:_0x66v52("\066\097\115\101\080\097\114\116") then
                 pcall(function()
-                    if part.CustomPhysicalProperties == nil then
-                        part.CustomPhysicalProperties = PhysicalProperties.new(0.4, 0.3, 0.0, 1, 1)
+                    _0x66v52part.CustomPhysicalProperties == _0x66v52 then
+                        part.CustomPhysicalProperties_0x66v52PhysicalProperties._0x66v52_0x66v52_0x66v52_0x66v52_0x66v52._0x66v52_0x66v521)
                     else
-                        local cpp = part.CustomPhysicalProperties
-                        part.CustomPhysicalProperties = PhysicalProperties.new(math.min(cpp.Density, 0.5), cpp.Friction, 0.0, cpp.FrictionWeight, cpp.ElasticityWeight)
-                    end
-                end)
-            end
-        end
-    end
+                        local _0xf1v72_0x66v52part.CustomPhysicalProperties
+                        part.CustomPhysicalProperties_0x66v52PhysicalProperties._0x66v52(math._0x66v52(_0x66v52.Density_0x66v52.5_0x66v52_0x66v52.Friction_0x66v52._0x66v52_0x66v52.FrictionWeight, _0x66v52.ElasticityWeight)
+                    _0x66v52
+                _0x66v52)
+            _0x66v52
+        _0x66v52
+    _0x66v52
 
-    if carFloatEnabled then
-        local bp = rp:FindFirstChild("Hub128KtFloatPos")
-        if not bp or not bp:IsA("BodyPosition") then
-            bp = Instance.new("BodyPosition")
-            bp.Name = "Hub128KtFloatPos"
-            bp.MaxForce = Vector3.new(0, 1e6, 0)
-            bp.P = 18000
-            bp.D = 2200
-            bp.Parent = rp
-        end
-        local rayParams = RaycastParams.new()
-        rayParams.FilterType = Enum.RaycastFilterType.Exclude
-        rayParams.FilterDescendantsInstances = {model, LP.Character}
-        local hit = workspace:Raycast(rp.Position, Vector3.new(0, -120, 0), rayParams)
-        local groundY = hit and hit.Position.Y or (rp.Position.Y - carFloatHeight)
-        bp.Position = Vector3.new(rp.Position.X, groundY + carFloatHeight, rp.Position.Z)
+    _0x66v52carFloatEnabled then
+        local _0xf2v52_0x66v52_0x66v52FindFirstChild("\072\117\098\049\050\056\075\116\070\108\111\097\116\080\111\115")
+        _0x66v52_0x66v52_0x66v52_0x66v52 _0x66v52_0x66v52:_0x66v52("\066\111\100\121\080\111\115\105\116\105\111\110") then
+ _0xf2v52_0x66v52Instance._0x66v52("\066\111\100\121\080\111\115\105\116\105\111\110")
+            _0x66v52Name_0x66v52"\072\117\098\049\050\056\075\116\070\108\111\097\116\080\111\115"
+            _0x66v52MaxForce_0x66v52Vector3._0x66v52(_0x66v52_0x66v52_0x66v52)
+            _0x66v52P_0x66v5218000
+            _0x66v52D_0x66v522200
+            _0x66v52Parent_0x66v52rp
+        _0x66v52
+        local _0xf3v68_0x66v52RaycastParams._0x66v52()
+        _0xf3v68.FilterType_0x66v52Enum.RaycastFilterType.Exclude
+        _0xf3v68.FilterDescendantsInstances = {_0x89v34, _0x66v52Character}
+        local _0xf4v64_0x66v52workspace:Raycast_0x66v52._0x17dv92, Vector3._0x66v52(0_0x66v52_0x66v52_0x66v52_0x66v52rayParams)
+        local _0xf5v34_0x66v52_0x66v52 _0x66v52 _0x66v52.Position_0x66v52or (_0x66v52Position.Y_0x66v52carFloatHeight)
+        _0x66v52Position_0x66v52Vector3._0x66v52_0x66v52._0x17dv92._0x66v52groundY_0x66v52carFloatHeight, _0x66v52Position.Z)
     else
-        local oldBp = rp:FindFirstChild("Hub128KtFloatPos")
-        if oldBp then oldBp:Destroy() end
-    end
-end
+        local _0xf6v80_0x66v52_0x66v52FindFirstChild("\072\117\098\049\050\056\075\116\070\108\111\097\116\080\111\115")
+        _0x66v52oldBp then _0xf6v80:Destroy_0x66v52_0x66v52
+    _0x66v52
+_0x66v52
 
-local function applyThrottleAndRev(model, seat, rp, dt)
-    if not seat or not rp then return end
-    local th = seat.ThrottleFloat
-    local mult = math.clamp(revBoostMult, 1.0, 50.0)
+local function _0x8ev90(_0x89v34, _0x8cv55, _0x180v51, _0x8dv14)
+    _0x66v52_0x66v52 seat_0x66v52 _0x66v52_0x66v52 then return _0x66v52
+    local _0x71v10_0x66v52seat.ThrottleFloat
+    local _0xf7v86_0x66v52math.clamp(revBoostMult_0x66v52._0x66v52_0x66v520)
 
-    -- เร่งเดินหน้าจริงเมื่อกดคันเร่งไปข้างหน้า (หรือเปิดโหมดเร่งไว้)
-    if revBoostEnabled and th > 0.05 then
-        local forwardDir = rp.CFrame.LookVector
-        local flatForward = Vector3.new(forwardDir.X, 0, forwardDir.Z)
-        if flatForward.Magnitude > 0.01 then
-            flatForward = flatForward.Unit
-            local targetSpeed = math.clamp(28 + (mult * 2.4), 30, 145)
-            local curVel = rp.AssemblyLinearVelocity
-            local desiredVel = flatForward * (targetSpeed * th)
-            local nextVel = curVel:Lerp(Vector3.new(desiredVel.X, curVel.Y, desiredVel.Z), math.clamp(dt * 5.5, 0.06, 0.35))
-            rp.AssemblyLinearVelocity = nextVel
-        end
-    end
+    
+    _0x66v52revBoostEnabled _0x66v52_0x66v52_0x66v520_0x66v52 then
+        local _0xf8v42_0x66v52_0x66v52CFrame.LookVector
+        local _0xf9v55_0x66v52Vector3._0x66v52(_0xf8v42._0x66v52_0x66v52forwardDir.Z)
+        _0x66v52flatForward.Magnitude_0x66v520_0x66v52 then
+ _0xf9v55_0x66v52flatForward.Unit
+            local _0xfav15_0x66v52math.clamp_0x66v52 + (mult_0x66v52_0x66v52_0x66v5230, _0x66v52)
+            local _0xfbv49_0x66v52_0x66v52AssemblyLinearVelocity
+            local _0xfcv73_0x66v52flatForward * (targetSpeed_0x66v52th)
+            local _0xfdv44_0x66v52curVel:Lerp(Vector3._0x66v52(_0xfcv73._0x66v52curVel._0x66v52desiredVel.Z_0x66v52math.clamp_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52))
+            _0x66v52AssemblyLinearVelocity_0x66v52nextVel
+        _0x66v52
+    _0x66v52
 
-    -- รถถอยหลังแรง/ลื่นขึ้นเมื่อกดถอยหลังหรือเปิดโหมดถอยหลัง
-    if reverseBoostEnabled and th < -0.05 then
-        local backDir = -rp.CFrame.LookVector
-        local flatBack = Vector3.new(backDir.X, 0, backDir.Z)
-        if flatBack.Magnitude > 0.01 then
-            flatBack = flatBack.Unit
-            local revSpeed = math.clamp(24 + (mult * 1.6), 26, 95)
-            local curVel = rp.AssemblyLinearVelocity
-            local desiredVel = flatBack * (revSpeed * math.abs(th))
-            rp.AssemblyLinearVelocity = curVel:Lerp(Vector3.new(desiredVel.X, curVel.Y, desiredVel.Z), math.clamp(dt * 5.5, 0.06, 0.35))
-        end
-    end
-end
+    
+    _0x66v52reverseBoostEnabled _0x66v52_0x66v52 < -0_0x66v52 then
+        local _0xfev84 = -_0x66v52CFrame.LookVector
+        local _0xffv74_0x66v52Vector3._0x66v52(_0xfev84._0x66v52_0x66v52backDir.Z)
+        _0x66v52flatBack.Magnitude_0x66v520_0x66v52 then
+ _0xffv74_0x66v52flatBack.Unit
+            local _0x100v45_0x66v52math.clamp_0x66v52 + (mult_0x66v52_0x66v52_0x66v5226, (0x2f + 0x30))
+            local _0xfbv49_0x66v52_0x66v52AssemblyLinearVelocity
+            local _0xfcv73_0x66v52flatBack * (revSpeed_0x66v52math._0x66v52_0x66v52))
+            _0x66v52AssemblyLinearVelocity_0x66v52curVel:Lerp(Vector3._0x66v52(_0xfcv73._0x66v52curVel._0x66v52desiredVel.Z_0x66v52math.clamp_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52))
+        _0x66v52
+    _0x66v52
+_0x66v52
 
-local function refreshEspVisuals()
-    safeCall(function()
-        for _, p in ipairs(Players:GetPlayers()) do
-            if p ~= LP and p.Character then
-                local h = p.Character:FindFirstChild("Hub128KtEsp")
-                if h and h:IsA("Highlight") then
-                    h.Enabled = espEnabled
-                    h.FillColor = C.red
-                    h.OutlineColor = C.white
-                end
-            end
-        end
-    end)
-end
+local function _0x8fv82()
+    _0x64v42(function()
+        _0x66v52 _0x66v52p_0x66v52 ipairs(_0xb4v93:GetPlayers()) do
+            _0x66v52p ~= _0x66v52_0x66v52_0x66v52Character then
+                local _0x101v50_0x66v52p.Character:FindFirstChild("\072\117\098\049\050\056\075\116\069\115\112")
+                _0x66v52h _0x66v52_0x66v52_0x66v52("\072\105\103\104\108\105\103\104\116") then
+                    _0x101v50.Enabled_0x66v52espEnabled
+                    _0x101v50.FillColor_0x66v52C._0x66v52
+                    _0x101v50.OutlineColor_0x66v52C._0x172v31
+                _0x66v52
+            _0x66v52
+        _0x66v52
+    _0x66v52)
+_0x66v52
 
--- ============================================================
--- SUB-PANEL 1: AIMBOT
--- ============================================================
-local function openAimbotPanel()
-    local old = PG:FindFirstChild("Hub128KtAimUI")
-    if old then old:Destroy() end
 
-    local sg = Instance.new("ScreenGui")
-    sg.Name = "Hub128KtAimUI"
-    sg.ResetOnSpawn = false
-    sg.IgnoreGuiInset = true
-    sg.Parent = PG
 
-    local mf = Instance.new("Frame")
-    mf.Size = UDim2.fromOffset(236, 200)
-    mf.Position = UDim2.fromOffset(250, 120)
-    mf.BackgroundColor3 = C.bg
-    mf.ZIndex = 20
-    mf.Parent = sg
-    cr(mf, 12)
-    sk(mf, C.pAccent, 1.4, 0.2)
-    gd3(mf, C.bgDark, C.bg, Color3.fromRGB(18,8,28), 135)
 
-    local tb = Instance.new("Frame")
-    tb.Size = UDim2.new(1, 0, 0, 32)
-    tb.BackgroundColor3 = C.pDark
-    tb.ZIndex = 22
-    tb.Parent = mf
-    cr(tb, 12)
-    bindDrag(mf, tb)
+local function _0x90v52()
+    local _0x102v97_0x66v52_0x66v52FindFirstChild("\072\117\098\049\050\056\075\116\065\105\109\085\073")
+    _0x66v52_0x66v52 then _0x66v52:Destroy_0x66v52_0x66v52
 
-    local tl = Instance.new("TextLabel")
-    tl.Size = UDim2.new(1, -40, 1, 0)
-    tl.Position = UDim2.new(0, 10, 0, 0)
-    tl.BackgroundTransparency = 1
-    tl.Text = "128K!t Hub • AIMBOT"
-    tl.TextColor3 = C.white
-    tl.Font = Enum.Font.GothamBold
-    tl.TextSize = 11
-    tl.TextXAlignment = Enum.TextXAlignment.Left
-    tl.ZIndex = 23
-    tl.Parent = tb
+    local _0x103v85_0x66v52Instance._0x66v52("\083\099\114\101\101\110\071\117\105")
+    _0x66v52Name_0x66v52"\072\117\098\049\050\056\075\116\065\105\109\085\073"
+    _0x66v52ResetOnSpawn_0x66v52false
+    _0x66v52IgnoreGuiInset_0x66v52true
+    _0x66v52Parent_0x66v52PG
 
-    local xb = Instance.new("TextButton")
-    xb.Size = UDim2.fromOffset(22, 22)
-    xb.Position = UDim2.new(1, -27, 0, 5)
-    xb.BackgroundColor3 = C.red
-    xb.Text = "×"
-    xb.TextColor3 = C.white
-    xb.Font = Enum.Font.GothamBold
-    xb.TextSize = 12
-    xb.ZIndex = 24
-    xb.Parent = tb
-    cr(xb, 6)
-    xb.MouseButton1Click:Connect(function() sg:Destroy() end)
+    local _0x104v79_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x66v52Size_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x66v52Position_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x66v52BackgroundColor3_0x66v52C_0x66v52
+    _0x66v52ZIndex_0x66v5220
+    _0x66v52Parent_0x66v52sg
+    _0x66v52mf, (0x6 + 0x6))
+    _0x66v52mf_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
+    _0x66v52_0x66v52_0x66v52.bgDark_0x66v52_0x66v52, Color3.fromRGB_0x66v52_0x66v5228_0x66v52_0x66v52)
 
-    local sf = Instance.new("ScrollingFrame")
-    sf.Size = UDim2.new(1, -12, 1, -40)
-    sf.Position = UDim2.new(0, 6, 0, 36)
-    sf.BackgroundTransparency = 1
-    sf.ZIndex = 21
-    sf.Parent = mf
-    scroll(sf)
-    local lay = Instance.new("UIListLayout")
-    lay.Padding = UDim.new(0, 5)
-    lay.Parent = sf
+    local _0x105v21_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x66v52Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5232)
+    _0x66v52BackgroundColor3_0x66v52C._0x16ev40
+    _0x66v52ZIndex_0x66v5222
+    _0x66v52Parent_0x66v52mf
+    _0x66v52tb, (0x6 + 0x6))
+    bindDrag_0x66v52, _0x105v21)
 
-    local function mkRowBtn(label, getVal, setVal, onChange)
-        local b = Instance.new("TextButton")
-        b.Size = UDim2.new(1, -6, 0, 28)
-        b.BackgroundColor3 = getVal() and C.green or C.card
-        b.Text = label .. ": " .. (getVal() and "ON" or "OFF")
-        b.TextColor3 = C.white
-        b.Font = Enum.Font.GothamBold
-        b.TextSize = 10
-        b.ZIndex = 22
-        b.Parent = sf
-        cr(b, 7)
-        sk(b, C.pAccent, 1, 0.4)
-        b.MouseButton1Click:Connect(function()
-            local nv = not getVal()
-            setVal(nv)
-            b.BackgroundColor3 = nv and C.green or C.card
-            b.Text = label .. ": " .. (nv and "ON" or "OFF")
-            if onChange then safeCall(onChange, nv) end
-        end)
-    end
+    local _0x106v46_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v5240_0x66v52_0x66v52)
+    _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v5210_0x66v52_0x66v52)
+    _0x66v52BackgroundTransparency_0x66v521
+    _0x66v52Text_0x66v52"\049\050\056\075\033\116\032\072\117\098\032\8226\032\065\073\077\066\079\084"
+    _0x66v52TextColor3_0x66v52C._0x172v31
+    _0x66v52Font_0x66v52Enum.Font.GothamBold
+    _0x66v52TextSize_0x66v5211
+    _0x66v52TextXAlignment_0x66v52Enum.TextXAlignment.Left
+    _0x66v52ZIndex_0x66v5223
+    _0x66v52Parent_0x66v52tb
 
-    mkRowBtn("Aimbot", function() return aimEnabled end, function(v) aimEnabled = v end)
-    mkRowBtn("ESP Highlight", function() return espEnabled end, function(v) espEnabled = v end, function()
-        for _, p in ipairs(Players:GetPlayers()) do
-            if p ~= LP and p.Character then
-                local h = p.Character:FindFirstChild("Hub128KtEsp") or Instance.new("Highlight")
-                h.Name = "Hub128KtEsp"
-                h.Adornee = p.Character
-                h.Parent = p.Character
-            end
-        end
-        refreshEspVisuals()
-    end)
-    mkRowBtn("Noclip", function() return noclipEnabled end, function(v) noclipEnabled = v end)
-    mkRowBtn("WalkSpeed (" .. tostring(walkSpeedVal) .. ")", function() return speedHackEnabled end, function(v) speedHackEnabled = v end, function(v)
-        local hum = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
-        if hum then hum.WalkSpeed = v and walkSpeedVal or 16 end
-    end)
+    local _0x107v44_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x66v52Size_0x66v52UDim2.fromOffset_0x66v52, (0xb + 0xb))
+    _0x66v52Position_0x66v52UDim2._0x66v52(1_0x66v5227_0x66v52_0x66v52)
+    _0x66v52BackgroundColor3_0x66v52C._0x66v52
+    _0x66v52Text_0x66v52"\215"
+    _0x66v52TextColor3_0x66v52C._0x172v31
+    _0x66v52Font_0x66v52Enum.Font.GothamBold
+    _0x66v52TextSize_0x66v5212
+    _0x66v52ZIndex_0x66v5224
+    _0x66v52Parent_0x66v52tb
+    _0x66v52xb_0x66v52)
+    _0x66v52MouseButton1Click:Connect(function_0x66v52_0x66v52Destroy_0x66v52_0x66v52)
 
-    local stepRow = Instance.new("Frame")
-    stepRow.Size = UDim2.new(1, -6, 0, 28)
-    stepRow.BackgroundColor3 = C.card
-    stepRow.ZIndex = 22
-    stepRow.Parent = sf
-    cr(stepRow, 7)
+    local _0x7av39_0x66v52Instance._0x66v52("\083\099\114\111\108\108\105\110\103\070\114\097\109\101")
+    _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v5212_0x66v52_0x66v5240)
+    _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5236)
+    _0x66v52BackgroundTransparency_0x66v521
+    _0x66v52ZIndex_0x66v5221
+    _0x66v52Parent_0x66v52mf
+    scroll_0x66v52)
+    local _0x108v37_0x66v52Instance._0x66v52("\085\073\076\105\115\116\076\097\121\111\117\116")
+    _0x66v52.Padding_0x66v52UDim._0x66v52(_0x66v525)
+    _0x66v52.Parent_0x66v52sf
 
-    local minusB = Instance.new("TextButton")
-    minusB.Size = UDim2.fromOffset(32, 22)
-    minusB.Position = UDim2.new(0, 3, 0, 3)
-    minusB.BackgroundColor3 = C.pDark
-    minusB.Text = "-"
-    minusB.TextColor3 = C.white
-    minusB.Font = Enum.Font.GothamBold
-    minusB.TextSize = 13
-    minusB.ZIndex = 23
-    minusB.Parent = stepRow
-    cr(minusB, 5)
+    local function _0x91v52(_0x92v63, _0x93v63, _0x94v99, _0x95v16)
+        local _0x75v59_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+        _0x75v59.Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v52_0x66v5228)
+        _0x75v59.BackgroundColor3_0x66v52getVal_0x66v52_0x66v52_0x66v52green_0x66v52_0x66v52card
+        _0x75v59.Text_0x66v52label .. "\058\032" .. (getVal_0x66v52_0x66v52 "\079\078"_0x66v52 "\079\070\070")
+        _0x75v59.TextColor3_0x66v52C._0x172v31
+        _0x75v59.Font_0x66v52Enum.Font.GothamBold
+        _0x75v59.TextSize_0x66v5210
+        _0x75v59.ZIndex_0x66v5222
+        _0x75v59.Parent_0x66v52sf
+        _0x66v52_0x66v527)
+        _0x66v52_0x66v52C.pAccent_0x66v52_0x66v52.4)
+        _0x75v59.MouseButton1Click:Connect(function()
+            local _0x99v71_0x66v52_0x66v52 _0x93v63()
+            setVal_0x66v52)
+            _0x75v59.BackgroundColor3_0x66v52_0x66v52_0x66v52_0x66v52green_0x66v52_0x66v52card
+            _0x75v59.Text_0x66v52label .. "\058\032" .. (_0x66v52_0x66v52 "\079\078"_0x66v52 "\079\070\070")
+            _0x66v52onChange then _0x64v42(_0x95v16, _0x99v71) _0x66v52
+        _0x66v52)
+    _0x66v52
 
-    local fovLbl = Instance.new("TextLabel")
-    fovLbl.Size = UDim2.new(1, -76, 1, 0)
-    fovLbl.Position = UDim2.new(0, 38, 0, 0)
-    fovLbl.BackgroundTransparency = 1
-    fovLbl.Text = "FOV: " .. tostring(aimFov)
-    fovLbl.TextColor3 = C.gold
-    fovLbl.Font = Enum.Font.GothamBold
-    fovLbl.TextSize = 10
-    fovLbl.ZIndex = 23
-    fovLbl.Parent = stepRow
+    _0x91v52("\065\105\109\098\111\116", function_0x66v52return _0xdcv58 _0x66v52, function(_0x186v37) aimEnabled_0x66v52v _0x66v52)
+    _0x91v52("\069\083\080\032\072\105\103\104\108\105\103\104\116", function_0x66v52return _0xdfv53 _0x66v52, function(_0x186v37) espEnabled_0x66v52v _0x66v52, function()
+        _0x66v52 _0x66v52p_0x66v52 ipairs(_0xb4v93:GetPlayers()) do
+            _0x66v52p ~= _0x66v52_0x66v52_0x66v52Character then
+                local _0x101v50_0x66v52p.Character:FindFirstChild("\072\117\098\049\050\056\075\116\069\115\112") _0x66v52Instance._0x66v52("\072\105\103\104\108\105\103\104\116")
+                _0x101v50.Name_0x66v52"\072\117\098\049\050\056\075\116\069\115\112"
+                _0x101v50.Adornee_0x66v52p.Character
+                _0x101v50.Parent_0x66v52p.Character
+            _0x66v52
+        _0x66v52
+        _0x8fv82()
+    _0x66v52)
+    _0x91v52("\078\111\099\108\105\112", function_0x66v52return _0xe0v93 _0x66v52, function(_0x186v37) noclipEnabled_0x66v52v _0x66v52)
+    _0x91v52("\087\097\108\107\083\112\101\101\100\032\040" .. tostring(_0xe2v30) .. "\041", function_0x66v52return _0xe1v35 _0x66v52, function(_0x186v37) speedHackEnabled_0x66v52v _0x66v52, function(_0x186v37)
+        local _0xebv83_0x66v52_0x66v52Character _0x66v52_0x66v52.Character:FindFirstChildOfClass("\072\117\109\097\110\111\105\100")
+        _0x66v52_0x66v52 then _0x66v52.WalkSpeed_0x66v52v _0x66v52 walkSpeedVal_0x66v52_0x66v52 _0x66v52
+    _0x66v52)
 
-    local plusB = Instance.new("TextButton")
-    plusB.Size = UDim2.fromOffset(32, 22)
-    plusB.Position = UDim2.new(1, -35, 0, 3)
-    plusB.BackgroundColor3 = C.pDark
-    plusB.Text = "+"
-    plusB.TextColor3 = C.white
-    plusB.Font = Enum.Font.GothamBold
-    plusB.TextSize = 13
-    plusB.ZIndex = 23
-    plusB.Parent = stepRow
-    cr(plusB, 5)
+    local _0x109v60_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x109v60.Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v52_0x66v5228)
+    _0x109v60.BackgroundColor3_0x66v52C._0x14bv34
+    _0x109v60.ZIndex_0x66v5222
+    _0x109v60.Parent_0x66v52sf
+    _0x66v52stepRow_0x66v52)
 
-    minusB.MouseButton1Click:Connect(function()
-        aimFov = math.clamp(aimFov - 20, 40, 260)
-        fovLbl.Text = "FOV: " .. tostring(aimFov)
-    end)
-    plusB.MouseButton1Click:Connect(function()
-        aimFov = math.clamp(aimFov + 20, 40, 260)
-        fovLbl.Text = "FOV: " .. tostring(aimFov)
-    end)
-end
+    local _0x10av59_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x10av59.Size_0x66v52UDim2.fromOffset_0x66v52, (0xb + 0xb))
+    _0x10av59.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v523)
+    _0x10av59.BackgroundColor3_0x66v52C._0x16ev40
+    _0x10av59.Text_0x66v52"\045"
+    _0x10av59.TextColor3_0x66v52C._0x172v31
+    _0x10av59.Font_0x66v52Enum.Font.GothamBold
+    _0x10av59.TextSize_0x66v5213
+    _0x10av59.ZIndex_0x66v5223
+    _0x10av59.Parent_0x66v52stepRow
+    _0x66v52minusB_0x66v52)
 
--- ============================================================
--- SUB-PANEL 2: มหานครเรซซิ่ง (ไม่มีเกียร์ + เร่งจริง + ถอยหลัง + รถลอย + กันชน/กันล้ม + ปุ่มมองเห็นชัด + ลากไม่หาย)
--- ============================================================
-local function openMahanakornPanel()
-    local oldPanel = PG:FindFirstChild("Hub128KtMahaUI")
-    if oldPanel then oldPanel:Destroy() end
-    local oldFab = PG:FindFirstChild("Hub128KtMahaFab")
-    if oldFab then oldFab:Destroy() end
+    local _0x10bv65_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x10bv65.Size_0x66v52UDim2._0x66v52(1_0x66v5276_0x66v52_0x66v52)
+    _0x10bv65.Position_0x66v52UDim2._0x66v52(_0x66v5238_0x66v52_0x66v52)
+    _0x10bv65.BackgroundTransparency_0x66v521
+    _0x10bv65.Text_0x66v52"\070\079\086\058\032" .. tostring(_0xddv37)
+    _0x10bv65.TextColor3_0x66v52C._0x17av20
+    _0x10bv65.Font_0x66v52Enum.Font.GothamBold
+    _0x10bv65.TextSize_0x66v5210
+    _0x10bv65.ZIndex_0x66v5223
+    _0x10bv65.Parent_0x66v52stepRow
 
-    local sg = Instance.new("ScreenGui")
-    sg.Name = "Hub128KtMahaUI"
-    sg.ResetOnSpawn = false
-    sg.IgnoreGuiInset = true
-    sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    sg.Parent = PG
+    local _0x10cv77_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x10cv77.Size_0x66v52UDim2.fromOffset_0x66v52, (0xb + 0xb))
+    _0x10cv77.Position_0x66v52UDim2._0x66v52(1_0x66v5235_0x66v52_0x66v52)
+    _0x10cv77.BackgroundColor3_0x66v52C._0x16ev40
+    _0x10cv77.Text_0x66v52"\043"
+    _0x10cv77.TextColor3_0x66v52C._0x172v31
+    _0x10cv77.Font_0x66v52Enum.Font.GothamBold
+    _0x10cv77.TextSize_0x66v5213
+    _0x10cv77.ZIndex_0x66v5223
+    _0x10cv77.Parent_0x66v52stepRow
+    _0x66v52plusB_0x66v52)
 
-    -- ปุ่มเปิด-ปิด มหานคร UI แยกชั้นชัดเจน สีพื้นเข้ม+ขอบแดง+ตัวหนังสือขาวชัด
-    local fab = Instance.new("TextButton")
-    fab.Name = "Hub128KtMahaFab"
-    fab.Size = UDim2.fromOffset(108, 34)
-    fab.Position = UDim2.fromOffset(210, 56)
-    fab.BackgroundColor3 = Color3.fromRGB(165, 18, 28)
-    fab.BackgroundTransparency = 0
-    fab.Text = "มหานคร UI"
-    fab.TextColor3 = Color3.fromRGB(255, 255, 255)
-    fab.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-    fab.TextStrokeTransparency = 0.2
-    fab.Font = Enum.Font.GothamBlack
-    fab.TextSize = 11
-    fab.AutoButtonColor = false
-    fab.ZIndex = 80
-    fab.Parent = sg
-    cr(fab, 999)
-    sk(fab, Color3.fromRGB(255, 110, 100), 1.6, 0)
+    _0x10av59.MouseButton1Click:Connect(function()
+ _0xddv37_0x66v52math.clamp(aimFov_0x66v5220, (0x14 + 0x14), _0x66v52)
+        _0x10bv65.Text_0x66v52"\070\079\086\058\032" .. tostring(_0xddv37)
+    _0x66v52)
+    _0x10cv77.MouseButton1Click:Connect(function()
+ _0xddv37_0x66v52math.clamp(aimFov_0x66v5220, (0x14 + 0x14), _0x66v52)
+        _0x10bv65.Text_0x66v52"\070\079\086\058\032" .. tostring(_0xddv37)
+    _0x66v52)
+_0x66v52
 
-    local mf = Instance.new("Frame")
-    mf.Size = UDim2.fromOffset(268, 252)
-    mf.Position = UDim2.fromOffset(210, 98)
-    mf.BackgroundColor3 = C.white
-    mf.ClipsDescendants = true
-    mf.ZIndex = 20
-    mf.Parent = sg
-    cr(mf, 14)
-    sk(mf, C.redBright, 1.5, 0.15)
-    gd3(mf, C.redBright, C.redMid, C.redDark, 90)
 
-    bindDrag(fab, fab, function()
-        mf.Visible = not mf.Visible
-    end)
 
-    -- เลเยอร์ไฟลอยอยู่ด้านหลัง UI จริง (ZIndex 21) ไม่บังปุ่ม (ZIndex 25+)
-    local fireLayer = Instance.new("Frame")
-    fireLayer.Size = UDim2.new(1, 0, 1, 0)
-    fireLayer.BackgroundTransparency = 1
-    fireLayer.ClipsDescendants = true
-    fireLayer.ZIndex = 21
-    fireLayer.Parent = mf
 
-    local fireActive = true
-    sg.Destroying:Connect(function() fireActive = false end)
+local function _0x97v76()
+    local _0x10dv50_0x66v52_0x66v52FindFirstChild("\072\117\098\049\050\056\075\116\077\097\104\097\085\073")
+    _0x66v52oldPanel then _0x10dv50:Destroy_0x66v52_0x66v52
+    local _0x10ev40_0x66v52_0x66v52FindFirstChild("\072\117\098\049\050\056\075\116\077\097\104\097\070\097\098")
+    _0x66v52oldFab then _0x10ev40:Destroy_0x66v52_0x66v52
+
+    local _0x103v85_0x66v52Instance._0x66v52("\083\099\114\101\101\110\071\117\105")
+    _0x66v52Name_0x66v52"\072\117\098\049\050\056\075\116\077\097\104\097\085\073"
+    _0x66v52ResetOnSpawn_0x66v52false
+    _0x66v52IgnoreGuiInset_0x66v52true
+    _0x66v52ZIndexBehavior_0x66v52Enum.ZIndexBehavior.Sibling
+    _0x66v52Parent_0x66v52PG
+
+    
+    local _0x10fv87_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x66v52.Name_0x66v52"\072\117\098\049\050\056\075\116\077\097\104\097\070\097\098"
+    _0x66v52.Size_0x66v52UDim2.fromOffset(_0x66v52, (0x11 + 0x11))
+    _0x66v52.Position_0x66v52UDim2.fromOffset(_0x66v52, (0x1c + 0x1c))
+    _0x66v52.BackgroundColor3_0x66v52Color3.fromRGB(_0x66v52, (0x9 + 0x9), (0xe + 0xe))
+    _0x66v52.BackgroundTransparency_0x66v520
+    _0x66v52.Text_0x66v52"\3617\3627\3634\3609\3588\3619\032\085\073"
+    _0x66v52.TextColor3_0x66v52Color3.fromRGB(_0x66v52, _0x66v52, _0x66v52)
+    _0x66v52.TextStrokeColor3_0x66v52Color3.fromRGB(_0x66v52_0x66v520)
+    _0x66v52.TextStrokeTransparency_0x66v52_0x66v52
+    _0x66v52.Font_0x66v52Enum.Font.GothamBlack
+    _0x66v52.TextSize_0x66v5211
+    _0x66v52.AutoButtonColor_0x66v52false
+    _0x66v52.ZIndex_0x66v5280
+    _0x66v52.Parent_0x66v52sg
+    _0x66v52_0x66v52, _0x66v52)
+    _0x66v52_0x66v52, Color3.fromRGB(_0x66v52, _0x66v52, _0x66v52_0x66v52_0x66v52_0x66v52)
+
+    local _0x104v79_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x66v52Size_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x66v52Position_0x66v52UDim2.fromOffset(_0x66v52, (0x31 + 0x31))
+    _0x66v52BackgroundColor3_0x66v52C._0x172v31
+    _0x66v52ClipsDescendants_0x66v52true
+    _0x66v52ZIndex_0x66v5220
+    _0x66v52Parent_0x66v52sg
+    _0x66v52mf, (0x7 + 0x7))
+    _0x66v52mf_0x66v52.redBright_0x66v52._0x66v520_0x66v52)
+    _0x66v52_0x66v52_0x66v52.redBright_0x66v52.redMid_0x66v52._0x176v39, (0x2d + 0x2d))
+
+    _0x81v78(_0x66v52, _0x66v52, function()
+        _0x66v52Visible_0x66v52_0x66v52_0x66v52.Visible
+    _0x66v52)
+
+    
+    local _0x110v69_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x110v69.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x110v69.BackgroundTransparency_0x66v521
+    _0x110v69.ClipsDescendants_0x66v52true
+    _0x110v69.ZIndex_0x66v5221
+    _0x110v69.Parent_0x66v52mf
+
+    local _0x111v52_0x66v52true
+    _0x66v52Destroying:Connect(function_0x66v52fireActive_0x66v52false _0x66v52)
     task.spawn(function()
-        while fireActive and mf.Parent do
-            if mf.Visible then
-                safeCall(function()
-                    local ember = Instance.new("Frame")
-                    local sz = math.random(4, 8)
-                    local sx = math.random(12, 248)
-                    ember.Size = UDim2.fromOffset(sz, sz)
-                    ember.Position = UDim2.new(0, sx, 1, 0)
-                    ember.BackgroundColor3 = (math.random() > 0.4) and C.orange or C.redBright
-                    ember.BackgroundTransparency = math.random(10, 35) / 100
-                    ember.BorderSizePixel = 0
-                    ember.ZIndex = 21
-                    ember.Parent = fireLayer
-                    cr(ember, 999)
+        while _0x111v52 _0x66v52_0x66v52.Parent_0x66v52
+            _0x66v52_0x66v52Visible then
+                _0x64v42(function()
+                    local _0x112v30_0x66v52Instance._0x66v52("\070\114\097\109\101")
+                    local _0xcav84_0x66v52math.random(_0x66v528)
+                    local _0x113v14_0x66v52math.random_0x66v52, _0x66v52)
+                    _0x112v30.Size_0x66v52UDim2.fromOffset_0x66v52, _0xcav84)
+                    _0x112v30.Position_0x66v52UDim2._0x66v52(_0x66v52sx_0x66v52_0x66v52)
+                    _0x112v30._0x18bv96 = (math.random() > _0x66v52) _0x66v52_0x66v52orange_0x66v52_0x66v52redBright
+                    _0x112v30.BackgroundTransparency_0x66v52math.random_0x66v52, (0x11 + 0x12)) / _0x66v52
+                    _0x112v30.BorderSizePixel_0x66v520
+                    _0x112v30.ZIndex_0x66v5221
+                    _0x112v30.Parent_0x66v52fireLayer
+                    _0x66v52ember, _0x66v52)
 
-                    local driftX = sx + math.random(-18, 18)
-                    local dur = math.random(9, 16) / 10
-                    tw(ember, {
-                        Position = UDim2.new(0, driftX, 0, -12),
-                        BackgroundTransparency = 1,
-                        Size = UDim2.fromOffset(2, 2)
-                    }, dur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-                    task.delay(dur + 0.05, function()
-                        if ember and ember.Parent then ember:Destroy() end
-                    end)
-                end)
-            end
-            task.wait(0.14)
-        end
-    end)
+                    local _0x114v14_0x66v52sx_0x66v52math.random(-(0x9 + 0x9), (0x9 + 0x9))
+                    local _0x115v47_0x66v52math.random(_0x66v5216) / (0x5 + 0x5)
+                    _0x66v52ember, {
+ _0x17dv92_0x66v52UDim2._0x66v52(_0x66v52driftX_0x66v52_0x66v5212_0x66v52_0x17ev95_0x66v52_0x66v52_0x17fv46_0x66v52UDim2.fromOffset(_0x66v522)
+                    }, _0x66v52, Enum.EasingStyle.Quad, Enum.EasingDirection._0x66v52)
+                    task.delay(_0x66v52_0x66v520_0x66v52, function()
+                        _0x66v52ember _0x66v52 _0x112v30.Parent then _0x112v30:Destroy_0x66v52_0x66v52
+                    _0x66v52)
+                _0x66v52)
+            _0x66v52
+            task.wait_0x66v5214)
+        _0x66v52
+    _0x66v52)
 
-    local tb = Instance.new("Frame")
-    tb.Size = UDim2.new(1, 0, 0, 34)
-    tb.BackgroundColor3 = Color3.fromRGB(45, 6, 12)
-    tb.ZIndex = 26
-    tb.Parent = mf
-    cr(tb, 14)
-    bindDrag(mf, tb)
+    local _0x105v21_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x66v52Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5234)
+    _0x66v52BackgroundColor3_0x66v52Color3.fromRGB_0x66v52_0x66v52, (0x6 + 0x6))
+    _0x66v52ZIndex_0x66v5226
+    _0x66v52Parent_0x66v52mf
+    _0x66v52tb, (0x7 + 0x7))
+    bindDrag_0x66v52, _0x105v21)
 
-    local tl = Instance.new("TextLabel")
-    tl.Size = UDim2.new(1, -44, 1, 0)
-    tl.Position = UDim2.new(0, 12, 0, 0)
-    tl.BackgroundTransparency = 1
-    tl.Text = "128K!t • มหานครเรซซิ่ง"
-    tl.TextColor3 = C.white
-    tl.Font = Enum.Font.GothamBold
-    tl.TextSize = 11
-    tl.TextXAlignment = Enum.TextXAlignment.Left
-    tl.ZIndex = 27
-    tl.Parent = tb
+    local _0x106v46_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v5244_0x66v52_0x66v52)
+    _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v5212_0x66v52_0x66v52)
+    _0x66v52BackgroundTransparency_0x66v521
+    _0x66v52Text_0x66v52"\049\050\056\075\033\116\032\8226\032\3617\3627\3634\3609\3588\3619\3648\3619\3595\3595\3636\3656\3591"
+    _0x66v52TextColor3_0x66v52C._0x172v31
+    _0x66v52Font_0x66v52Enum.Font.GothamBold
+    _0x66v52TextSize_0x66v5211
+    _0x66v52TextXAlignment_0x66v52Enum.TextXAlignment.Left
+    _0x66v52ZIndex_0x66v5227
+    _0x66v52Parent_0x66v52tb
 
-    local xb = Instance.new("TextButton")
-    xb.Size = UDim2.fromOffset(22, 22)
-    xb.Position = UDim2.new(1, -28, 0, 6)
-    xb.BackgroundColor3 = C.redBright
-    xb.Text = "×"
-    xb.TextColor3 = C.white
-    xb.Font = Enum.Font.GothamBold
-    xb.TextSize = 12
-    xb.ZIndex = 28
-    xb.Parent = tb
-    cr(xb, 7)
-    xb.MouseButton1Click:Connect(function()
-        mf.Visible = false
-    end)
+    local _0x107v44_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x66v52Size_0x66v52UDim2.fromOffset_0x66v52, (0xb + 0xb))
+    _0x66v52Position_0x66v52UDim2._0x66v52(1_0x66v5228_0x66v52_0x66v52)
+    _0x66v52BackgroundColor3_0x66v52C._0x178v69
+    _0x66v52Text_0x66v52"\215"
+    _0x66v52TextColor3_0x66v52C._0x172v31
+    _0x66v52Font_0x66v52Enum.Font.GothamBold
+    _0x66v52TextSize_0x66v5212
+    _0x66v52ZIndex_0x66v5228
+    _0x66v52Parent_0x66v52tb
+    _0x66v52xb_0x66v52)
+    _0x66v52MouseButton1Click:Connect(function()
+        _0x66v52Visible_0x66v52false
+    _0x66v52)
 
-    local sf = Instance.new("ScrollingFrame")
-    sf.Size = UDim2.new(1, -12, 1, -42)
-    sf.Position = UDim2.new(0, 6, 0, 38)
-    sf.BackgroundTransparency = 1
-    sf.ZIndex = 25
-    sf.Parent = mf
-    scroll(sf)
-    local lay = Instance.new("UIListLayout")
-    lay.Padding = UDim.new(0, 6)
-    lay.Parent = sf
+    local _0x7av39_0x66v52Instance._0x66v52("\083\099\114\111\108\108\105\110\103\070\114\097\109\101")
+    _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v5212_0x66v52_0x66v5242)
+    _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5238)
+    _0x66v52BackgroundTransparency_0x66v521
+    _0x66v52ZIndex_0x66v5225
+    _0x66v52Parent_0x66v52mf
+    scroll_0x66v52)
+    local _0x108v37_0x66v52Instance._0x66v52("\085\073\076\105\115\116\076\097\121\111\117\116")
+    _0x66v52.Padding_0x66v52UDim._0x66v52(_0x66v526)
+    _0x66v52.Parent_0x66v52sf
 
-    -- กล่องเร่งความเร็ว/แรงขับ
-    local revBox = Instance.new("Frame")
-    revBox.Size = UDim2.new(1, -6, 0, 72)
-    revBox.BackgroundColor3 = Color3.fromRGB(22, 8, 12)
-    revBox.BackgroundTransparency = 0.15
-    revBox.ZIndex = 25
-    revBox.Parent = sf
-    cr(revBox, 10)
-    sk(revBox, C.redBright, 1, 0.25)
+    
+    local _0x116v86_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x116v86.Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v52_0x66v5272)
+    _0x116v86.BackgroundColor3_0x66v52Color3.fromRGB_0x66v52_0x66v52, (0x6 + 0x6))
+    _0x116v86.BackgroundTransparency_0x66v520_0x66v52
+    _0x116v86.ZIndex_0x66v5225
+    _0x116v86.Parent_0x66v52sf
+    _0x66v52revBox, (0x5 + 0x5))
+    _0x66v52revBox_0x66v52.redBright_0x66v52_0x66v52_0x66v52)
 
-    local togRev = Instance.new("TextButton")
-    togRev.Size = UDim2.new(1, -12, 0, 26)
-    togRev.Position = UDim2.new(0, 6, 0, 6)
-    togRev.BackgroundColor3 = revBoostEnabled and C.green or C.redBright
-    togRev.Text = revBoostEnabled and "เร่งเครื่องรถ: ON" or "เร่งเครื่องรถ: OFF"
-    togRev.TextColor3 = C.white
-    togRev.Font = Enum.Font.GothamBold
-    togRev.TextSize = 10
-    togRev.ZIndex = 26
-    togRev.Parent = revBox
-    cr(togRev, 7)
+    local _0x117v56_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x117v56.Size_0x66v52UDim2._0x66v52(1_0x66v5212_0x66v52, (0xd + 0xd))
+    _0x117v56.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v526)
+    _0x117v56.BackgroundColor3_0x66v52revBoostEnabled _0x66v52_0x66v52green_0x66v52_0x66v52redBright
+    _0x117v56.Text_0x66v52revBoostEnabled _0x66v52 "\3648\3619\3656\3591\3648\3588\3619\3639\3656\3629\3591\3619\3606\058\032\079\078"_0x66v52 "\3648\3619\3656\3591\3648\3588\3619\3639\3656\3629\3591\3619\3606\058\032\079\070\070"
+    _0x117v56.TextColor3_0x66v52C._0x172v31
+    _0x117v56.Font_0x66v52Enum.Font.GothamBold
+    _0x117v56.TextSize_0x66v5210
+    _0x117v56.ZIndex_0x66v5226
+    _0x117v56.Parent_0x66v52revBox
+    _0x66v52togRev_0x66v52)
 
-    togRev.MouseButton1Click:Connect(function()
-        revBoostEnabled = not revBoostEnabled
-        togRev.BackgroundColor3 = revBoostEnabled and C.green or C.redBright
-        togRev.Text = revBoostEnabled and "เร่งเครื่องรถ: ON" or "เร่งเครื่องรถ: OFF"
-    end)
+    _0x117v56.MouseButton1Click:Connect(function()
+ _0xe3v66_0x66v52_0x66v52 _0xe3v66
+        _0x117v56.BackgroundColor3_0x66v52revBoostEnabled _0x66v52_0x66v52green_0x66v52_0x66v52redBright
+        _0x117v56.Text_0x66v52revBoostEnabled _0x66v52 "\3648\3619\3656\3591\3648\3588\3619\3639\3656\3629\3591\3619\3606\058\032\079\078"_0x66v52 "\3648\3619\3656\3591\3648\3588\3619\3639\3656\3629\3591\3619\3606\058\032\079\070\070"
+    _0x66v52)
 
-    local subB = Instance.new("TextButton")
-    subB.Size = UDim2.fromOffset(34, 26)
-    subB.Position = UDim2.new(0, 6, 0, 39)
-    subB.BackgroundColor3 = Color3.fromRGB(55, 10, 16)
-    subB.Text = "-"
-    subB.TextColor3 = C.white
-    subB.Font = Enum.Font.GothamBold
-    subB.TextSize = 14
-    subB.ZIndex = 26
-    subB.Parent = revBox
-    cr(subB, 6)
+    local _0x118v74_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x118v74.Size_0x66v52UDim2.fromOffset_0x66v52, (0xd + 0xd))
+    _0x118v74.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5239)
+    _0x118v74.BackgroundColor3_0x66v52Color3.fromRGB_0x66v52, (0x5 + 0x5), (0x8 + 0x8))
+    _0x118v74.Text_0x66v52"\045"
+    _0x118v74.TextColor3_0x66v52C._0x172v31
+    _0x118v74.Font_0x66v52Enum.Font.GothamBold
+    _0x118v74.TextSize_0x66v5214
+    _0x118v74.ZIndex_0x66v5226
+    _0x118v74.Parent_0x66v52revBox
+    _0x66v52subB_0x66v52)
 
-    local revDisp = Instance.new("TextLabel")
-    revDisp.Size = UDim2.new(1, -84, 0, 26)
-    revDisp.Position = UDim2.new(0, 42, 0, 39)
-    revDisp.BackgroundColor3 = Color3.fromRGB(12, 4, 6)
-    revDisp.Text = string.format("แรงเร่ง %.1fx (สูงสุด 50.0x)", revBoostMult)
-    revDisp.TextColor3 = C.gold
-    revDisp.Font = Enum.Font.GothamBold
-    revDisp.TextSize = 9.5
-    revDisp.ZIndex = 26
-    revDisp.Parent = revBox
-    cr(revDisp, 6)
+    local _0x119v80_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x119v80.Size_0x66v52UDim2._0x66v52(1_0x66v5284_0x66v52, (0xd + 0xd))
+    _0x119v80.Position_0x66v52UDim2._0x66v52(_0x66v5242_0x66v52, (0x13 + 0x14))
+    _0x119v80.BackgroundColor3_0x66v52Color3.fromRGB_0x66v52_0x66v52_0x66v52)
+    _0x119v80.Text_0x66v52string.format("\3649\3619\3591\3648\3619\3656\3591\032\037\046\049\102\120\032\040\3626\3641\3591\3626\3640\3604\032\053\048\046\048\120\041", _0xe4v60)
+    _0x119v80.TextColor3_0x66v52C._0x17av20
+    _0x119v80.Font_0x66v52Enum.Font.GothamBold
+    _0x119v80.TextSize_0x66v52_0x66v52
+    _0x119v80.ZIndex_0x66v5226
+    _0x119v80.Parent_0x66v52revBox
+    _0x66v52revDisp_0x66v52)
 
-    local addB = Instance.new("TextButton")
-    addB.Size = UDim2.fromOffset(34, 26)
-    addB.Position = UDim2.new(1, -40, 0, 39)
-    addB.BackgroundColor3 = Color3.fromRGB(55, 10, 16)
-    addB.Text = "+"
-    addB.TextColor3 = C.white
-    addB.Font = Enum.Font.GothamBold
-    addB.TextSize = 14
-    addB.ZIndex = 26
-    addB.Parent = revBox
-    cr(addB, 6)
+    local _0x11av52_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x11av52.Size_0x66v52UDim2.fromOffset_0x66v52, (0xd + 0xd))
+    _0x11av52.Position_0x66v52UDim2._0x66v52(1_0x66v5240_0x66v52, (0x13 + 0x14))
+    _0x11av52.BackgroundColor3_0x66v52Color3.fromRGB_0x66v52, (0x5 + 0x5), (0x8 + 0x8))
+    _0x11av52.Text_0x66v52"\043"
+    _0x11av52.TextColor3_0x66v52C._0x172v31
+    _0x11av52.Font_0x66v52Enum.Font.GothamBold
+    _0x11av52.TextSize_0x66v5214
+    _0x11av52.ZIndex_0x66v5226
+    _0x11av52.Parent_0x66v52revBox
+    _0x66v52addB_0x66v52)
 
-    local function syncRev(nv)
-        revBoostMult = math.clamp(math.floor(nv * 10 + 0.5) / 10, 1.0, 50.0)
-        revDisp.Text = string.format("แรงเร่ง %.1fx (สูงสุด 50.0x)", revBoostMult)
-    end
-    subB.MouseButton1Click:Connect(function()
-        local step = (revBoostMult > 10) and 2.5 or 1.0
-        syncRev(revBoostMult - step)
-    end)
-    addB.MouseButton1Click:Connect(function()
-        local step = (revBoostMult >= 10) and 2.5 or 1.0
-        syncRev(revBoostMult + step)
-    end)
+    local function _0x98v88(_0x99v71)
+ _0xe4v60_0x66v52math.clamp(math.floor_0x66v52_0x66v5210_0x66v52_0x66v52) / 10_0x66v52._0x66v52_0x66v520)
+        _0x119v80.Text_0x66v52string.format("\3649\3619\3591\3648\3619\3656\3591\032\037\046\049\102\120\032\040\3626\3641\3591\3626\3640\3604\032\053\048\046\048\120\041", _0xe4v60)
+    _0x66v52
+    _0x118v74.MouseButton1Click:Connect(function()
+        local _0xd6v21 = (revBoostMult_0x66v5210) _0x66v52_0x66v525_0x66v52_0x66v520
+        _0x98v88(revBoostMult_0x66v52step)
+    _0x66v52)
+    _0x11av52.MouseButton1Click:Connect(function()
+        local _0xd6v21 = (_0xe4v60 >= (0x5 + 0x5)) _0x66v52_0x66v525_0x66v52_0x66v520
+        _0x98v88(revBoostMult_0x66v52step)
+    _0x66v52)
 
-    local function mkMahaBtn(txt, getState, toggleFn)
-        local b = Instance.new("TextButton")
-        b.Size = UDim2.new(1, -6, 0, 32)
-        b.BackgroundColor3 = getState() and C.green or Color3.fromRGB(32, 9, 14)
-        b.Text = txt .. ": " .. (getState() and "ON" or "OFF")
-        b.TextColor3 = C.white
-        b.Font = Enum.Font.GothamBold
-        b.TextSize = 10
-        b.ZIndex = 26
-        b.Parent = sf
-        cr(b, 8)
-        sk(b, C.redBright, 1, 0.25)
-        b.MouseButton1Click:Connect(function()
-            local ns = toggleFn()
-            b.BackgroundColor3 = ns and C.green or Color3.fromRGB(32, 9, 14)
-            b.Text = txt .. ": " .. (ns and "ON" or "OFF")
-        end)
-    end
+    local function _0x9av90(_0x9bv62, _0x9cv31, _0x9dv89)
+        local _0x75v59_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+        _0x75v59.Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v52_0x66v5232)
+        _0x75v59.BackgroundColor3_0x66v52getState_0x66v52_0x66v52_0x66v52green_0x66v52 Color3.fromRGB_0x66v52_0x66v52, (0x7 + 0x7))
+        _0x75v59.Text_0x66v52_0x66v52 .. "\058\032" .. (getState_0x66v52_0x66v52 "\079\078"_0x66v52 "\079\070\070")
+        _0x75v59.TextColor3_0x66v52C._0x172v31
+        _0x75v59.Font_0x66v52Enum.Font.GothamBold
+        _0x75v59.TextSize_0x66v5210
+        _0x75v59.ZIndex_0x66v5226
+        _0x75v59.Parent_0x66v52sf
+        _0x66v52_0x66v528)
+        _0x66v52_0x66v52C.redBright_0x66v52_0x66v52_0x66v52)
+        _0x75v59.MouseButton1Click:Connect(function()
+            local _0x11bv83_0x66v52toggleFn()
+            _0x75v59.BackgroundColor3_0x66v52_0x66v52_0x66v52_0x66v52green_0x66v52 Color3.fromRGB_0x66v52_0x66v52, (0x7 + 0x7))
+            _0x75v59.Text_0x66v52_0x66v52 .. "\058\032" .. (_0x66v52_0x66v52 "\079\078"_0x66v52 "\079\070\070")
+        _0x66v52)
+    _0x66v52
 
-    mkMahaBtn("รถถอยหลังแรง", function() return reverseBoostEnabled end, function()
-        reverseBoostEnabled = not reverseBoostEnabled
-        return reverseBoostEnabled
-    end)
+    _0x9av90("\3619\3606\3606\3629\3618\3627\3621\3633\3591\3649\3619\3591", function_0x66v52return _0xe5v58 _0x66v52, function()
+ _0xe5v58_0x66v52_0x66v52 _0xe5v58
+        return _0xe5v58
+    _0x66v52)
 
-    mkMahaBtn("รถลอยเหนือพื้น", function() return carFloatEnabled end, function()
-        carFloatEnabled = not carFloatEnabled
-        if not carFloatEnabled then
-            local m, _, rp = getActiveVehicle()
-            clearAntiFlipGyro(m, rp)
-        end
-        return carFloatEnabled
-    end)
+    _0x9av90("\3619\3606\3621\3629\3618\3648\3627\3609\3639\3629\3614\3639\3657\3609", function_0x66v52return _0xe6v46 _0x66v52, function()
+ _0xe6v46_0x66v52_0x66v52 _0xe6v46
+        _0x66v52_0x66v52 _0xe6v46 then
+            local _0x11cv53, _0x11dv88, _0x180v51_0x66v52getActiveVehicle()
+            _0x88v57(_0x66v52rp)
+        _0x66v52
+        return _0xe6v46
+    _0x66v52)
 
-    mkMahaBtn("กันชน & กันรถล้ม", function() return bumperGuardEnabled end, function()
-        bumperGuardEnabled = not bumperGuardEnabled
-        return bumperGuardEnabled
-    end)
+    _0x9av90("\3585\3633\3609\3594\3609\032\038\032\3585\3633\3609\3619\3606\3621\3657\3617", function_0x66v52return _0xe8v78 _0x66v52, function()
+ _0xe8v78_0x66v52_0x66v52 _0xe8v78
+        return _0xe8v78
+    _0x66v52)
 
-    mkMahaBtn("ล็อกไม่ให้รถคว่ำ", function() return antiFlipEnabled end, function()
-        antiFlipEnabled = not antiFlipEnabled
-        return antiFlipEnabled
-    end)
-end
+    _0x9av90("\3621\3655\3629\3585\3652\3617\3656\3651\3627\3657\3619\3606\3588\3623\3656\3635", function_0x66v52return _0xe9v70 _0x66v52, function()
+ _0xe9v70_0x66v52_0x66v52 _0xe9v70
+        return _0xe9v70
+    _0x66v52)
+_0x66v52
 
-RunService.Heartbeat:Connect(function(dt)
-    local model, seat, rp = getActiveVehicle()
-    if model and seat and rp then
-        safeCall(function()
-            applyAntiFlipAndBumper(model, seat, rp, dt)
-            applyThrottleAndRev(model, seat, rp, dt)
-        end)
-    end
-end)
+_0xb7v68.Heartbeat:Connect(function(_0x8dv14)
+    local _0x89v34, _0x8cv55, _0x180v51_0x66v52getActiveVehicle()
+    _0x66v52model _0x66v52 _0x8cv55 _0x66v52_0x66v52 then
+        _0x64v42(function()
+            _0x8bv59(_0x89v34, _0x8cv55, _0x180v51, _0x8dv14)
+            _0x8ev90(_0x89v34, _0x8cv55, _0x180v51, _0x8dv14)
+        _0x66v52)
+    _0x66v52
+_0x66v52)
 
-RunService.RenderStepped:Connect(function()
-    if not (noclipEnabled or speedHackEnabled or aimEnabled) then return end
-    safeCall(function()
-        local activeCam = workspace.CurrentCamera
-        if noclipEnabled and LP.Character then
-            for _, p in ipairs(LP.Character:GetDescendants()) do
-                if p:IsA("BasePart") then p.CanCollide = false end
-            end
-        end
-        if speedHackEnabled and LP.Character then
-            local hum = LP.Character:FindFirstChildOfClass("Humanoid")
-            local safeWalk = math.min(walkSpeedVal, 32)
-            if hum and hum.WalkSpeed ~= safeWalk then
-                hum.WalkSpeed = safeWalk
-            end
-        end
-        if aimEnabled and activeCam then
-            local best, bestDist = nil, aimFov
-            local mousePos = UserInputService:GetMouseLocation()
-            for _, p in ipairs(Players:GetPlayers()) do
-                if p ~= LP and p.Character and p.Character:FindFirstChild("Head") then
-                    local sp, vis = activeCam:WorldToScreenPoint(p.Character.Head.Position)
-                    if vis then
-                        local d = (Vector2.new(sp.X, sp.Y) - mousePos).Magnitude
-                        if d < bestDist then
-                            bestDist = d
-                            best = p.Character.Head
-                        end
-                    end
-                end
-            end
-            if best then
-                activeCam.CFrame = activeCam.CFrame:Lerp(CFrame.new(activeCam.CFrame.Position, best.Position), math.clamp(aimSmooth, 0.05, 0.4))
-            end
-        end
-    end)
-end)
+_0xb7v68.RenderStepped:Connect(function()
+    _0x66v52_0x66v52 (noclipEnabled_0x66v52 speedHackEnabled_0x66v52 _0xdcv58) then return _0x66v52
+    _0x64v42(function()
+        local _0x11ev77_0x66v52workspace.CurrentCamera
+        _0x66v52noclipEnabled _0x66v52_0x66v52.Character then
+            _0x66v52 _0x66v52p_0x66v52 ipairs_0x66v52.Character:GetDescendants()) do
+                _0x66v52p:_0x66v52("\066\097\115\101\080\097\114\116") then_0x66v52CanCollide_0x66v52false _0x66v52
+            _0x66v52
+        _0x66v52
+        _0x66v52speedHackEnabled _0x66v52_0x66v52.Character then
+            local _0xebv83_0x66v52_0x66v52Character:FindFirstChildOfClass("\072\117\109\097\110\111\105\100")
+            local _0x11fv83_0x66v52math._0x66v52(_0xe2v30, (0x10 + 0x10))
+            _0x66v52_0x66v52 _0x66v52 _0x66v52.WalkSpeed ~= _0x11fv83 then
+                _0x66v52.WalkSpeed_0x66v52safeWalk
+            _0x66v52
+        _0x66v52
+        _0x66v52aimEnabled _0x66v52 _0x11ev77 then
+            local _0x120v80, _0x181v86_0x66v52_0x66v52, _0xddv37
+            local _0x122v80_0x66v52UserInputService:GetMouseLocation()
+            _0x66v52 _0x66v52p_0x66v52 ipairs(_0xb4v93:GetPlayers()) do
+                _0x66v52p ~= _0x66v52_0x66v52_0x66v52Character _0x66v52_0x66v52Character:FindFirstChild("\072\101\097\100") then
+                    local _0x123v73, _0x182v92_0x66v52activeCam:WorldToScreenPoint_0x66v52Character.Head._0x17dv92)
+                    _0x66v52_0x66v52 then
+                        local _0x6cv43 = (Vector2._0x66v52_0x66v52._0x66v52_0x66v52Y) - _0x122v80).Magnitude
+                        _0x66v52d_0x66v52bestDist then
+ _0x121v12_0x66v52d
+ _0x120v80_0x66v52p.Character.Head
+                        _0x66v52
+                    _0x66v52
+                _0x66v52
+            _0x66v52
+            _0x66v52best then
+                _0x11ev77.CFrame_0x66v52activeCam.CFrame:Lerp(CFrame._0x66v52(_0x11ev77.CFrame._0x17dv92, _0x120v80.Position_0x66v52math.clamp(aimSmooth_0x66v52_0x66v52_0x66v52.4))
+            _0x66v52
+        _0x66v52
+    _0x66v52)
+_0x66v52)
 
--- ============================================================
--- MAIN HUB BUILDER
--- ============================================================
-local function buildMainHub(selectedMap, launchFn)
-    local oldMain = PG:FindFirstChild("128KitHub")
-    if oldMain then oldMain:Destroy() end
 
-    local SG = Instance.new("ScreenGui")
-    SG.Name = "128KitHub"
-    SG.ResetOnSpawn = false
-    SG.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    SG.IgnoreGuiInset = true
-    SG.Parent = PG
 
-    local ToggleImgBtn = Instance.new("ImageButton")
-    ToggleImgBtn.Size = UDim2.fromOffset(48, 48)
-    ToggleImgBtn.Position = UDim2.fromOffset(18, 220)
-    ToggleImgBtn.BackgroundColor3 = C.pDark
-    ToggleImgBtn.ImageColor3 = C.white
-    ToggleImgBtn.ImageTransparency = 0
-    ToggleImgBtn.ScaleType = Enum.ScaleType.Crop
-    ToggleImgBtn.AutoButtonColor = false
-    ToggleImgBtn.ZIndex = 70
-    ToggleImgBtn.Parent = SG
-    cr(ToggleImgBtn, 999)
-    sk(ToggleImgBtn, C.pAccent, 1.8, 0.1)
-    bindReliableAssetImage(ToggleImgBtn, ICON_ID, false, 150)
 
-    local BW, BH = 376, 248
-    local HH, TH = 42, 30
+local function _0x9ev13(_0x9fv33, _0xa0v67)
+    local _0x125v66_0x66v52_0x66v52FindFirstChild("\049\050\056\075\105\116\072\117\098")
+    _0x66v52oldMain then _0x125v66:Destroy_0x66v52_0x66v52
 
-    local Main = Instance.new("Frame")
-    Main.Size = UDim2.fromOffset(BW, BH)
-    Main.Position = UDim2.fromOffset(75, 85)
-    Main.BackgroundColor3 = C.bg
-    Main.ClipsDescendants = true
-    Main.Active = true
-    Main.ZIndex = 10
-    Main.Parent = SG
-    cr(Main, 14)
-    sk(Main, C.pAccent, 1.5, 0.15)
-    gd3(Main, C.bgDark, C.bg, Color3.fromRGB(18,8,28), 135)
+    local _0x126v48_0x66v52Instance._0x66v52("\083\099\114\101\101\110\071\117\105")
+    _0x66v52Name_0x66v52"\049\050\056\075\105\116\072\117\098"
+    _0x66v52ResetOnSpawn_0x66v52false
+    _0x66v52ZIndexBehavior_0x66v52Enum.ZIndexBehavior.Sibling
+    _0x66v52IgnoreGuiInset_0x66v52true
+    _0x66v52Parent_0x66v52PG
 
-    local UIScale = Instance.new("UIScale")
-    UIScale.Scale = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled) and 0.92 or 1
-    UIScale.Parent = Main
+    local _0x127v32_0x66v52Instance._0x66v52("\073\109\097\103\101\066\117\116\116\111\110")
+    _0x127v32.Size_0x66v52UDim2.fromOffset_0x66v52, (0x18 + 0x18))
+    _0x127v32.Position_0x66v52UDim2.fromOffset_0x66v52, _0x66v52)
+    _0x127v32.BackgroundColor3_0x66v52C._0x16ev40
+    _0x127v32.ImageColor3_0x66v52C._0x172v31
+    _0x127v32.ImageTransparency_0x66v520
+    _0x127v32.ScaleType_0x66v52Enum.ScaleType.Crop
+    _0x127v32.AutoButtonColor_0x66v52false
+    _0x127v32.ZIndex_0x66v5270
+    _0x127v32.Parent_0x66v52SG
+    _0x66v52ToggleImgBtn, _0x66v52)
+    _0x66v52ToggleImgBtn_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
+    _0x7dv37(_0x127v32, _0xc2v37, false, _0x66v52)
 
-    local function toggleMainVisibility()
-        Main.Visible = not Main.Visible
-    end
-    bindDrag(ToggleImgBtn, ToggleImgBtn, toggleMainVisibility)
-    UserInputService.InputBegan:Connect(function(i, g)
-        if g then return end
-        if i.KeyCode == Enum.KeyCode.RightShift then toggleMainVisibility() end
-    end)
+    local _0x128v90, _0x183v84_0x66v52_0x66v52, _0x66v52
+    local _0x12av45, _0x184v51_0x66v5242, (0xf + 0xf)
 
-    local Hdr = Instance.new("Frame")
-    Hdr.Size = UDim2.new(1, 0, 0, HH)
-    Hdr.BackgroundColor3 = C.pDark
-    Hdr.BorderSizePixel = 0
-    Hdr.ZIndex = 15
-    Hdr.Parent = Main
-    gd3(Hdr, C.pDark, Color3.fromRGB(70,26,120), Color3.fromRGB(50,18,90), 95)
-    bindDrag(Main, Hdr)
+    local _0x12cv52_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x12cv52.Size_0x66v52UDim2.fromOffset_0x66v52, _0x183v84)
+    _0x12cv52.Position_0x66v52UDim2.fromOffset_0x66v52, (0x2a + 0x2b))
+    _0x12cv52.BackgroundColor3_0x66v52C_0x66v52
+    _0x12cv52.ClipsDescendants_0x66v52true
+    _0x12cv52.Active_0x66v52true
+    _0x12cv52.ZIndex_0x66v5210
+    _0x12cv52.Parent_0x66v52SG
+    _0x66v52Main, (0x7 + 0x7))
+    _0x66v52Main_0x66v52.pAccent_0x66v52._0x66v520_0x66v52)
+    _0x66v52(Main_0x66v52.bgDark_0x66v52_0x66v52, Color3.fromRGB_0x66v52_0x66v5228_0x66v52_0x66v52)
 
-    local HdrGlow = Instance.new("Frame")
-    HdrGlow.Size = UDim2.new(1, 0, 0, 1)
-    HdrGlow.Position = UDim2.new(0, 0, 1, -1)
-    HdrGlow.BackgroundColor3 = C.pAccent
-    HdrGlow.BorderSizePixel = 0
-    HdrGlow.ZIndex = 16
-    HdrGlow.Parent = Hdr
-    gd3(HdrGlow, A1, A2, A3, 0)
+    local _0x12dv72_0x66v52Instance._0x66v52("\085\073\083\099\097\108\101")
+    _0x12dv72.Scale = (_0xb6v43.TouchEnabled _0x66v52 _0x66v52 _0xb6v43.KeyboardEnabled) _0x66v52_0x66v52_0x66v52_0x66v521
+    _0x12dv72.Parent_0x66v52Main
 
-    local TitleLbl = Instance.new("TextLabel")
-    TitleLbl.Text = "128K!t Hub • " .. tostring(selectedMap or "Menu")
-    TitleLbl.Size = UDim2.new(1, -76, 1, -16)
-    TitleLbl.Position = UDim2.new(0, 12, 0, 4)
-    TitleLbl.BackgroundTransparency = 1
-    TitleLbl.TextColor3 = C.white
-    TitleLbl.Font = Enum.Font.GothamBlack
-    TitleLbl.TextSize = 12.5
-    TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
-    TitleLbl.ZIndex = 16
-    TitleLbl.Parent = Hdr
+    local function _0xa1v62()
+        _0x12cv52.Visible_0x66v52_0x66v52 _0x12cv52.Visible
+    _0x66v52
+    _0x81v78(_0x127v32, _0x127v32, _0xa1v62)
+    _0xb6v43.InputBegan:Connect(function(_0xa2v97, _0xa3v21)
+        _0x66v52g then return _0x66v52
+        _0x66v52i.KeyCode == Enum.KeyCode.RightShift then toggleMainVisibility_0x66v52_0x66v52
+    _0x66v52)
 
-    local CredL = Instance.new("TextLabel")
-    CredL.Text = "Developer by. 128K!t Hub"
-    CredL.Size = UDim2.new(1, -76, 0, 12)
-    CredL.Position = UDim2.new(0, 12, 1, -15)
-    CredL.BackgroundTransparency = 1
-    CredL.TextColor3 = C.pLight
-    CredL.Font = Enum.Font.Gotham
-    CredL.TextSize = 9
-    CredL.TextXAlignment = Enum.TextXAlignment.Left
-    CredL.ZIndex = 16
-    CredL.Parent = Hdr
+    local _0x12ev81_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x66v52.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v52HH)
+    _0x66v52.BackgroundColor3_0x66v52C._0x16ev40
+    _0x66v52.BorderSizePixel_0x66v520
+    _0x66v52.ZIndex_0x66v5215
+    _0x66v52.Parent_0x66v52Main
+    _0x66v52(_0x66v52_0x66v52._0x16ev40, Color3.fromRGB_0x66v52_0x66v52,_0x66v52_0x66v52Color3.fromRGB_0x66v52_0x66v52_0x66v52_0x66v5295)
+    _0x81v78(_0x12cv52, _0x66v52)
 
-    local MinBtn = Instance.new("TextButton")
-    MinBtn.Size = UDim2.fromOffset(24, 24)
-    MinBtn.Position = UDim2.new(1, -32, 0.5, -12)
-    MinBtn.BackgroundColor3 = C.pMid
-    MinBtn.Text = "−"
-    MinBtn.TextColor3 = C.white
-    MinBtn.Font = Enum.Font.GothamBold
-    MinBtn.TextSize = 16
-    MinBtn.AutoButtonColor = false
-    MinBtn.ZIndex = 17
-    MinBtn.Parent = Hdr
-    cr(MinBtn, 6)
+    local _0x12fv92_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x12fv92.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v521)
+    _0x12fv92.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v521_0x66v521)
+    _0x12fv92.BackgroundColor3_0x66v52C._0x171v97
+    _0x12fv92.BorderSizePixel_0x66v520
+    _0x12fv92.ZIndex_0x66v5216
+    _0x12fv92.Parent_0x66v52_0x66v52
+    _0x66v52(_0x12fv92, _0xc5v78, _0xc6v36, A3_0x66v52)
 
-    local TabBar = Instance.new("Frame")
-    TabBar.Size = UDim2.new(1, -12, 0, TH)
-    TabBar.Position = UDim2.new(0, 6, 0, HH + 6)
-    TabBar.BackgroundColor3 = C.bgDark
-    TabBar.ZIndex = 15
-    TabBar.Parent = Main
-    cr(TabBar, 8)
-    sk(TabBar, C.pAccent, 1, 0.5)
+    local _0x130v31_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x130v31.Text_0x66v52"\049\050\056\075\033\116\032\072\117\098\032\8226\032" .. tostring(selectedMap_0x66v52 "\077\101\110\117")
+    _0x130v31.Size_0x66v52UDim2._0x66v52(1_0x66v5276_0x66v52_0x66v5216)
+    _0x130v31.Position_0x66v52UDim2._0x66v52(_0x66v5212_0x66v52_0x66v52)
+    _0x130v31.BackgroundTransparency_0x66v521
+    _0x130v31.TextColor3_0x66v52C._0x172v31
+    _0x130v31.Font_0x66v52Enum.Font.GothamBlack
+    _0x130v31.TextSize_0x66v52_0x66v525
+    _0x130v31.TextXAlignment_0x66v52Enum.TextXAlignment.Left
+    _0x130v31.ZIndex_0x66v5216
+    _0x130v31.Parent_0x66v52_0x66v52
 
-    local TBL = Instance.new("UIListLayout")
-    TBL.FillDirection = Enum.FillDirection.Horizontal
-    TBL.Padding = UDim.new(0, 4)
-    TBL.HorizontalAlignment = Enum.HorizontalAlignment.Center
-    TBL.VerticalAlignment = Enum.VerticalAlignment.Center
-    TBL.Parent = TabBar
+    local _0x131v79_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x131v79.Text_0x66v52"\068\101\118\101\108\111\112\101\114\032\098\121\046\032\049\050\056\075\033\116\032\072\117\098"
+    _0x131v79.Size_0x66v52UDim2._0x66v52(1_0x66v5276_0x66v52, (0x6 + 0x6))
+    _0x131v79.Position_0x66v52UDim2._0x66v52(_0x66v5212_0x66v52_0x66v5215)
+    _0x131v79.BackgroundTransparency_0x66v521
+    _0x131v79.TextColor3_0x66v52C._0x170v58
+    _0x131v79.Font_0x66v52Enum.Font.Gotham
+    _0x131v79.TextSize_0x66v529
+    _0x131v79.TextXAlignment_0x66v52Enum.TextXAlignment.Left
+    _0x131v79.ZIndex_0x66v5216
+    _0x131v79.Parent_0x66v52_0x66v52
 
-    local tabKeys = {"hello", "main", "setting"}
-    local tabBtns = {}
-    for _, k in ipairs(tabKeys) do
-        local b = Instance.new("TextButton")
-        b.Size = UDim2.new(0.32, 0, 0, 22)
-        b.BackgroundColor3 = C.pDark
-        b.Text = string.upper(k)
-        b.TextColor3 = C.dim
-        b.Font = Enum.Font.GothamBold
-        b.TextSize = 10
-        b.AutoButtonColor = false
-        b.ZIndex = 16
-        b.Parent = TabBar
-        cr(b, 5)
-        tabBtns[k] = b
-    end
+    local _0x132v95_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x132v95.Size_0x66v52UDim2.fromOffset_0x66v52, (0xc + 0xc))
+    _0x132v95.Position_0x66v52UDim2._0x66v52(1_0x66v5232_0x66v52.5_0x66v5212)
+    _0x132v95.BackgroundColor3_0x66v52C._0x16fv95
+    _0x132v95.Text_0x66v52"\8722"
+    _0x132v95.TextColor3_0x66v52C._0x172v31
+    _0x132v95.Font_0x66v52Enum.Font.GothamBold
+    _0x132v95.TextSize_0x66v5216
+    _0x132v95.AutoButtonColor_0x66v52false
+    _0x132v95.ZIndex_0x66v5217
+    _0x132v95.Parent_0x66v52_0x66v52
+    _0x66v52MinBtn_0x66v52)
 
-    local ContentTop = HH + TH + 12
-    local Content = Instance.new("Frame")
-    Content.Size = UDim2.new(1, -12, 1, -(ContentTop + 8))
-    Content.Position = UDim2.new(0, 6, 0, ContentTop)
-    Content.BackgroundTransparency = 1
-    Content.ClipsDescendants = true
-    Content.ZIndex = 15
-    Content.Parent = Main
+    local _0x133v66_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x133v66.Size_0x66v52UDim2._0x66v52(1_0x66v5212_0x66v52, _0x184v51)
+    _0x133v66.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v52HH_0x66v526)
+    _0x133v66.BackgroundColor3_0x66v52C._0x16cv47
+    _0x133v66.ZIndex_0x66v5215
+    _0x133v66.Parent_0x66v52Main
+    _0x66v52TabBar_0x66v52)
+    _0x66v52TabBar_0x66v52.pAccent_0x66v52_0x66v52.5)
 
-    -- TAB 1: HELLO
-    local HellSF = Instance.new("ScrollingFrame")
-    HellSF.Size = UDim2.new(1, 0, 1, 0)
-    HellSF.BackgroundTransparency = 1
-    HellSF.ZIndex = 16
-    HellSF.Parent = Content
-    scroll(HellSF)
-    local HL = Instance.new("UIListLayout") HL.Padding = UDim.new(0, 7) HL.Parent = HellSF
-    local HP = Instance.new("UIPadding") HP.PaddingTop = UDim.new(0, 3) HP.PaddingBottom = UDim.new(0, 8) HP.PaddingLeft = UDim.new(0, 4) HP.PaddingRight = UDim.new(0, 10) HP.Parent = HellSF
+    local _0x134v36_0x66v52Instance._0x66v52("\085\073\076\105\115\116\076\097\121\111\117\116")
+    _0x66v52.FillDirection_0x66v52Enum.FillDirection.Horizontal
+    _0x66v52.Padding_0x66v52UDim._0x66v52(_0x66v524)
+    _0x66v52.HorizontalAlignment_0x66v52Enum.HorizontalAlignment.Center
+    _0x66v52.VerticalAlignment_0x66v52Enum.VerticalAlignment.Center
+    _0x66v52.Parent_0x66v52TabBar
 
-    local PCard = Instance.new("Frame")
-    PCard.Size = UDim2.new(1, 0, 0, 82)
-    PCard.BackgroundColor3 = C.card
-    PCard.ZIndex = 16
-    PCard.Parent = HellSF
-    cr(PCard, 10)
-    sk(PCard, C.pAccent, 1.2, 0.4)
+    local _0x135v22 = {"\104\101\108\108\111", "\109\097\105\110", "\115\101\116\116\105\110\103"}
+    local _0x136v87 = {}
+    _0x66v52 _0x66v52k_0x66v52 ipairs(_0x135v22) do
+        local _0x75v59_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+        _0x75v59.Size_0x66v52UDim2._0x66v52_0x66v5232_0x66v52_0x66v52, (0xb + 0xb))
+        _0x75v59.BackgroundColor3_0x66v52C._0x16ev40
+        _0x75v59.Text_0x66v52string.upper(_0xa7v99)
+        _0x75v59.TextColor3_0x66v52C._0x66v52
+        _0x75v59.Font_0x66v52Enum.Font.GothamBold
+        _0x75v59.TextSize_0x66v5210
+        _0x75v59.AutoButtonColor_0x66v52false
+        _0x75v59.ZIndex_0x66v5216
+        _0x75v59.Parent_0x66v52TabBar
+        _0x66v52_0x66v525)
+        _0x136v87[_0xa7v99] = _0x75v59
+    _0x66v52
 
-    local AvFrame = Instance.new("Frame")
-    AvFrame.Size = UDim2.fromOffset(58, 58)
-    AvFrame.Position = UDim2.new(0, 12, 0.5, -29)
-    AvFrame.BackgroundColor3 = C.white
-    AvFrame.ZIndex = 17
-    AvFrame.Parent = PCard
-    cr(AvFrame, 999)
-    if isOwner then
-        gd(AvFrame, C.red, C.orange, 45)
+    local _0x137v34_0x66v52HH_0x66v52TH_0x66v5212
+    local _0x138v29_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x138v29.Size_0x66v52UDim2._0x66v52(1_0x66v5212_0x66v52, -(ContentTop_0x66v528))
+    _0x138v29.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v52ContentTop)
+    _0x138v29.BackgroundTransparency_0x66v521
+    _0x138v29.ClipsDescendants_0x66v52true
+    _0x138v29.ZIndex_0x66v5215
+    _0x138v29.Parent_0x66v52Main
+
+    
+    local _0x139v34_0x66v52Instance._0x66v52("\083\099\114\111\108\108\105\110\103\070\114\097\109\101")
+    _0x139v34.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x139v34.BackgroundTransparency_0x66v521
+    _0x139v34.ZIndex_0x66v5216
+    _0x139v34.Parent_0x66v52Content
+    _0x79v10(_0x139v34)
+    local _0x13av22_0x66v52Instance._0x66v52("\085\073\076\105\115\116\076\097\121\111\117\116") _0x66v52Padding_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52Parent_0x66v52HellSF
+    local _0x13bv38_0x66v52Instance._0x66v52("\085\073\080\097\100\100\105\110\103") _0x66v52PaddingTop_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52PaddingBottom_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52PaddingLeft_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52PaddingRight_0x66v52UDim._0x66v52(_0x66v5210) _0x66v52Parent_0x66v52HellSF
+
+    local _0x13cv74_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x13cv74.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5282)
+    _0x13cv74.BackgroundColor3_0x66v52C._0x14bv34
+    _0x13cv74.ZIndex_0x66v5216
+    _0x13cv74.Parent_0x66v52HellSF
+    _0x66v52PCard, (0x5 + 0x5))
+    _0x66v52PCard_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
+
+    local _0x13dv59_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x13dv59.Size_0x66v52UDim2.fromOffset_0x66v52, (0x1d + 0x1d))
+    _0x13dv59.Position_0x66v52UDim2._0x66v52(_0x66v5212_0x66v52.5_0x66v5229)
+    _0x13dv59.BackgroundColor3_0x66v52C._0x172v31
+    _0x13dv59.ZIndex_0x66v5217
+    _0x13dv59.Parent_0x66v52PCard
+    _0x66v52AvFrame, _0x66v52)
+    _0x66v52isOwner then
+        _0x66v52AvFrame_0x66v52._0x66v52_0x66v52._0x179v80, (0x16 + 0x17))
     else
-        sk(AvFrame, C.green, 2, 0.1)
-    end
+        _0x66v52AvFrame_0x66v52.green_0x66v52_0x66v52.1)
+    _0x66v52
 
-    local AvImg = Instance.new("ImageLabel")
-    AvImg.Size = UDim2.new(1, -6, 1, -6)
-    AvImg.Position = UDim2.new(0, 3, 0, 3)
-    AvImg.BackgroundTransparency = 1
-    AvImg.ImageColor3 = C.white
-    AvImg.ZIndex = 18
-    AvImg.Parent = AvFrame
-    cr(AvImg, 999)
-    bindReliableAssetImage(AvImg, ICON_ID, true, 150)
+    local _0x13ev33_0x66v52Instance._0x66v52("\073\109\097\103\101\076\097\098\101\108")
+    _0x13ev33.Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v521_0x66v526)
+    _0x13ev33.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v523)
+    _0x13ev33.BackgroundTransparency_0x66v521
+    _0x13ev33.ImageColor3_0x66v52C._0x172v31
+    _0x13ev33.ZIndex_0x66v5218
+    _0x13ev33.Parent_0x66v52AvFrame
+    _0x66v52AvImg, _0x66v52)
+    _0x7dv37(_0x13ev33, _0xc2v37, true, _0x66v52)
 
-    local DispL = Instance.new("TextLabel")
-    DispL.Text = LP.DisplayName
-    DispL.Size = UDim2.new(1, -162, 0, 20)
-    DispL.Position = UDim2.new(0, 78, 0, 14)
-    DispL.BackgroundTransparency = 1
-    DispL.TextColor3 = C.white
-    DispL.Font = Enum.Font.GothamBlack
-    DispL.TextSize = 13
-    DispL.TextXAlignment = Enum.TextXAlignment.Left
-    DispL.ZIndex = 17
-    DispL.Parent = PCard
+    local _0x13fv37_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x13fv37.Text_0x66v52_0x66v52DisplayName
+    _0x13fv37.Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v52_0x66v52, (0xa + 0xa))
+    _0x13fv37.Position_0x66v52UDim2._0x66v52(_0x66v5278_0x66v52, (0x7 + 0x7))
+    _0x13fv37.BackgroundTransparency_0x66v521
+    _0x13fv37.TextColor3_0x66v52C._0x172v31
+    _0x13fv37.Font_0x66v52Enum.Font.GothamBlack
+    _0x13fv37.TextSize_0x66v5213
+    _0x13fv37.TextXAlignment_0x66v52Enum.TextXAlignment.Left
+    _0x13fv37.ZIndex_0x66v5217
+    _0x13fv37.Parent_0x66v52PCard
 
-    local UserL = Instance.new("TextLabel")
-    UserL.Text = "@" .. LP.Name .. "  |  " .. tostring(selectedMap or "-")
-    UserL.Size = UDim2.new(1, -162, 0, 16)
-    UserL.Position = UDim2.new(0, 78, 0, 36)
-    UserL.BackgroundTransparency = 1
-    UserL.TextColor3 = C.dim
-    UserL.Font = Enum.Font.Gotham
-    UserL.TextSize = 9.5
-    UserL.TextXAlignment = Enum.TextXAlignment.Left
-    UserL.ZIndex = 17
-    UserL.Parent = PCard
+    local _0x140v47_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x140v47.Text_0x66v52"\064" .. _0x66v52Name .. "\032\032\124\032\032" .. tostring(selectedMap_0x66v52 "\045")
+    _0x140v47.Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v52_0x66v52, (0x8 + 0x8))
+    _0x140v47.Position_0x66v52UDim2._0x66v52(_0x66v5278_0x66v52, (0x12 + 0x12))
+    _0x140v47.BackgroundTransparency_0x66v521
+    _0x140v47.TextColor3_0x66v52C._0x66v52
+    _0x140v47.Font_0x66v52Enum.Font.Gotham
+    _0x140v47.TextSize_0x66v52_0x66v52
+    _0x140v47.TextXAlignment_0x66v52Enum.TextXAlignment.Left
+    _0x140v47.ZIndex_0x66v5217
+    _0x140v47.Parent_0x66v52PCard
 
-    local Badge = Instance.new("Frame")
-    Badge.Size = UDim2.fromOffset(72, 24)
-    Badge.Position = UDim2.new(1, -82, 0.5, -12)
-    Badge.ZIndex = 17
-    Badge.Parent = PCard
-    cr(Badge, 6)
-    if isOwner then gd(Badge, C.red, C.orange, 90) else gd(Badge, Color3.fromRGB(20,110,55), Color3.fromRGB(110,240,160), 90) end
+    local _0x141v56_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x141v56.Size_0x66v52UDim2.fromOffset_0x66v52, (0xc + 0xc))
+    _0x141v56.Position_0x66v52UDim2._0x66v52(1_0x66v5282_0x66v52.5_0x66v5212)
+    _0x141v56.ZIndex_0x66v5217
+    _0x141v56.Parent_0x66v52PCard
+    _0x66v52Badge_0x66v52)
+    _0x66v52isOwner then_0x66v52(Badge_0x66v52._0x66v52_0x66v52._0x179v80, (0x2d + 0x2d)) else_0x66v52(_0x141v56, Color3.fromRGB_0x66v52,_0x66v52_0x66v52_0x66v52Color3.fromRGB(_0x66v52,_0x66v52,_0x66v52_0x66v5290) _0x66v52
 
-    local BadgeL = Instance.new("TextLabel")
-    BadgeL.Text = isOwner and "OWNER" or "MEMBER"
-    BadgeL.Size = UDim2.new(1, 0, 1, 0)
-    BadgeL.BackgroundTransparency = 1
-    BadgeL.TextColor3 = C.white
-    BadgeL.Font = Enum.Font.GothamBold
-    BadgeL.TextSize = 9.5
-    BadgeL.ZIndex = 18
-    BadgeL.Parent = Badge
+    local _0x142v32_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x142v32.Text_0x66v52isOwner _0x66v52 "\079\087\078\069\082"_0x66v52 "\077\069\077\066\069\082"
+    _0x142v32.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x142v32.BackgroundTransparency_0x66v521
+    _0x142v32.TextColor3_0x66v52C._0x172v31
+    _0x142v32.Font_0x66v52Enum.Font.GothamBold
+    _0x142v32.TextSize_0x66v52_0x66v52
+    _0x142v32.ZIndex_0x66v5218
+    _0x142v32.Parent_0x66v52Badge
 
-    local QuickCard = Instance.new("Frame")
-    QuickCard.Size = UDim2.new(1, 0, 0, 44)
-    QuickCard.BackgroundColor3 = C.cardHi
-    QuickCard.ZIndex = 16
-    QuickCard.Parent = HellSF
-    cr(QuickCard, 10)
-    sk(QuickCard, C.pAccent, 1.1, 0.3)
+    local _0x143v74_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x143v74.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5244)
+    _0x143v74.BackgroundColor3_0x66v52C._0x16dv87
+    _0x143v74.ZIndex_0x66v5216
+    _0x143v74.Parent_0x66v52HellSF
+    _0x66v52QuickCard, (0x5 + 0x5))
+    _0x66v52QuickCard_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
 
-    local OpenScriptBtn = Instance.new("TextButton")
-    OpenScriptBtn.Size = UDim2.new(1, -14, 0, 30)
-    OpenScriptBtn.Position = UDim2.new(0, 7, 0, 7)
-    OpenScriptBtn.BackgroundColor3 = C.pMid
-    OpenScriptBtn.Text = "เปิดแผงสคริปต์: " .. tostring(selectedMap or "สคริปต์")
-    OpenScriptBtn.TextColor3 = C.white
-    OpenScriptBtn.Font = Enum.Font.GothamBold
-    OpenScriptBtn.TextSize = 10.5
-    OpenScriptBtn.ZIndex = 17
-    OpenScriptBtn.Parent = QuickCard
-    cr(OpenScriptBtn, 7)
-    OpenScriptBtn.MouseButton1Click:Connect(function()
-        if launchFn then safeCall(launchFn) end
-    end)
+    local _0x144v10_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x144v10.Size_0x66v52UDim2._0x66v52(1_0x66v5214_0x66v52, (0xf + 0xf))
+    _0x144v10.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v527)
+    _0x144v10.BackgroundColor3_0x66v52C._0x16fv95
+    _0x144v10.Text_0x66v52"\3648\3611\3636\3604\3649\3612\3591\3626\3588\3619\3636\3611\3605\3660\058\032" .. tostring(selectedMap_0x66v52 "\3626\3588\3619\3636\3611\3605\3660")
+    _0x144v10.TextColor3_0x66v52C._0x172v31
+    _0x144v10.Font_0x66v52Enum.Font.GothamBold
+    _0x144v10.TextSize_0x66v52_0x66v525
+    _0x144v10.ZIndex_0x66v5217
+    _0x144v10.Parent_0x66v52QuickCard
+    _0x66v52OpenScriptBtn_0x66v52)
+    _0x144v10.MouseButton1Click:Connect(function()
+        _0x66v52launchFn then _0x64v42(_0xa0v67) _0x66v52
+    _0x66v52)
 
-    -- TAB 2: MAIN
-    local MainSF = Instance.new("ScrollingFrame")
-    MainSF.Size = UDim2.new(1, 0, 1, 0)
-    MainSF.BackgroundTransparency = 1
-    MainSF.Visible = false
-    MainSF.ZIndex = 16
-    MainSF.Parent = Content
-    scroll(MainSF)
-    local ML = Instance.new("UIListLayout") ML.Padding = UDim.new(0, 6) ML.Parent = MainSF
-    local MP = Instance.new("UIPadding") MP.PaddingTop = UDim.new(0, 3) MP.PaddingBottom = UDim.new(0, 10) MP.PaddingLeft = UDim.new(0, 4) MP.PaddingRight = UDim.new(0, 10) MP.Parent = MainSF
+    
+    local _0x145v71_0x66v52Instance._0x66v52("\083\099\114\111\108\108\105\110\103\070\114\097\109\101")
+    _0x145v71.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x145v71.BackgroundTransparency_0x66v521
+    _0x145v71.Visible_0x66v52false
+    _0x145v71.ZIndex_0x66v5216
+    _0x145v71.Parent_0x66v52Content
+    _0x79v10(_0x145v71)
+    local _0x146v55_0x66v52Instance._0x66v52("\085\073\076\105\115\116\076\097\121\111\117\116") _0x66v52Padding_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52Parent_0x66v52MainSF
+    local _0x147v97_0x66v52Instance._0x66v52("\085\073\080\097\100\100\105\110\103") _0x66v52PaddingTop_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52PaddingBottom_0x66v52UDim._0x66v52(_0x66v5210) _0x66v52PaddingLeft_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52PaddingRight_0x66v52UDim._0x66v52(_0x66v5210) _0x66v52Parent_0x66v52MainSF
 
-    local tState, tUI = {}, {}
-    local function applyMainToggle(key, s)
-        if key == "deep_fps" then
-            Lighting.GlobalShadows = not s
-        elseif key == "lag" then
-            for _, o in ipairs(workspace:GetDescendants()) do
-                if o:IsA("ParticleEmitter") or o:IsA("Trail") or o:IsA("Beam") then pcall(function() o.Enabled = not s end) end
-            end
-        elseif key == "clean" then
-            for _, o in ipairs(workspace:GetDescendants()) do
-                if o:IsA("Texture") or o:IsA("Decal") then pcall(function() o.Transparency = s and 1 or 0 end) end
-            end
-        elseif key == "nofog" then
-            Lighting.FogEnd = s and 1e6 or 1000
-        elseif key == "fullbright" then
-            Lighting.Brightness = s and 3 or 1
-        elseif key == "light" then
-            Lighting.GlobalShadows = s
-        end
-    end
+    local _0x148v97, _0x185v72 = {}, {}
+    local function _0xa4v32(_0xa5v47, _0x6bv44)
+        _0x66v52_0x66v52 == "\100\101\101\112\095\102\112\115" then
+            _0xb8v80.GlobalShadows_0x66v52_0x66v52 _0x6bv44
+        elseif _0x66v52 == "\108\097\103" then
+            _0x66v52 _0x66v52o_0x66v52 ipairs(workspace:GetDescendants()) do
+                _0x66v52o:_0x66v52("\080\097\114\116\105\099\108\101\069\109\105\116\116\101\114") _0x66v52o:_0x66v52("\084\114\097\105\108") _0x66v52o:_0x66v52("\066\101\097\109") then pcall(function_0x66v52o.Enabled_0x66v52_0x66v52_0x66v52_0x66v52) _0x66v52
+            _0x66v52
+        elseif _0x66v52 == "\099\108\101\097\110" then
+            _0x66v52 _0x66v52o_0x66v52 ipairs(workspace:GetDescendants()) do
+                _0x66v52o:_0x66v52("\084\101\120\116\117\114\101") _0x66v52o:_0x66v52("\068\101\099\097\108") then pcall(function_0x66v52o.Transparency_0x66v52s _0x66v52_0x66v52_0x66v520 _0x66v52) _0x66v52
+            _0x66v52
+        elseif _0x66v52 == "\110\111\102\111\103" then
+            _0xb8v80.FogEnd_0x66v52s _0x66v52 _0x66v52_0x66v52 (0x1f4 + 0x1f4)
+        elseif _0x66v52 == "\102\117\108\108\098\114\105\103\104\116" then
+            _0xb8v80.Brightness_0x66v52s _0x66v52_0x66v52_0x66v521
+        elseif _0x66v52 == "\108\105\103\104\116" then
+            _0xb8v80.GlobalShadows_0x66v52s
+        _0x66v52
+    _0x66v52
 
-    local function setTV(k, s)
-        tState[k] = s
-        local u = tUI[k]
-        if not u then return end
-        tw(u.bg, {BackgroundColor3 = s and C.green or C.red}, 0.16)
-        tw(u.dot, {Position = s and UDim2.new(1,-18,0.5,-8) or UDim2.new(0,2,0.5,-8)}, 0.16, Enum.EasingStyle.Quad)
-        safeCall(applyMainToggle, k, s)
-    end
+    local function _0xa6v68(_0xa7v99, _0x6bv44)
+        _0x148v97[_0xa7v99] = _0x6bv44
+        local _0x14av81_0x66v52_0x66v52[_0xa7v99]
+        _0x66v52_0x66v52_0x66v52then return _0x66v52
+        _0x66v52u_0x66v52_0x66v52BackgroundColor3_0x66v52s _0x66v52_0x66v52green_0x66v52_0x66v52_0x66v52_0x66v520_0x66v52)
+        _0x66v52u._0x66v52_0x66v52Position_0x66v52s _0x66v52 UDim2._0x66v52(_0x66v52_0x66v52_0x66v52_0x66v52) _0x66v52UDim2._0x66v52_0x66v52_0x66v52._0x66v528)}, 0_0x66v52, Enum.EasingStyle.Quad)
+        _0x64v42(applyMainToggle_0x66v52_0x66v52)
+    _0x66v52
 
-    local function mkToggle(title, desc, key)
-        tState[key] = false
-        local card = Instance.new("Frame")
-        card.Size = UDim2.new(1, 0, 0, 46)
-        card.BackgroundColor3 = C.card
-        card.ZIndex = 16
-        card.Parent = MainSF
-        cr(card, 8)
-        sk(card, C.pAccent, 1, 0.5)
+    local function _0xa8v54(_0xa9v76, _0xaav54, _0xa5v47)
+        _0x148v97[_0x66v52] = false
+        local _0x14bv34_0x66v52Instance._0x66v52("\070\114\097\109\101")
+        _0x14bv34.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5246)
+        _0x14bv34.BackgroundColor3_0x66v52C._0x14bv34
+        _0x14bv34.ZIndex_0x66v5216
+        _0x14bv34.Parent_0x66v52MainSF
+        _0x66v52card_0x66v52)
+        _0x66v52card_0x66v52.pAccent_0x66v52_0x66v52.5)
 
-        local tl = Instance.new("TextLabel")
-        tl.Text = title
-        tl.Size = UDim2.new(1, -60, 0, 17)
-        tl.Position = UDim2.new(0, 10, 0, 6)
-        tl.BackgroundTransparency = 1
-        tl.TextColor3 = C.white
-        tl.Font = Enum.Font.GothamBold
-        tl.TextSize = 10.5
-        tl.TextXAlignment = Enum.TextXAlignment.Left
-        tl.ZIndex = 17
-        tl.Parent = card
+        local _0x106v46_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+        _0x66v52Text_0x66v52title
+        _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v5260_0x66v52, (0x8 + 0x9))
+        _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v5210_0x66v52_0x66v52)
+        _0x66v52BackgroundTransparency_0x66v521
+        _0x66v52TextColor3_0x66v52C._0x172v31
+        _0x66v52Font_0x66v52Enum.Font.GothamBold
+        _0x66v52TextSize_0x66v52_0x66v525
+        _0x66v52TextXAlignment_0x66v52Enum.TextXAlignment.Left
+        _0x66v52ZIndex_0x66v5217
+        _0x66v52Parent_0x66v52card
 
-        local dl = Instance.new("TextLabel")
-        dl.Text = desc
-        dl.Size = UDim2.new(1, -60, 0, 14)
-        dl.Position = UDim2.new(0, 10, 0, 24)
-        dl.BackgroundTransparency = 1
-        dl.TextColor3 = C.dim
-        dl.Font = Enum.Font.Gotham
-        dl.TextSize = 9
-        dl.TextXAlignment = Enum.TextXAlignment.Left
-        dl.ZIndex = 17
-        dl.Parent = card
+        local _0x14cv27_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+        _0x66v52Text_0x66v52desc
+        _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v5260_0x66v52, (0x7 + 0x7))
+        _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v5210_0x66v52, (0xc + 0xc))
+        _0x66v52BackgroundTransparency_0x66v521
+        _0x66v52TextColor3_0x66v52C._0x66v52
+        _0x66v52Font_0x66v52Enum.Font.Gotham
+        _0x66v52TextSize_0x66v529
+        _0x66v52TextXAlignment_0x66v52Enum.TextXAlignment.Left
+        _0x66v52ZIndex_0x66v5217
+        _0x66v52Parent_0x66v52card
 
-        local bg = Instance.new("Frame")
-        bg.Size = UDim2.fromOffset(40, 20)
-        bg.Position = UDim2.new(1, -48, 0.5, -10)
-        bg.BackgroundColor3 = C.red
-        bg.ZIndex = 17
-        bg.Parent = card
-        cr(bg, 5)
+        local _0xecv71_0x66v52Instance._0x66v52("\070\114\097\109\101")
+        _0x66v52Size_0x66v52UDim2.fromOffset_0x66v52, (0xa + 0xa))
+        _0x66v52Position_0x66v52UDim2._0x66v52(1_0x66v5248_0x66v52.5_0x66v5210)
+        _0x66v52BackgroundColor3_0x66v52C._0x66v52
+        _0x66v52ZIndex_0x66v5217
+        _0x66v52Parent_0x66v52card
+        _0x66v52bg_0x66v52)
 
-        local dot = Instance.new("Frame")
-        dot.Size = UDim2.fromOffset(16, 16)
-        dot.Position = UDim2.new(0, 2, 0.5, -8)
-        dot.BackgroundColor3 = C.white
-        dot.ZIndex = 18
-        dot.Parent = bg
-        cr(dot, 4)
+        local _0x14dv57_0x66v52Instance._0x66v52("\070\114\097\109\101")
+        _0x66v52.Size_0x66v52UDim2.fromOffset_0x66v52, (0x8 + 0x8))
+        _0x66v52.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v52_0x66v528)
+        _0x66v52.BackgroundColor3_0x66v52C._0x172v31
+        _0x66v52.ZIndex_0x66v5218
+        _0x66v52.Parent_0x66v52bg
+        _0x66v52_0x66v52_0x66v52)
 
-        tUI[key] = {bg = bg, dot = dot}
+        _0x66v52[_0x66v52] = {bg_0x66v52bg, _0x14dv57_0x66v52_0x66v52}
 
-        local hit = Instance.new("TextButton")
-        hit.Size = UDim2.new(1, 0, 1, 0)
-        hit.BackgroundTransparency = 1
-        hit.Text = ""
-        hit.ZIndex = 20
-        hit.Parent = card
-        hit.MouseButton1Click:Connect(function() setTV(key, not tState[key]) end)
-    end
+        local _0xf4v64_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+        _0x66v52.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+        _0x66v52.BackgroundTransparency_0x66v521
+        _0x66v52.Text_0x66v52""
+        _0x66v52.ZIndex_0x66v5220
+        _0x66v52.Parent_0x66v52card
+        _0x66v52.MouseButton1Click:Connect(function_0x66v52setTV(_0x66v52, _0x66v52 _0x148v97[_0x66v52_0x66v52_0x66v52)
+    _0x66v52
 
-    mkToggle("โหมดลื่นขั้นสุด", "ปิดเงาเพิ่มความลื่น", "deep_fps")
-    mkToggle("ลดความแลค", "ปิดเอฟเฟกต์ในแมพ", "lag")
-    mkToggle("ลบสิ่งของไม่จำเป็น", "ซ่อน Texture/Decal", "clean")
-    mkToggle("ลบหมอกในแมพ", "มองเห็นไกลชัด", "nofog")
-    mkToggle("สว่างไม่มืดเลย", "ปรับแสงสว่าง", "fullbright")
-    mkToggle("กันหลุด AFK", "กันโดนเตะเมื่อยืนนิ่ง", "antiafk")
-    mkToggle("แสงเงาสวย", "เปิดเงาลงพื้น", "light")
+    _0xa8v54("\3650\3627\3617\3604\3621\3639\3656\3609\3586\3633\3657\3609\3626\3640\3604", "\3611\3636\3604\3648\3591\3634\3648\3614\3636\3656\3617\3588\3623\3634\3617\3621\3639\3656\3609", "\100\101\101\112\095\102\112\115")
+    _0xa8v54("\3621\3604\3588\3623\3634\3617\3649\3621\3588", "\3611\3636\3604\3648\3629\3615\3648\3615\3585\3605\3660\3651\3609\3649\3617\3614", "\108\097\103")
+    _0xa8v54("\3621\3610\3626\3636\3656\3591\3586\3629\3591\3652\3617\3656\3592\3635\3648\3611\3655\3609", "\3595\3656\3629\3609\032\084\101\120\116\117\114\101\047\068\101\099\097\108", "\099\108\101\097\110")
+    _0xa8v54("\3621\3610\3627\3617\3629\3585\3651\3609\3649\3617\3614", "\3617\3629\3591\3648\3627\3655\3609\3652\3585\3621\3594\3633\3604", "\110\111\102\111\103")
+    _0xa8v54("\3626\3623\3656\3634\3591\3652\3617\3656\3617\3639\3604\3648\3621\3618", "\3611\3619\3633\3610\3649\3626\3591\3626\3623\3656\3634\3591", "\102\117\108\108\098\114\105\103\104\116")
+    _0xa8v54("\3585\3633\3609\3627\3621\3640\3604\032\065\070\075", "\3585\3633\3609\3650\3604\3609\3648\3605\3632\3648\3617\3639\3656\3629\3618\3639\3609\3609\3636\3656\3591", "\097\110\116\105\097\102\107")
+    _0xa8v54("\3649\3626\3591\3648\3591\3634\3626\3623\3618", "\3648\3611\3636\3604\3648\3591\3634\3621\3591\3614\3639\3657\3609", "\108\105\103\104\116")
 
-    LP.Idled:Connect(function()
-        if tState["antiafk"] then
-            safeCall(function()
-                VirtualUser:CaptureController()
-                VirtualUser:ClickButton2(Vector2.new())
-            end)
-        end
-    end)
+    _0x66v52Idled:Connect(function()
+        _0x66v52tState["\097\110\116\105\097\102\107"] then
+            _0x64v42(function()
+                _0xbbv98:CaptureController()
+                _0xbbv98:ClickButton2(Vector2._0x66v52())
+            _0x66v52)
+        _0x66v52
+    _0x66v52)
 
-    -- TAB 3: SETTING
-    local SetSF = Instance.new("ScrollingFrame")
-    SetSF.Size = UDim2.new(1, 0, 1, 0)
-    SetSF.BackgroundTransparency = 1
-    SetSF.Visible = false
-    SetSF.ZIndex = 16
-    SetSF.Parent = Content
-    scroll(SetSF)
-    local SL = Instance.new("UIListLayout") SL.Padding = UDim.new(0, 7) SL.Parent = SetSF
-    local SP = Instance.new("UIPadding") SP.PaddingTop = UDim.new(0, 3) SP.PaddingBottom = UDim.new(0, 10) SP.PaddingLeft = UDim.new(0, 4) SP.PaddingRight = UDim.new(0, 10) SP.Parent = SetSF
+    
+    local _0x14ev97_0x66v52Instance._0x66v52("\083\099\114\111\108\108\105\110\103\070\114\097\109\101")
+    _0x14ev97.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x14ev97.BackgroundTransparency_0x66v521
+    _0x14ev97.Visible_0x66v52false
+    _0x14ev97.ZIndex_0x66v5216
+    _0x14ev97.Parent_0x66v52Content
+    _0x79v10(_0x14ev97)
+    local _0x14fv85_0x66v52Instance._0x66v52("\085\073\076\105\115\116\076\097\121\111\117\116") _0x66v52Padding_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52Parent_0x66v52SetSF
+    local _0x150v70_0x66v52Instance._0x66v52("\085\073\080\097\100\100\105\110\103") _0x66v52PaddingTop_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52PaddingBottom_0x66v52UDim._0x66v52(_0x66v5210) _0x66v52PaddingLeft_0x66v52UDim._0x66v52(_0x66v52_0x66v52_0x66v52PaddingRight_0x66v52UDim._0x66v52(_0x66v5210) _0x66v52Parent_0x66v52SetSF
 
-    local function mkSection(name)
-        local l = Instance.new("TextLabel")
-        l.Text = "▸ " .. name
-        l.Size = UDim2.new(1, 0, 0, 15)
-        l.BackgroundTransparency = 1
-        l.TextColor3 = C.pLight
-        l.Font = Enum.Font.GothamBold
-        l.TextSize = 9.5
-        l.TextXAlignment = Enum.TextXAlignment.Left
-        l.ZIndex = 17
-        l.Parent = SetSF
+    local function _0xabv30(_0xacv29)
+        local _0x151v65_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+        _0x151v65.Text_0x66v52"\9656\032" .. _0xacv29
+        _0x151v65.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5215)
+        _0x151v65.BackgroundTransparency_0x66v521
+        _0x151v65.TextColor3_0x66v52C._0x170v58
+        _0x151v65.Font_0x66v52Enum.Font.GothamBold
+        _0x151v65.TextSize_0x66v52_0x66v52
+        _0x151v65.TextXAlignment_0x66v52Enum.TextXAlignment.Left
+        _0x151v65.ZIndex_0x66v5217
+        _0x151v65.Parent_0x66v52SetSF
 
-        local r = Instance.new("Frame")
-        r.Size = UDim2.new(1, 0, 0, 36)
-        r.BackgroundColor3 = C.card
-        r.ZIndex = 17
-        r.Parent = SetSF
-        cr(r, 8)
-        sk(r, C.pAccent, 1, 0.5)
-        local la = Instance.new("UIListLayout")
-        la.FillDirection = Enum.FillDirection.Horizontal
-        la.Padding = UDim.new(0, 6)
-        la.HorizontalAlignment = Enum.HorizontalAlignment.Center
-        la.VerticalAlignment = Enum.VerticalAlignment.Center
-        la.Parent = r
-        return r
-    end
+        local _0x6ev23_0x66v52Instance._0x66v52("\070\114\097\109\101")
+        _0x6ev23.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5236)
+        _0x6ev23.BackgroundColor3_0x66v52C._0x14bv34
+        _0x6ev23.ZIndex_0x66v5217
+        _0x6ev23.Parent_0x66v52SetSF
+        _0x66v52_0x66v528)
+        _0x66v52_0x66v52C.pAccent_0x66v52_0x66v52.5)
+        local _0x152v26_0x66v52Instance._0x66v52("\085\073\076\105\115\116\076\097\121\111\117\116")
+        _0x66v52FillDirection_0x66v52Enum.FillDirection.Horizontal
+        _0x66v52Padding_0x66v52UDim._0x66v52(_0x66v526)
+        _0x66v52HorizontalAlignment_0x66v52Enum.HorizontalAlignment.Center
+        _0x66v52VerticalAlignment_0x66v52Enum.VerticalAlignment.Center
+        _0x66v52Parent_0x66v52r
+        return _0x6ev23
+    _0x66v52
 
-    local SzRow = mkSection("ขนาด UI")
-    local szB = {}
-    for _, o in ipairs({{"small","เล็ก",0.82},{"med","กลาง",1},{"large","ใหญ่",1.15}}) do
-        local k, lk, v = o[1], o[2], o[3]
-        local b = Instance.new("TextButton")
-        b.Size = UDim2.new(0.31, 0, 0, 26)
-        b.BackgroundColor3 = (k == "med") and C.pMid or C.pDark
-        b.Text = lk
-        b.TextColor3 = C.white
-        b.Font = Enum.Font.GothamBold
-        b.TextSize = 10
-        b.ZIndex = 18
-        b.Parent = SzRow
-        cr(b, 5)
-        szB[k] = b
-        b.MouseButton1Click:Connect(function()
-            tw(UIScale, {Scale = v}, 0.18)
-            for kk, bb in pairs(szB) do tw(bb, {BackgroundColor3 = (kk == k) and C.pMid or C.pDark}, 0.16) end
-        end)
-    end
+    local _0x153v24_0x66v52mkSection("\3586\3609\3634\3604\032\085\073")
+    local _0x154v37 = {}
+    _0x66v52 _0x66v52o_0x66v52 ipairs_0x66v52"\115\109\097\108\108","\3648\3621\3655\3585"_0x66v5282_0x66v52"\109\101\100","\3585\3621\3634\3591",1_0x66v52"\108\097\114\103\101","\3651\3627\3597\3656"_0x66v5215}}) do
+        local _0xa7v99, _0x155v13, _0x186v37_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52]
+        local _0x75v59_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+        _0x75v59.Size_0x66v52UDim2._0x66v52_0x66v5231_0x66v52_0x66v52, (0xd + 0xd))
+        _0x75v59._0x18bv96 = (_0xa7v99 == "\109\101\100") _0x66v52_0x66v52pMid_0x66v52_0x66v52pDark
+        _0x75v59.Text_0x66v52lk
+        _0x75v59.TextColor3_0x66v52C._0x172v31
+        _0x75v59.Font_0x66v52Enum.Font.GothamBold
+        _0x75v59.TextSize_0x66v5210
+        _0x75v59.ZIndex_0x66v5218
+        _0x75v59.Parent_0x66v52SzRow
+        _0x66v52_0x66v525)
+        _0x66v52[_0xa7v99] = _0x75v59
+        _0x75v59.MouseButton1Click:Connect(function()
+            _0x66v52UIScale_0x66v52Scale_0x66v52v_0x66v520_0x66v52)
+            _0x66v52_0x66v52, _0x66v52_0x66v52pairs(_0x66v52) _0x66v52_0x66v52bb_0x66v52BackgroundColor3 = ( _0x187v79 == _0x66v52_0x66v52_0x66v52pMid_0x66v52_0x66v52pDark_0x66v520_0x66v52) _0x66v52
+        _0x66v52)
+    _0x66v52
 
-    local OpRow = mkSection("ความจาง UI")
-    local opB = {}
-    for _, o in ipairs({{"dark","เข้ม",0},{"trans","จาง",0.3},{"glass","จางมาก",0.55}}) do
-        local k, lk, v = o[1], o[2], o[3]
-        local b = Instance.new("TextButton")
-        b.Size = UDim2.new(0.31, 0, 0, 26)
-        b.BackgroundColor3 = (k == "dark") and C.pMid or C.pDark
-        b.Text = lk
-        b.TextColor3 = C.white
-        b.Font = Enum.Font.GothamBold
-        b.TextSize = 10
-        b.ZIndex = 18
-        b.Parent = OpRow
-        cr(b, 5)
-        opB[k] = b
-        b.MouseButton1Click:Connect(function()
-            tw(Main, {BackgroundTransparency = v}, 0.18)
-            for kk, bb in pairs(opB) do tw(bb, {BackgroundColor3 = (kk == k) and C.pMid or C.pDark}, 0.16) end
-        end)
-    end
+    local _0x156v91_0x66v52mkSection("\3588\3623\3634\3617\3592\3634\3591\032\085\073")
+    local _0x157v69 = {}
+    _0x66v52 _0x66v52o_0x66v52 ipairs_0x66v52"\100\097\114\107","\3648\3586\3657\3617",0_0x66v52"\116\114\097\110\115","\3592\3634\3591"_0x66v523_0x66v52"\103\108\097\115\115","\3592\3634\3591\3617\3634\3585"_0x66v5255}}) do
+        local _0xa7v99, _0x155v13, _0x186v37_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52_0x66v52]
+        local _0x75v59_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+        _0x75v59.Size_0x66v52UDim2._0x66v52_0x66v5231_0x66v52_0x66v52, (0xd + 0xd))
+        _0x75v59._0x18bv96 = (_0xa7v99 == "\100\097\114\107") _0x66v52_0x66v52pMid_0x66v52_0x66v52pDark
+        _0x75v59.Text_0x66v52lk
+        _0x75v59.TextColor3_0x66v52C._0x172v31
+        _0x75v59.Font_0x66v52Enum.Font.GothamBold
+        _0x75v59.TextSize_0x66v5210
+        _0x75v59.ZIndex_0x66v5218
+        _0x75v59.Parent_0x66v52OpRow
+        _0x66v52_0x66v525)
+        _0x66v52[_0xa7v99] = _0x75v59
+        _0x75v59.MouseButton1Click:Connect(function()
+            _0x66v52Main_0x66v52BackgroundTransparency_0x66v52v_0x66v520_0x66v52)
+            _0x66v52_0x66v52, _0x66v52_0x66v52pairs(_0x66v52) _0x66v52_0x66v52bb_0x66v52BackgroundColor3 = ( _0x187v79 == _0x66v52_0x66v52_0x66v52pMid_0x66v52_0x66v52pDark_0x66v520_0x66v52) _0x66v52
+        _0x66v52)
+    _0x66v52
 
-    local SrvRow = mkSection("เซิร์ฟเวอร์")
-    local RejoinBtn = Instance.new("TextButton")
-    RejoinBtn.Size = UDim2.new(0.47, 0, 0, 26)
-    RejoinBtn.BackgroundColor3 = C.pDark
-    RejoinBtn.Text = "เข้าเซิร์ฟเดิม"
-    RejoinBtn.TextColor3 = C.white
-    RejoinBtn.Font = Enum.Font.GothamBold
-    RejoinBtn.TextSize = 10
-    RejoinBtn.ZIndex = 18
-    RejoinBtn.Parent = SrvRow
-    cr(RejoinBtn, 5)
-    RejoinBtn.MouseButton1Click:Connect(function()
-        safeCall(function() TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LP) end)
-    end)
+    local _0x158v25_0x66v52mkSection("\3648\3595\3636\3619\3660\3615\3648\3623\3629\3619\3660")
+    local _0x159v34_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x159v34.Size_0x66v52UDim2._0x66v52_0x66v5247_0x66v52_0x66v52, (0xd + 0xd))
+    _0x159v34.BackgroundColor3_0x66v52C._0x16ev40
+    _0x159v34.Text_0x66v52"\3648\3586\3657\3634\3648\3595\3636\3619\3660\3615\3648\3604\3636\3617"
+    _0x159v34.TextColor3_0x66v52C._0x172v31
+    _0x159v34.Font_0x66v52Enum.Font.GothamBold
+    _0x159v34.TextSize_0x66v5210
+    _0x159v34.ZIndex_0x66v5218
+    _0x159v34.Parent_0x66v52SrvRow
+    _0x66v52RejoinBtn_0x66v52)
+    _0x159v34.MouseButton1Click:Connect(function()
+        _0x64v42(function_0x66v52TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, _0xbcv99) _0x66v52)
+    _0x66v52)
 
-    local HopBtn = Instance.new("TextButton")
-    HopBtn.Size = UDim2.new(0.47, 0, 0, 26)
-    HopBtn.BackgroundColor3 = C.pDark
-    HopBtn.Text = "ย้ายเซิร์ฟคนน้อย"
-    HopBtn.TextColor3 = C.white
-    HopBtn.Font = Enum.Font.GothamBold
-    HopBtn.TextSize = 10
-    HopBtn.ZIndex = 18
-    HopBtn.Parent = SrvRow
-    cr(HopBtn, 5)
-    HopBtn.MouseButton1Click:Connect(function()
-        safeCall(function()
-            local raw = game:HttpGet("https://games.roblox.com/v1/games/" .. tostring(game.PlaceId) .. "/servers/Public?sortOrder=Asc&limit=100")
-            local data = HttpService:JSONDecode(raw)
-            if data and data.data then
-                for _, srv in ipairs(data.data) do
-                    if srv.id ~= game.JobId and (srv.playing or 0) < (srv.maxPlayers or 1) then
-                        TeleportService:TeleportToPlaceInstance(game.PlaceId, srv.id, LP)
+    local _0x15av32_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+    _0x15av32.Size_0x66v52UDim2._0x66v52_0x66v5247_0x66v52_0x66v52, (0xd + 0xd))
+    _0x15av32.BackgroundColor3_0x66v52C._0x16ev40
+    _0x15av32.Text_0x66v52"\3618\3657\3634\3618\3648\3595\3636\3619\3660\3615\3588\3609\3609\3657\3629\3618"
+    _0x15av32.TextColor3_0x66v52C._0x172v31
+    _0x15av32.Font_0x66v52Enum.Font.GothamBold
+    _0x15av32.TextSize_0x66v5210
+    _0x15av32.ZIndex_0x66v5218
+    _0x15av32.Parent_0x66v52SrvRow
+    _0x66v52HopBtn_0x66v52)
+    _0x15av32.MouseButton1Click:Connect(function()
+        _0x64v42(function()
+            local _0x15bv45_0x66v52game:HttpGet("\104\116\116\112\115\058\047\047\103\097\109\101\115\046\114\111\098\108\111\120\046\099\111\109\047\118\049\047\103\097\109\101\115\047" .. tostring(game.PlaceId) .. "\047\115\101\114\118\101\114\115\047\080\117\098\108\105\099\063\115\111\114\116\079\114\100\101\114\061\065\115\099\038\108\105\109\105\116\061\049\048\048")
+            local _0x15cv82_0x66v52HttpService:JSONDecode(_0x66v52)
+            _0x66v52data _0x66v52 _0x15cv82._0x15cv82 then
+                _0x66v52 _0x66v52_0x66v52_0x66v52 ipairs(_0x15cv82._0x15cv82) do
+                    _0x66v52_0x66v52_0x66v52 ~= game.JobId _0x66v52 (_0x66v52.playing_0x66v52 0) < (_0x66v52.maxPlayers_0x66v52 _0x66v52then
+                        _0xb9v44:TeleportToPlaceInstance(game.PlaceId, _0x66v52_0x66v52, _0xbcv99)
                         break
-                    end
-                end
-            end
-        end)
-    end)
+                    _0x66v52
+                _0x66v52
+            _0x66v52
+        _0x66v52)
+    _0x66v52)
 
-    local tabFrames = {hello = HellSF, main = MainSF, setting = SetSF}
-    local function switchTab(k)
-        for tk, tf in pairs(tabFrames) do
-            tf.Visible = (tk == k)
-            if tabBtns[tk] then
-                tw(tabBtns[tk], {
-                    BackgroundColor3 = (tk == k) and C.pMid or C.pDark,
-                    TextColor3 = (tk == k) and C.white or C.dim,
-                }, 0.16)
-            end
-        end
-    end
-    for _, k in ipairs(tabKeys) do
-        tabBtns[k].MouseButton1Click:Connect(function() switchTab(k) end)
-    end
-    switchTab("hello")
+    local _0x15dv39 = {hello_0x66v52HellSF, _0x188v21_0x66v52MainSF, _0x189v41_0x66v52SetSF}
+    local function _0xadv10(_0xa7v99)
+        _0x66v52_0x66v52, _0x66v52_0x66v52pairs(_0x15dv39) do
+            _0x66v52Visible = ( _0x18av48 == _0xa7v99)
+            _0x66v52tabBtns_0x66v52] then
+                _0x66v52tabBtns_0x66v52], {
+ _0x18bv96 = ( _0x18av48 == _0x66v52_0x66v52_0x66v52pMid_0x66v52_0x66v52pDark, _0x18cv55 = ( _0x18av48 == _0x66v52_0x66v52_0x66v52white_0x66v52_0x66v52_0x66v52,
+                }, 0_0x66v52)
+            _0x66v52
+        _0x66v52
+    _0x66v52
+    _0x66v52 _0x66v52k_0x66v52 ipairs(_0x135v22) do
+        _0x136v87[_0x66v52MouseButton1Click:Connect(function_0x66v52switchTab(_0x66v52_0x66v52)
+    _0x66v52
+    _0xadv10("\104\101\108\108\111")
 
-    local minimized = false
-    MinBtn.MouseButton1Click:Connect(function()
-        minimized = not minimized
-        if minimized then
-            MinBtn.Text = "+"
-            Content.Visible = false
-            TabBar.Visible = false
-            tw(Main, {Size = UDim2.fromOffset(BW, HH)}, 0.18)
+    local _0x15ev96_0x66v52false
+    _0x132v95.MouseButton1Click:Connect(function()
+ _0x15ev96_0x66v52_0x66v52 _0x15ev96
+        _0x66v52minimized then
+            _0x132v95.Text_0x66v52"\043"
+            _0x138v29.Visible_0x66v52false
+            _0x133v66.Visible_0x66v52false
+            _0x66v52Main_0x66v52Size_0x66v52UDim2.fromOffset_0x66v52, _0x12av45)}, 0_0x66v52)
         else
-            MinBtn.Text = "−"
-            tw(Main, {Size = UDim2.fromOffset(BW, BH)}, 0.2)
-            task.delay(0.06, function()
-                if not minimized then
-                    TabBar.Visible = true
-                    Content.Visible = true
-                end
-            end)
-        end
-    end)
+            _0x132v95.Text_0x66v52"\8722"
+            _0x66v52Main_0x66v52Size_0x66v52UDim2.fromOffset_0x66v52, _0x183v84)}, _0x66v52)
+            task.delay_0x66v5206, function()
+                _0x66v52_0x66v52 _0x15ev96 then
+                    _0x133v66.Visible_0x66v52true
+                    _0x138v29.Visible_0x66v52true
+                _0x66v52
+            _0x66v52)
+        _0x66v52
+    _0x66v52)
 
-    if launchFn then safeCall(launchFn) end
-end
+    _0x66v52launchFn then _0x64v42(_0xa0v67) _0x66v52
+_0x66v52
 
--- ============================================================
--- STEP 3: หน้าโหลดแมพที่เลือก
--- ============================================================
-local function showMapLoader(mapName, launchFn)
-    local lg = Instance.new("ScreenGui")
-    lg.Name = "Hub128KtMapLoader"
-    lg.IgnoreGuiInset = true
-    lg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    lg.Parent = PG
 
-    local box = Instance.new("Frame")
-    box.Size = UDim2.fromOffset(248, 184)
-    box.Position = UDim2.fromOffset(230, 100)
-    box.BackgroundColor3 = C.card
-    box.Parent = lg
-    cr(box, 14)
-    sk(box, C.pAccent, 1.5, 0.2)
 
-    local ring = Instance.new("Frame")
-    ring.Size = UDim2.fromOffset(56, 56)
-    ring.Position = UDim2.new(0.5, -28, 0, 12)
-    ring.BackgroundColor3 = C.white
-    ring.Parent = box
-    cr(ring, 999)
-    if isOwner then
-        gd(ring, C.red, C.orange, 45)
+
+local function _0xaev61(_0xafv19, _0xa0v67)
+    local _0x15fv85_0x66v52Instance._0x66v52("\083\099\114\101\101\110\071\117\105")
+    _0x66v52Name_0x66v52"\072\117\098\049\050\056\075\116\077\097\112\076\111\097\100\101\114"
+    _0x66v52IgnoreGuiInset_0x66v52true
+    _0x66v52ZIndexBehavior_0x66v52Enum.ZIndexBehavior.Sibling
+    _0x66v52Parent_0x66v52PG
+
+    local _0x160v28_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x66v52.Size_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x66v52.Position_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x66v52.BackgroundColor3_0x66v52C._0x14bv34
+    _0x66v52.Parent_0x66v52lg
+    _0x66v52_0x66v52, (0x7 + 0x7))
+    _0x66v52_0x66v52_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
+
+    local _0x161v56_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x161v56.Size_0x66v52UDim2.fromOffset_0x66v52, (0x1c + 0x1c))
+    _0x161v56.Position_0x66v52UDim2._0x66v52_0x66v525_0x66v5228_0x66v52, (0x6 + 0x6))
+    _0x161v56.BackgroundColor3_0x66v52C._0x172v31
+    _0x161v56.Parent_0x66v52_0x66v52
+    _0x66v52ring, _0x66v52)
+    _0x66v52isOwner then
+        _0x66v52ring_0x66v52._0x66v52_0x66v52._0x179v80, (0x16 + 0x17))
     else
-        sk(ring, C.green, 2, 0.1)
-    end
+        _0x66v52ring_0x66v52.green_0x66v52_0x66v52.1)
+    _0x66v52
 
-    local av = Instance.new("ImageLabel")
-    av.Size = UDim2.new(1, -6, 1, -6)
-    av.Position = UDim2.new(0, 3, 0, 3)
-    av.BackgroundTransparency = 1
-    av.ImageColor3 = C.white
-    av.Parent = ring
-    cr(av, 999)
-    bindReliableAssetImage(av, ICON_ID, true, 150)
+    local _0x162v29_0x66v52Instance._0x66v52("\073\109\097\103\101\076\097\098\101\108")
+    _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v52_0x66v521_0x66v526)
+    _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v523)
+    _0x66v52BackgroundTransparency_0x66v521
+    _0x66v52ImageColor3_0x66v52C._0x172v31
+    _0x66v52Parent_0x66v52ring
+    _0x66v52av, _0x66v52)
+    bindReliableAssetImage_0x66v52, _0xc2v37, true, _0x66v52)
 
-    local hubTitle = Instance.new("TextLabel")
-    hubTitle.Size = UDim2.new(1, -16, 0, 20)
-    hubTitle.Position = UDim2.new(0, 8, 0, 74)
-    hubTitle.BackgroundTransparency = 1
-    hubTitle.Text = "128K!t Hub"
-    hubTitle.TextColor3 = C.white
-    hubTitle.Font = Enum.Font.GothamBlack
-    hubTitle.TextSize = 14
-    hubTitle.Parent = box
+    local _0x163v64_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x163v64.Size_0x66v52UDim2._0x66v52(1_0x66v5216_0x66v52, (0xa + 0xa))
+    _0x163v64.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5274)
+    _0x163v64.BackgroundTransparency_0x66v521
+    _0x163v64.Text_0x66v52"\049\050\056\075\033\116\032\072\117\098"
+    _0x163v64.TextColor3_0x66v52C._0x172v31
+    _0x163v64.Font_0x66v52Enum.Font.GothamBlack
+    _0x163v64.TextSize_0x66v5214
+    _0x163v64.Parent_0x66v52_0x66v52
 
-    local mapLbl = Instance.new("TextLabel")
-    mapLbl.Size = UDim2.new(1, -16, 0, 18)
-    mapLbl.Position = UDim2.new(0, 8, 0, 95)
-    mapLbl.BackgroundTransparency = 1
-    mapLbl.Text = "แมพที่เลือก: " .. tostring(mapName)
-    mapLbl.TextColor3 = C.gold
-    mapLbl.Font = Enum.Font.GothamBold
-    mapLbl.TextSize = 10.5
-    mapLbl.Parent = box
+    local _0x164v48_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x164v48.Size_0x66v52UDim2._0x66v52(1_0x66v5216_0x66v52, (0x9 + 0x9))
+    _0x164v48.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5295)
+    _0x164v48.BackgroundTransparency_0x66v521
+    _0x164v48.Text_0x66v52"\3649\3617\3614\3607\3637\3656\3648\3621\3639\3629\3585\058\032" .. tostring(_0xafv19)
+    _0x164v48.TextColor3_0x66v52C._0x17av20
+    _0x164v48.Font_0x66v52Enum.Font.GothamBold
+    _0x164v48.TextSize_0x66v52_0x66v525
+    _0x164v48.Parent_0x66v52_0x66v52
 
-    local barBg = Instance.new("Frame")
-    barBg.Size = UDim2.new(1, -36, 0, 7)
-    barBg.Position = UDim2.new(0, 18, 0, 122)
-    barBg.BackgroundColor3 = C.bgDark
-    barBg.Parent = box
-    cr(barBg, 4)
+    local _0x165v34_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x165v34.Size_0x66v52UDim2._0x66v52(1_0x66v5236_0x66v52_0x66v52)
+    _0x165v34.Position_0x66v52UDim2._0x66v52(_0x66v5218_0x66v52, _0x66v52)
+    _0x165v34.BackgroundColor3_0x66v52C._0x16cv47
+    _0x165v34.Parent_0x66v52_0x66v52
+    _0x66v52barBg_0x66v52)
 
-    local barFill = Instance.new("Frame")
-    barFill.Size = UDim2.new(0, 0, 1, 0)
-    barFill.BackgroundColor3 = C.pAccent
-    barFill.Parent = barBg
-    cr(barFill, 4)
+    local _0x166v68_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x166v68.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x166v68.BackgroundColor3_0x66v52C._0x171v97
+    _0x166v68.Parent_0x66v52barBg
+    _0x66v52barFill_0x66v52)
 
-    local devLbl = Instance.new("TextLabel")
-    devLbl.Size = UDim2.new(1, -16, 0, 18)
-    devLbl.Position = UDim2.new(0, 8, 1, -24)
-    devLbl.BackgroundTransparency = 1
-    devLbl.Text = "Developer by. 128K!t Hub"
-    devLbl.TextColor3 = C.pLight
-    devLbl.Font = Enum.Font.GothamBold
-    devLbl.TextSize = 9.5
-    devLbl.Parent = box
-
-    task.spawn(function()
-        for i = 1, 4 do
-            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.35)
-            task.wait(0.35)
-        end
-        if lg and lg.Parent then lg:Destroy() end
-        buildMainHub(mapName, launchFn)
-    end)
-end
-
--- ============================================================
--- STEP 2: หน้าเลือกสคริปต์ก่อนเข้าแมพ
--- ============================================================
-local function showScriptSelector()
-    local sg = Instance.new("ScreenGui")
-    sg.Name = "Hub128KtPicker"
-    sg.IgnoreGuiInset = true
-    sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    sg.Parent = PG
-
-    local panel = Instance.new("Frame")
-    panel.Size = UDim2.fromOffset(260, 168)
-    panel.Position = UDim2.fromOffset(220, 110)
-    panel.BackgroundColor3 = C.card
-    panel.Parent = sg
-    cr(panel, 14)
-    sk(panel, C.pAccent, 1.5, 0.2)
-
-    local title = Instance.new("TextLabel")
-    title.Size = UDim2.new(1, -16, 0, 24)
-    title.Position = UDim2.new(0, 8, 0, 10)
-    title.BackgroundTransparency = 1
-    title.Text = "128K!t Hub • เลือกสคริปต์"
-    title.TextColor3 = C.white
-    title.Font = Enum.Font.GothamBlack
-    title.TextSize = 12.5
-    title.Parent = panel
-
-    local function addPickBtn(txt, y, mapName, fn)
-        local b = Instance.new("TextButton")
-        b.Size = UDim2.new(1, -28, 0, 34)
-        b.Position = UDim2.new(0, 14, 0, y)
-        b.BackgroundColor3 = C.pMid
-        b.Text = txt
-        b.TextColor3 = C.white
-        b.Font = Enum.Font.GothamBold
-        b.TextSize = 10.5
-        b.Parent = panel
-        cr(b, 8)
-        sk(b, C.pAccent, 1, 0.35)
-        b.MouseButton1Click:Connect(function()
-            if sg and sg.Parent then sg:Destroy() end
-            showMapLoader(mapName, fn)
-        end)
-    end
-
-    addPickBtn("สคริป AIMBOT", 42, "AIMBOT", openAimbotPanel)
-    addPickBtn("มหานครเรซซิ่ง", 84, "มหานครเรซซิ่ง", openMahanakornPanel)
-
-    local ft = Instance.new("TextLabel")
-    ft.Size = UDim2.new(1, -16, 0, 18)
-    ft.Position = UDim2.new(0, 8, 1, -24)
-    ft.BackgroundTransparency = 1
-    ft.Text = "Developer by. 128K!t Hub"
-    ft.TextColor3 = C.pLight
-    ft.Font = Enum.Font.GothamBold
-    ft.TextSize = 9.5
-    ft.Parent = panel
-end
-
--- ============================================================
--- STEP 1: หน้าโหลดแรก
--- ============================================================
-local function showInitialLoader()
-    local lg = Instance.new("ScreenGui")
-    lg.Name = "128KitLoader"
-    lg.IgnoreGuiInset = true
-    lg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    lg.Parent = PG
-
-    local box = Instance.new("Frame")
-    box.Size = UDim2.fromOffset(210, 146)
-    box.Position = UDim2.fromOffset(240, 120)
-    box.BackgroundColor3 = C.card
-    box.Parent = lg
-    cr(box, 14)
-    sk(box, C.pAccent, 1.5, 0.2)
-
-    local circleImg = Instance.new("ImageLabel")
-    circleImg.Size = UDim2.fromOffset(62, 62)
-    circleImg.Position = UDim2.new(0.5, -31, 0, 12)
-    circleImg.BackgroundColor3 = C.pDark
-    circleImg.ImageColor3 = C.white
-    circleImg.ScaleType = Enum.ScaleType.Crop
-    circleImg.Parent = box
-    cr(circleImg, 999)
-    sk(circleImg, C.pAccent, 1.8, 0.1)
-    bindReliableAssetImage(circleImg, ICON_ID, true, 150)
-
-    local lbl = Instance.new("TextLabel")
-    lbl.Size = UDim2.new(1, -16, 0, 20)
-    lbl.Position = UDim2.new(0, 8, 0, 80)
-    lbl.BackgroundTransparency = 1
-    lbl.Text = "กำลังโหลด 128K!t Hub..."
-    lbl.TextColor3 = C.white
-    lbl.Font = Enum.Font.GothamBold
-    lbl.TextSize = 11
-    lbl.Parent = box
-
-    local barBg = Instance.new("Frame")
-    barBg.Size = UDim2.new(1, -36, 0, 7)
-    barBg.Position = UDim2.new(0, 18, 0, 108)
-    barBg.BackgroundColor3 = C.bgDark
-    barBg.Parent = box
-    cr(barBg, 4)
-
-    local barFill = Instance.new("Frame")
-    barFill.Size = UDim2.new(0, 0, 1, 0)
-    barFill.BackgroundColor3 = C.pAccent
-    barFill.Parent = barBg
-    cr(barFill, 4)
+    local _0x167v95_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x167v95.Size_0x66v52UDim2._0x66v52(1_0x66v5216_0x66v52, (0x9 + 0x9))
+    _0x167v95.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v521_0x66v5224)
+    _0x167v95.BackgroundTransparency_0x66v521
+    _0x167v95.Text_0x66v52"\068\101\118\101\108\111\112\101\114\032\098\121\046\032\049\050\056\075\033\116\032\072\117\098"
+    _0x167v95.TextColor3_0x66v52C._0x170v58
+    _0x167v95.Font_0x66v52Enum.Font.GothamBold
+    _0x167v95.TextSize_0x66v52_0x66v52
+    _0x167v95.Parent_0x66v52_0x66v52
 
     task.spawn(function()
-        for i = 1, 4 do
-            tw(barFill, {Size = UDim2.new(i / 4, 0, 1, 0)}, 0.35)
-            task.wait(0.35)
-        end
-        if lg and lg.Parent then lg:Destroy() end
-        showScriptSelector()
-    end)
-end
+        _0x66v52 i_0x66v52_0x66v524_0x66v52
+            _0x66v52barFill_0x66v52Size_0x66v52UDim2._0x66v52(i_0x66v52_0x66v52_0x66v52_0x66v520)}, 0_0x66v52)
+            task.wait_0x66v5235)
+        _0x66v52
+        _0x66v52_0x66v52_0x66v52_0x66v52.Parent then_0x66v52:Destroy_0x66v52_0x66v52
+        _0x9ev13(_0xafv19, _0xa0v67)
+    _0x66v52)
+_0x66v52
 
-safeCall(showInitialLoader)
+
+
+
+local function _0xb0v53()
+    local _0x103v85_0x66v52Instance._0x66v52("\083\099\114\101\101\110\071\117\105")
+    _0x66v52Name_0x66v52"\072\117\098\049\050\056\075\116\080\105\099\107\101\114"
+    _0x66v52IgnoreGuiInset_0x66v52true
+    _0x66v52ZIndexBehavior_0x66v52Enum.ZIndexBehavior.Sibling
+    _0x66v52Parent_0x66v52PG
+
+    local _0x168v85_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x168v85.Size_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x168v85.Position_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x168v85.BackgroundColor3_0x66v52C._0x14bv34
+    _0x168v85.Parent_0x66v52sg
+    _0x66v52panel, (0x7 + 0x7))
+    _0x66v52panel_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
+
+    local _0xa9v76_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0xa9v76.Size_0x66v52UDim2._0x66v52(1_0x66v5216_0x66v52, (0xc + 0xc))
+    _0xa9v76.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5210)
+    _0xa9v76.BackgroundTransparency_0x66v521
+    _0xa9v76.Text_0x66v52"\049\050\056\075\033\116\032\072\117\098\032\8226\032\3648\3621\3639\3629\3585\3626\3588\3619\3636\3611\3605\3660"
+    _0xa9v76.TextColor3_0x66v52C._0x172v31
+    _0xa9v76.Font_0x66v52Enum.Font.GothamBlack
+    _0xa9v76.TextSize_0x66v52_0x66v525
+    _0xa9v76.Parent_0x66v52panel
+
+    local function _0xb1v49(_0x9bv62, _0xb2v23, _0xafv19, _0x65v37)
+        local _0x75v59_0x66v52Instance._0x66v52("\084\101\120\116\066\117\116\116\111\110")
+        _0x75v59.Size_0x66v52UDim2._0x66v52(1_0x66v5228_0x66v52, (0x11 + 0x11))
+        _0x75v59.Position_0x66v52UDim2._0x66v52(_0x66v5214_0x66v52_0x66v52)
+        _0x75v59.BackgroundColor3_0x66v52C._0x16fv95
+        _0x75v59.Text_0x66v52_0x66v52
+        _0x75v59.TextColor3_0x66v52C._0x172v31
+        _0x75v59.Font_0x66v52Enum.Font.GothamBold
+        _0x75v59.TextSize_0x66v52_0x66v525
+        _0x75v59.Parent_0x66v52panel
+        _0x66v52_0x66v528)
+        _0x66v52_0x66v52C.pAccent_0x66v52_0x66v52_0x66v52)
+        _0x75v59.MouseButton1Click:Connect(function()
+            _0x66v52_0x66v52_0x66v52_0x66v52.Parent then_0x66v52:Destroy_0x66v52_0x66v52
+            _0xaev61(_0xafv19, _0x65v37)
+        _0x66v52)
+    _0x66v52
+
+    _0xb1v49("\3626\3588\3619\3636\3611\032\065\073\077\066\079\084", (0x15 + 0x15), "\065\073\077\066\079\084", _0x90v52)
+    _0xb1v49("\3617\3627\3634\3609\3588\3619\3648\3619\3595\3595\3636\3656\3591", (0x2a + 0x2a), "\3617\3627\3634\3609\3588\3619\3648\3619\3595\3595\3636\3656\3591", _0x97v76)
+
+    local _0x169v87_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x66v52Size_0x66v52UDim2._0x66v52(1_0x66v5216_0x66v52, (0x9 + 0x9))
+    _0x66v52Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v521_0x66v5224)
+    _0x66v52BackgroundTransparency_0x66v521
+    _0x66v52Text_0x66v52"\068\101\118\101\108\111\112\101\114\032\098\121\046\032\049\050\056\075\033\116\032\072\117\098"
+    _0x66v52TextColor3_0x66v52C._0x170v58
+    _0x66v52Font_0x66v52Enum.Font.GothamBold
+    _0x66v52TextSize_0x66v52_0x66v52
+    _0x66v52Parent_0x66v52panel
+_0x66v52
+
+
+
+
+local function _0xb3v21()
+    local _0x15fv85_0x66v52Instance._0x66v52("\083\099\114\101\101\110\071\117\105")
+    _0x66v52Name_0x66v52"\049\050\056\075\105\116\076\111\097\100\101\114"
+    _0x66v52IgnoreGuiInset_0x66v52true
+    _0x66v52ZIndexBehavior_0x66v52Enum.ZIndexBehavior.Sibling
+    _0x66v52Parent_0x66v52PG
+
+    local _0x160v28_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x66v52.Size_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x66v52.Position_0x66v52UDim2.fromOffset(_0x66v52, _0x66v52)
+    _0x66v52.BackgroundColor3_0x66v52C._0x14bv34
+    _0x66v52.Parent_0x66v52lg
+    _0x66v52_0x66v52, (0x7 + 0x7))
+    _0x66v52_0x66v52_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
+
+    local _0x16av29_0x66v52Instance._0x66v52("\073\109\097\103\101\076\097\098\101\108")
+    _0x16av29.Size_0x66v52UDim2.fromOffset_0x66v52, (0x1f + 0x1f))
+    _0x16av29.Position_0x66v52UDim2._0x66v52_0x66v525_0x66v5231_0x66v52, (0x6 + 0x6))
+    _0x16av29.BackgroundColor3_0x66v52C._0x16ev40
+    _0x16av29.ImageColor3_0x66v52C._0x172v31
+    _0x16av29.ScaleType_0x66v52Enum.ScaleType.Crop
+    _0x16av29.Parent_0x66v52_0x66v52
+    _0x66v52circleImg, _0x66v52)
+    _0x66v52circleImg_0x66v52.pAccent_0x66v52._0x66v52_0x66v52)
+    _0x7dv37(_0x16av29, _0xc2v37, true, _0x66v52)
+
+    local _0x16bv71_0x66v52Instance._0x66v52("\084\101\120\116\076\097\098\101\108")
+    _0x66v52.Size_0x66v52UDim2._0x66v52(1_0x66v5216_0x66v52, (0xa + 0xa))
+    _0x66v52.Position_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v5280)
+    _0x66v52.BackgroundTransparency_0x66v521
+    _0x66v52.Text_0x66v52"\3585\3635\3621\3633\3591\3650\3627\3621\3604\032\049\050\056\075\033\116\032\072\117\098\046\046\046"
+    _0x66v52.TextColor3_0x66v52C._0x172v31
+    _0x66v52.Font_0x66v52Enum.Font.GothamBold
+    _0x66v52.TextSize_0x66v5211
+    _0x66v52.Parent_0x66v52_0x66v52
+
+    local _0x165v34_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x165v34.Size_0x66v52UDim2._0x66v52(1_0x66v5236_0x66v52_0x66v52)
+    _0x165v34.Position_0x66v52UDim2._0x66v52(_0x66v5218_0x66v52, _0x66v52)
+    _0x165v34.BackgroundColor3_0x66v52C._0x16cv47
+    _0x165v34.Parent_0x66v52_0x66v52
+    _0x66v52barBg_0x66v52)
+
+    local _0x166v68_0x66v52Instance._0x66v52("\070\114\097\109\101")
+    _0x166v68.Size_0x66v52UDim2._0x66v52(_0x66v52_0x66v52_0x66v520)
+    _0x166v68.BackgroundColor3_0x66v52C._0x171v97
+    _0x166v68.Parent_0x66v52barBg
+    _0x66v52barFill_0x66v52)
+
+    task.spawn(function()
+        _0x66v52 i_0x66v52_0x66v524_0x66v52
+            _0x66v52barFill_0x66v52Size_0x66v52UDim2._0x66v52(i_0x66v52_0x66v52_0x66v52_0x66v520)}, 0_0x66v52)
+            task.wait_0x66v5235)
+        _0x66v52
+        _0x66v52_0x66v52_0x66v52_0x66v52.Parent then_0x66v52:Destroy_0x66v52_0x66v52
+        _0xb0v53()
+    _0x66v52)
+_0x66v52
+
+_0x64v42(_0xb3v21)
